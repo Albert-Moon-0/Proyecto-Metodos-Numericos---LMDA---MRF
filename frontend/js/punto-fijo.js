@@ -65,139 +65,59 @@ document.addEventListener('DOMContentLoaded', function () {
         resumen.className = `analysis-summary ${analisis.cumpleAmbos ? 'analysis-summary--ok' : 'analysis-summary--fail'}`;
     }
 
-    // ---------- Gráfica SVG ----------
-
-    const NS = 'http://www.w3.org/2000/svg';
-    const MARGEN = { izq: 46, der: 18, sup: 18, inf: 34 };
-    const ANCHO_VB = 640;
-    const ALTO_VB = 420;
-
-    function crearElemento(nombre, atributos) {
-        const el = document.createElementNS(NS, nombre);
-        Object.entries(atributos).forEach(([clave, valor]) => el.setAttribute(clave, valor));
-        return el;
-    }
-
-    function limpiarGrafica() {
-        const svg = document.getElementById('graph-svg');
-        if (svg) svg.innerHTML = '';
-    }
-
-    function dibujarGrafica(analisis) {
-        const svg = document.getElementById('graph-svg');
-        if (!svg) return;
-        svg.innerHTML = '';
-
-        const dominio = analisis.grafica.dominio;
-        const { xMin, xMax, yMin, yMax } = dominio;
-        const anchoGraf = ANCHO_VB - MARGEN.izq - MARGEN.der;
-        const altoGraf = ALTO_VB - MARGEN.sup - MARGEN.inf;
-
-        const sx = (x) => MARGEN.izq + ((x - xMin) / (xMax - xMin)) * anchoGraf;
-        const sy = (y) => MARGEN.sup + (1 - (y - yMin) / (yMax - yMin)) * altoGraf;
-
-        // Fondo del área de trazado
-        svg.appendChild(crearElemento('rect', {
-            x: MARGEN.izq, y: MARGEN.sup, width: anchoGraf, height: altoGraf,
-            fill: 'none', stroke: 'rgba(148, 163, 184, 0.18)',
-        }));
-
-        // Ejes (si el 0 cae dentro del dominio visible)
-        if (yMin <= 0 && yMax >= 0) {
-            svg.appendChild(crearElemento('line', {
-                x1: sx(xMin), y1: sy(0), x2: sx(xMax), y2: sy(0),
-                stroke: 'rgba(148, 163, 184, 0.35)', 'stroke-width': 1,
-            }));
-        }
-        if (xMin <= 0 && xMax >= 0) {
-            svg.appendChild(crearElemento('line', {
-                x1: sx(0), y1: sy(yMin), x2: sx(0), y2: sy(yMax),
-                stroke: 'rgba(148, 163, 184, 0.35)', 'stroke-width': 1,
-            }));
-        }
-
-        // Umbral |g'(x)| = 1
-        if (yMin <= 1 && yMax >= 1) {
-            const y1 = sy(1);
-            const linea = crearElemento('line', {
-                x1: sx(xMin), y1, x2: sx(xMax), y2: y1,
-                stroke: '#f2a4a0', 'stroke-width': 1.25, 'stroke-dasharray': '5 4', opacity: 0.85,
-            });
-            svg.appendChild(linea);
-        }
-
-        // Recta identidad y = x
-        svg.appendChild(crearElemento('line', {
-            x1: sx(xMin), y1: sy(xMin), x2: sx(xMax), y2: sy(xMax),
-            stroke: '#8b96a8', 'stroke-width': 1.5,
-        }));
-
-        // Cuadro punteado del intervalo [a, b] x [a, b]
-        const { a, b } = analisis;
-        const corners = [[a, a], [a, b], [b, b], [b, a]].map(([px, py]) => `${sx(px)},${sy(py)}`).join(' ');
-        svg.appendChild(crearElemento('polygon', {
-            points: corners, fill: 'none', stroke: '#e6e9ef',
-            'stroke-width': 1.25, 'stroke-dasharray': '4 3', opacity: 0.8,
-        }));
-
-        // Curva |g'(x)|
-        const puntosDerivada = analisis.grafica.puntosDerivadaAbs
-            .map((p) => `${sx(p.x)},${sy(p.y)}`).join(' ');
-        if (puntosDerivada) {
-            svg.appendChild(crearElemento('polyline', {
-                points: puntosDerivada, fill: 'none', stroke: '#b892f0', 'stroke-width': 2,
-            }));
-        }
-
-        // Curva g(x)
-        const puntosG = analisis.grafica.puntosG.map((p) => `${sx(p.x)},${sy(p.y)}`).join(' ');
-        if (puntosG) {
-            svg.appendChild(crearElemento('polyline', {
-                points: puntosG, fill: 'none', stroke: '#4fd1c5', 'stroke-width': 2.25,
-            }));
-        }
-
-        // Marcas y etiquetas de a y b sobre el eje x
-        [a, b].forEach((valor) => {
-            svg.appendChild(crearElemento('line', {
-                x1: sx(valor), y1: sy(yMin), x2: sx(valor), y2: sy(yMin) + 5,
-                stroke: 'var(--text-secondary)', 'stroke-width': 1,
-            }));
-            const etiqueta = crearElemento('text', {
-                x: sx(valor), y: ALTO_VB - 10, fill: '#8b96a8',
-                'font-size': 11, 'font-family': 'JetBrains Mono, monospace', 'text-anchor': 'middle',
-            });
-            etiqueta.textContent = formatearNumero(valor);
-            svg.appendChild(etiqueta);
-        });
-    }
+    
 
     // ---------- Envío del formulario ----------
 
     botonCalcular?.addEventListener('click', async function () {
-        botonCalcular.disabled = true;
-        try {
-            const datos = leerDatos();
-            const resultado = await llamarApi('/api/punto-fijo/calcular', datos);
+    botonCalcular.disabled = true;
+    try {
+        const datos = leerDatos();
+        const resultado = await llamarApi('/api/punto-fijo/calcular', datos);
 
-            pintarTabla(resultado.iteraciones, (fila) => [
-                fila.iteracion,
-                fila.p0,
-                fila.gp0,
-                fila.p1,
-                fila.errorAbsoluto,
-                fila.errorAproximado,
-            ]);
-            mostrarResultado(resultado.mensaje);
-            pintarCriterios(resultado.analisisIntervalo);
-            dibujarGrafica(resultado.analisisIntervalo);
-        } catch (error) {
-            limpiarTabla();
+        pintarTabla(resultado.iteraciones, (fila) => [
+            fila.iteracion,
+            fila.p0,
+            fila.gp0,
+            fila.p1,
+            fila.errorAbsoluto,
+            fila.errorAproximado,
+        ]);
+        mostrarResultado(resultado.mensaje);
+
+        const an = resultado.analisisIntervalo;
+
+        // 1) Criterios: independientes de la gráfica
+        if (an) {
+            pintarCriterios(an);
+        } else {
             limpiarAnalisis();
-            limpiarGrafica();
-            mostrarResultado(error.message, true);
-        } finally {
-            botonCalcular.disabled = false;
         }
-    });
+
+        // 2) Gráfica: si falla, no afecta a lo anterior
+        try {
+            GraficaPuntoFijo.mostrar({
+                mensaje: resultado.mensaje,
+                grafica: {
+                    dominio: an.grafica.dominio,
+                    puntos: an.grafica.puntosG,
+                    derivada: an.grafica.puntosDerivadaAbs,
+                    pasos: resultado.iteraciones.map((f) => ({ p: Number(f.p0), gp: Number(f.gp0) })),
+                    a: Number(an.a),
+                    b: Number(an.b),
+                },
+            });
+        } catch (errorGrafica) {
+            console.error('Error al dibujar la gráfica de Punto Fijo:', errorGrafica);
+        }
+    } catch (error) {
+        limpiarTabla();
+        limpiarAnalisis();
+        // Nombre del método de limpieza: usa el mismo que en secante.js
+        if (typeof GraficaPuntoFijo?.limpiar === 'function') GraficaPuntoFijo.limpiar();
+        mostrarResultado(error.message, true);
+    } finally {
+        botonCalcular.disabled = false;
+    }
+});
 });

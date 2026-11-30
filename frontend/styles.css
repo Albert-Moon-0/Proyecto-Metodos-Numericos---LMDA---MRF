@@ -1046,47 +1046,6 @@ select:focus-visible {
      página, porque puede ser más alta que la pantalla.
    ============================================================ */
 
-@media (min-width: 1000px) {
-    .page:not(.page--una-columna):not(.page--wide) {
-        max-width: 80rem;
-        display: grid;
-        grid-template-columns: minmax(0, 1.55fr) minmax(21rem, 1fr);
-        column-gap: 1.75rem;
-        row-gap: 0;               /* la separación vertical va en los márgenes */
-        align-items: start;
-    }
-
-    /* Cabecera: ocupa todo el ancho */
-    .page:not(.page--una-columna):not(.page--wide) > .back-link {
-        grid-column: 1 / -1;
-        justify-self: start;
-    }
-
-    .page:not(.page--una-columna):not(.page--wide) > .page-header {
-        grid-column: 1 / -1;
-        margin-bottom: 2rem;
-    }
-
-    /* Todos los paneles de trabajo van a la columna izquierda, uno bajo otro */
-    .page:not(.page--una-columna):not(.page--wide) > .panel {
-        grid-column: 1;
-        margin: 0 0 1.25rem;
-    }
-
-    /* El resultado va a la derecha, a lo largo de toda la altura de la izquierda.
-       Si es un panel suelto (corto), se queda fijo a la vista mientras haces scroll. */
-    .page:not(.page--una-columna):not(.page--wide) > .result-panel,
-    .page:not(.page--una-columna):not(.page--wide) > .answer-column {
-        grid-column: 2;
-        grid-row: 3 / span 40;
-        margin: 0;
-    }
-
-    .page:not(.page--una-columna):not(.page--wide) > .result-panel {
-        position: sticky;
-        top: 1.25rem;
-    }
-}
 
 /* Panel(es) agrupados bajo el resultado: apilados con separación, en cualquier ancho */
 .answer-column {
@@ -1735,4 +1694,455 @@ select:focus-visible {
     background: var(--bg);
     border-radius: 999px;
     box-shadow: inset 0 0 0 1px var(--chip, var(--border-strong));
+}
+
+/* ============================================================
+   AGREGAR AL FINAL DE frontend/styles.css
+   (requiere styles-integracion-agregar.css y styles-grafica-agregar.css;
+   y reemplaza styles-dos-columnas-agregar.css por la versión nueva, que
+   deja en paz a las páginas con class="page--metodo")
+
+   LAYOUT DE MÉTODO — cómo se ve una página con class="page page--metodo":
+
+       ┌───────────── back-link · título · intro ─────────────┐
+       │  nav del módulo:  Trapecio · Romberg · Adaptativa …  │
+       ├────────────┬─────────────────────────────────────────┤
+       │ Configura- │  Resultado                              │
+       │ ción       │  Gráfica  (grande)                      │
+       │ (angosta,  │  Tabla de iteraciones (grande)          │
+       │  fija)     │                                         │
+       └────────────┴─────────────────────────────────────────┘
+
+   Debajo de 1100 px todo se apila: configuración → resultado → gráfica → tabla.
+   ============================================================ */
+
+/* ---------- Contenedor ---------- */
+
+.page.page--metodo {
+    max-width: 96rem;
+    padding: 2.5rem clamp(1rem, 2.5vw, 2.5rem) 4rem;
+    display: block;                 /* anula el grid antiguo de dos columnas */
+}
+
+.page--metodo > .page-header {
+    margin: 1.5rem 0 1.25rem;
+}
+
+.page--metodo > .page-header .page-header__intro {
+    max-width: 52rem;
+}
+
+/* ---------- Navegación del módulo ---------- */
+
+.modulo-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 0 0 1.5rem;
+    padding: 0.4rem 0.4rem 0.4rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.modulo-nav:empty {
+    display: none;
+}
+
+.modulo-nav__titulo {
+    flex: none;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.modulo-nav__lista {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.modulo-nav__enlace {
+    display: block;
+    padding: 0.45rem 0.85rem;
+    border-radius: 7px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--text-secondary);
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.modulo-nav__enlace:hover,
+.modulo-nav__enlace:focus-visible {
+    color: var(--text-primary);
+    background: var(--surface-hover);
+}
+
+.modulo-nav__enlace[aria-current="page"] {
+    color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* ---------- Rejilla: configuración angosta + salida ancha ---------- */
+
+.metodo-layout {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.metodo-salida {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;                   /* deja que la tabla haga scroll en vez de ensanchar */
+}
+
+.metodo-salida > * {
+    margin: 0 !important;
+}
+
+@media (min-width: 1100px) {
+    .metodo-layout {
+        grid-template-columns: clamp(17rem, 22vw, 22rem) minmax(0, 1fr);
+        gap: 1.75rem;
+        align-items: start;
+    }
+
+    .metodo-config {
+        position: sticky;
+        top: 1.25rem;
+        max-height: calc(100vh - 2.5rem);
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+}
+
+/* ---------- Configuración compacta ---------- */
+
+.metodo-config .panel {
+    padding: 1.15rem;
+}
+
+.metodo-config .panel h2 {
+    margin-bottom: 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.metodo-config .field-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.metodo-config input[type="text"] {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.875rem;
+}
+
+.metodo-config .btn:not(.btn--small) {
+    width: 100%;
+    margin-top: 1.25rem;
+}
+
+.metodo-config .selector-row {
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.metodo-config .segmented {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.metodo-config .segmented__btn {
+    flex: 1 1 auto;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8125rem;
+}
+
+/* ---------- Resultado ---------- */
+
+.metodo-salida .result-panel {
+    padding: 1.1rem 1.5rem;
+}
+
+.metodo-salida .result-panel h2 {
+    margin-bottom: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.metodo-salida .result-panel #result {
+    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+    line-height: 1.5;
+}
+
+.metodo-salida .result-panel #result:empty::before {
+    content: 'El resultado aparecerá aquí al calcular.';
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+/* ---------- Gráfica grande ---------- */
+
+.metodo-salida .panel--grafica {
+    position: relative;
+    padding: 1.5rem;
+}
+
+.metodo-salida .panel--grafica h2 {
+    margin-bottom: 1rem;
+}
+
+.metodo-salida .panel--grafica .graph-svg {
+    max-height: min(72vh, 48rem);
+}
+
+.metodo-salida .panel--grafica .graph-empty {
+    padding: 5rem 1rem;
+}
+
+/* Herramientas: PNG, SVG, pantalla completa (las agrega layout-metodo.js) */
+.graph-tools {
+    position: absolute;
+    top: 1.1rem;
+    right: 1.25rem;
+    display: flex;
+    gap: 0.35rem;
+}
+
+.graph-tools .btn {
+    margin: 0;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.75rem;
+}
+
+.panel--grafica:fullscreen {
+    padding: 2rem;
+    overflow: auto;
+    background: var(--bg);
+}
+
+.panel--grafica:fullscreen .graph-svg {
+    max-height: 78vh;
+}
+
+/* ---------- Tabla grande ---------- */
+
+.metodo-salida .panel--tabla {
+    padding: 1.5rem;
+}
+
+.panel--tabla h2 {
+    margin-bottom: 1rem;
+}
+
+.panel--tabla .table-wrap,
+.panel--tabla #steps-sections {
+    max-height: 34rem;
+    overflow: auto;
+}
+
+.panel--tabla table {
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.panel--tabla thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+}
+
+.panel--tabla tbody td {
+    padding: 0.65rem 1rem;
+}
+
+.panel--tabla tbody tr:nth-child(even) td {
+    background: rgba(148, 163, 184, 0.035);
+}
+
+.panel--tabla #steps-sections:empty::before {
+    content: 'La tabla aparecerá aquí al calcular.';
+    display: block;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+}
+
+/* ============================================================
+   AGREGAR AL FINAL DE frontend/styles.css
+   Layout de escritorio en dos columnas para TODAS las páginas de método
+   (las que usan .page + .panel + .result-panel):
+
+       izquierda:  configuración y demás paneles (tablas, árbol, etc.)
+       derecha:    el panel de resultado, fijo (sticky) mientras haces scroll
+
+   No hay que editar los HTML. En pantallas de menos de 1000 px de ancho
+   todo sigue apilado en una columna como antes.
+
+   - Para que UNA página se quede en una sola columna, ponle
+     class="page page--una-columna".
+   - Las páginas con class="page page--wide" (gráfica + procedimiento, con su
+     propio .split-layout de layout-grafica.css) NO se tocan: ya tienen su
+     formato de dos columnas.
+   - Para meter varios paneles en la columna derecha (resultado + fórmula, por
+     ejemplo), envuélvelos en <aside class="answer-column"> ... </aside>
+     (ver CuadraturaGaussiana.html). Esa columna fluye con el scroll de la
+     página, porque puede ser más alta que la pantalla.
+   ============================================================ */
+
+@media (min-width: 1000px) {
+    .page:not(.page--una-columna):not(.page--wide):not(.page--metodo) {
+        max-width: 80rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(21rem, 1fr);
+        column-gap: 1.75rem;
+        row-gap: 0;               /* la separación vertical va en los márgenes */
+        align-items: start;
+    }
+
+    /* Cabecera: ocupa todo el ancho */
+    .page:not(.page--una-columna):not(.page--wide):not(.page--metodo) > .back-link {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    .page:not(.page--una-columna):not(.page--wide):not(.page--metodo) > .page-header {
+        grid-column: 1 / -1;
+        margin-bottom: 2rem;
+    }
+
+    /* Todos los paneles de trabajo van a la columna izquierda, uno bajo otro */
+    .page:not(.page--una-columna):not(.page--wide):not(.page--metodo) > .panel {
+        grid-column: 1;
+        margin: 0 0 1.25rem;
+    }
+
+    /* El resultado va a la derecha, a lo largo de toda la altura de la izquierda.
+       Si es un panel suelto (corto), se queda fijo a la vista mientras haces scroll. */
+    .page:not(.page--una-columna):not(.page--wide):not(.page--metodo) > .result-panel,
+    .page:not(.page--una-columna):not(.page--wide):not(.page--metodo) > .answer-column {
+        grid-column: 2;
+        grid-row: 3 / span 40;
+        margin: 0;
+    }
+
+    .page:not(.page--una-columna):not(.page--wide):not(.page--metodo) > .result-panel {
+        position: sticky;
+        top: 1.25rem;
+    }
+}
+
+/* Panel(es) agrupados bajo el resultado: apilados con separación, en cualquier ancho */
+.answer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.answer-column > .result-panel,
+.answer-column > .panel {
+    margin: 0;
+}
+
+@media (min-width: 1000px) {
+    .page:not(.page--una-columna):not(.page--wide):not(.page--metodo) > .answer-column {
+        margin-top: 0;
+    }
+}
+
+.page.page--metodo {
+    display: block;
+}
+/* ==========================================================================
+   Gráfica 3D (js/grafica-3d.js) — pegar al final de styles.css
+   Los colores de cada capa salen de --g3d-<rol>; cambia aquí el tema.
+   ========================================================================== */
+
+.grafica-3d {
+    --g3d-texto: #cbd5e1;
+    --g3d-rejilla: rgba(148, 163, 184, 0.16);
+    --g3d-superficie: #2563eb;
+    --g3d-superficie-alto: #22d3ee;
+    --g3d-base: #64748b;
+    --g3d-paredes: #8b5cf6;
+    --g3d-contorno: #e2e8f0;
+    --g3d-nodos: #f472b6;
+
+    position: relative;
+    height: 460px;
+    margin-top: 0.75rem;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 12px;
+    background: radial-gradient(ellipse at 50% 35%, rgba(37, 99, 235, 0.10), transparent 70%);
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+/* Sin gráfica: mensaje centrado (el div debe estar vacío, sin espacios). */
+.grafica-3d:empty::before {
+    content: attr(data-vacio);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    color: rgba(203, 213, 225, 0.5);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.grafica-panel {
+    margin-top: 1.25rem;
+}
+
+.grafica-panel__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.grafica-panel__boton {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 8px;
+    background: transparent;
+    color: #cbd5e1;
+    font: 500 0.8rem 'Inter', sans-serif;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+}
+
+.grafica-panel__boton:hover {
+    border-color: #22d3ee;
+    color: #22d3ee;
+}
+
+.grafica-panel__nota {
+    margin-top: 0.5rem;
+    color: rgba(203, 213, 225, 0.6);
+    font-size: 0.8rem;
 }

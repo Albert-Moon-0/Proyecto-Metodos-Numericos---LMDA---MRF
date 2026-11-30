@@ -20,6 +20,10 @@ en y es hy(x) = (f2(x) - f1(x)) / m y se recalcula en cada x.
 Reutilización: el trapecio compuesto de una variable es el de
 trapecio_simpsons.py (calcular_compuesto), aplicado dos veces.
 
+Gráfica 3D: además del resultado, la respuesta trae `grafica` con la
+superficie z = f(x, y) muestreada sobre la región y los nodos del trapecio.
+Aquí solo se evalúa; el dibujo lo hace el frontend (js/grafica-3d.js).
+
 Este archivo es independiente del resto de los métodos: si algo falla
 aquí, no afecta a los demás.
 """
@@ -46,6 +50,13 @@ TIPOS = ('intervalos', 'funciones')
 
 # Se evalúan (n + 1)(m + 1) puntos: con 500 y 500 son ~251 mil evaluaciones.
 LIMITE_SUBINTERVALOS = 500
+
+# La superficie de la gráfica se muestrea con una malla fija, independiente de
+# n y m: se ve suave aunque n y m sean chicos y no pesa aunque sean grandes.
+RESOLUCION_GRAFICA = 40
+
+# Los nodos (n + 1)(m + 1) del trapecio solo se mandan si caben en pantalla.
+LIMITE_NODOS_GRAFICA = 2500
 
 trapecio = REGLAS['trapecio']
 
@@ -116,6 +127,71 @@ def trapecio_doble(f, a, b, n, limites_y, m):
 
 
 # ---------------------------------------------------------------------------
+# Datos de la gráfica 3D (aquí solo se evalúa; el dibujo es del frontend)
+# ---------------------------------------------------------------------------
+
+def _numero_o_nada(funcion, *argumentos):
+    """Evalúa sin lanzar: si falla o no es finito regresa None (hueco en la gráfica)."""
+    try:
+        valor = funcion(*argumentos)
+    except Exception:  # noqa: BLE001 - un punto malo no debe tumbar la gráfica
+        return None
+    if isinstance(valor, bool) or not isinstance(valor, (int, float)) or not math.isfinite(valor):
+        return None
+    return float(valor)
+
+
+def _malla(f, a, b, columnas, limites_y, filas):
+    """Malla (filas + 1) × (columnas + 1) de la región, como matrices X, Y, Z.
+
+    La columna j está en x_j y el renglón i reparte y de forma uniforme entre
+    los límites de ese x. Así la misma malla sirve para el rectángulo y para la
+    región entre curvas (ahí Y cambia de una columna a otra).
+    """
+    xs = _puntos(a, b, columnas)
+
+    columnas_y = []
+    for x in xs:
+        try:
+            inferior, superior = limites_y(x)
+        except Exception:  # noqa: BLE001 - p. ej. f2(x) < f1(x) en un x de la gráfica
+            columnas_y.append(None)
+            continue
+        if not (math.isfinite(inferior) and math.isfinite(superior)):
+            columnas_y.append(None)
+            continue
+        columnas_y.append(_puntos(inferior, superior, filas))
+
+    X, Y, Z = [], [], []
+    for i in range(filas + 1):
+        X.append(list(xs))
+        Y.append([ys[i] if ys is not None else None for ys in columnas_y])
+        Z.append([
+            _numero_o_nada(f, x, ys[i]) if ys is not None else None
+            for x, ys in zip(xs, columnas_y)
+        ])
+
+    return {'x': X, 'y': Y, 'z': Z}
+
+
+def datos_grafica(f, a, b, n, limites_y, m):
+    """Superficie suave de f sobre la región + nodos reales del trapecio."""
+    datos = {
+        'superficie': _malla(f, a, b, RESOLUCION_GRAFICA, limites_y, RESOLUCION_GRAFICA),
+        'nodos': None,
+    }
+
+    if (n + 1) * (m + 1) <= LIMITE_NODOS_GRAFICA:
+        nodos = _malla(f, a, b, n, limites_y, m)
+        datos['nodos'] = {
+            eje: [valor for fila in nodos[eje] for valor in fila]
+            for eje in ('x', 'y', 'z')
+        }
+
+    return datos
+
+
+# ---------------------------------------------------------------------------
 # Servicio
 # ---------------------------------------------------------------------------
 
@@ -155,8 +231,8 @@ def calcular():
             if c >= d:
                 raise ErrorIntegracionMultiple('El punto c debe ser menor que el punto d.')
 
-            f = crear_funcion_xy(datos.get('funcion'))
-            valor = trapecio_doble(f, a, b, n, lambda x: (c, d), m)
+            def limites_y(x):
+                return c, d
         else:
             f1 = _funcion_de_x(datos.get('f1'), 'f1(x)')
             f2 = _funcion_de_x(datos.get('f2'), 'f2(x)')
@@ -170,11 +246,17 @@ def calcular():
                     )
                 return inferior, superior
 
-            f = crear_funcion_xy(datos.get('funcion'))
-            valor = trapecio_doble(f, a, b, n, limites_y, m)
+        f = crear_funcion_xy(datos.get('funcion'))
+        valor = trapecio_doble(f, a, b, n, limites_y, m)
 
         if not math.isfinite(valor):
             raise ErrorIntegracionMultiple('El resultado no es un número finito. Revisa f(x, y) en la región.')
+
+        # Si la gráfica falla por cualquier motivo, el resultado se muestra igual.
+        try:
+            grafica = datos_grafica(f, a, b, n, limites_y, m)
+        except Exception:  # noqa: BLE001
+            grafica = None
 
         evaluaciones = (n + 1) * (m + 1)
         mensaje = (
@@ -189,6 +271,7 @@ def calcular():
             'm': m,
             'evaluaciones': evaluaciones,
             'mensaje': mensaje,
+            'grafica': grafica,
         })
     except (ErrorIntegracionMultiple, ErrorFuncion) as error:
         return jsonify({'error': str(error)}), 400
