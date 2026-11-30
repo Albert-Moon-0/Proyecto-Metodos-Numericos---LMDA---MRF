@@ -14,7 +14,7 @@
 
     <div class="bg-grid" aria-hidden="true"></div>
 
-    <div class="page page--wide">
+    <div class="page page--metodo">
         <a class="back-link" href="index.html#splines">
             <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M10 3 L5 8 L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -32,10 +32,9 @@
             </p>
         </header>
 
-        <div class="split-layout">
-
+        <div class="metodo-layout">
+            <aside class="metodo-config">
           <!-- Columna izquierda: configuración y resultado -->
-          <div class="split-layout__col">
 
             <!-- Configuración -->
             <section class="panel split-layout__config" aria-labelledby="config-title">
@@ -97,11 +96,11 @@
                     <p class="result-note" id="max-error-output"></p>
                 </div>
             </section>
+            </aside>
 
-          </div>
+            <main class="metodo-salida">
 
           <!-- Columna derecha: gráfica y, debajo, el procedimiento paso a paso -->
-          <div class="split-layout__col">
 
             <!-- Gráfica (en celular va entre la configuración y el resultado) -->
             <section class="panel split-layout__graph" aria-labelledby="graph-title">
@@ -118,8 +117,7 @@
                 <h2 id="steps-title">Procedimiento paso a paso</h2>
                 <div id="steps-sections"></div>
             </section>
-
-          </div>
+            </main>
 
         </div>
     </div>

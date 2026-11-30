@@ -81,10 +81,9 @@ def abrir_navegador():
 
 
 if __name__ == '__main__':
+    port = int(os.environ.get('PORT', 5000))
     if getattr(sys, 'frozen', False):
-        # Dentro del .exe: sin debug/reloader, y abrimos el navegador solos
         threading.Timer(0.75, abrir_navegador).start()
-        app.run(host='localhost', port=5000, debug=False)
+        app.run(host='localhost', port=port, debug=False)
     else:
-        # Modo desarrollo normal en VS Code
-        app.run(host='localhost', port=5000, debug=True)
+        app.run(host='localhost', port=port, debug=True)

@@ -44,10 +44,12 @@ const GraficaIntegracion = (function () {
                 color: COLOR.recta, opacidad: 0.3, borde: COLOR.recta, anchoBorde: 1.5 });
         });
 
-        // Nodos: sin repetir los extremos compartidos entre grupos
+        // Nodos: sin repetir los extremos compartidos entre grupos. Con demasiados
+        // (más de 40) se omiten: serían una nube de puntos que tapa la curva.
         const vistos = new Set();
         let indice = 0;
-        grupos.forEach((grupo) => {
+        const totalNodos = new Set(grupos.flatMap((gr) => gr.xs)).size;
+        (totalNodos > 40 ? [] : grupos).forEach((grupo) => {
             grupo.xs.forEach((x, i) => {
                 if (vistos.has(x)) { return; }
                 vistos.add(x);

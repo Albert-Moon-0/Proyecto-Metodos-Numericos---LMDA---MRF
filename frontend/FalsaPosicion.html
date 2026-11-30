@@ -7,13 +7,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="layout-grafica.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
     <div class="bg-grid" aria-hidden="true"></div>
 
-    <div class="page">
+    <div class="page page--metodo">
         <a class="back-link" href="index.html">
             <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M10 3 L5 8 L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -31,6 +32,11 @@
             </p>
         </header>
 
+        <nav class="modulo-nav" data-modulo="raices"></nav>
+
+        <div class="metodo-layout">
+
+            <aside class="metodo-config">
         <section class="panel" aria-labelledby="config-title">
             <h2 id="config-title">Configuración</h2>
 
@@ -59,6 +65,15 @@
             </div>
 
             <button class="btn" id="calcular-falsa-posicion" type="button">Calcular raíz</button>
+        </section>
+            </aside>
+
+            <main class="metodo-salida">
+
+                 <section class="result-panel" aria-live="polite">
+            <h2>Resultado</h2>
+            <p id="result"></p>
+            <p id="error-message" class="error-text"></p>
         </section>
 
         <section class="panel panel--grafica" aria-labelledby="graph-title">
@@ -97,11 +112,8 @@
             </div>
         </section>
 
-        <section class="result-panel" aria-live="polite">
-            <h2>Resultado</h2>
-            <p id="result"></p>
-            <p id="error-message" class="error-text"></p>
-        </section>
+       
+            </main>
     </div>
 
     <script src="js/api.js"></script>
@@ -111,5 +123,6 @@
     <script src="js/graficas/grafica-iterativa.js"></script>
     <script src="js/graficas/grafica-falsa-posicion.js"></script>
     <script src="js/falsa-posicion.js"></script>
+    <script src="js/layout-metodo.js"></script>
 </body>
 </html>

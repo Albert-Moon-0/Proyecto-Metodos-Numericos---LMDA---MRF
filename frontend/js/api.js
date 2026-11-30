@@ -9,9 +9,10 @@
 // apunta al mismo servidor.
 // Si abren la web desde ngrok, usa la URL de ngrok automáticamente. 
 // Si la abren en local (Live Server), usa localhost:5000
-const API_BASE_URL = window.location.hostname.includes('ngrok') 
-    ? window.location.origin 
-    : 'http://localhost:5000';
+
+const API_BASE_URL = window.location.protocol === 'file:' || window.location.port === '5500'
+    ? 'http://localhost:5000'   // file:// o Live Server
+    : window.location.origin;   // Render, ngrok o python app.py
 
 /**
  * Hace un POST en formato JSON hacia el backend y devuelve la respuesta
