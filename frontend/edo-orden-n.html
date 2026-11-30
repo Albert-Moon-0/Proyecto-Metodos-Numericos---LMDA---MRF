@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDO de orden n con valor inicial — Métodos Numéricos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="layout-grafica.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <!-- page--metodo: configuración angosta a la izquierda; resultado, gráfica y tabla a la derecha -->
+    <div class="page page--metodo">
+        <a class="back-link" href="index.html#edo">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 3 L5 8 L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Volver al proyecto
+        </a>
+
+        <header class="page-header">
+            <p class="page-header__kicker">Aproximación de ecuaciones diferenciales ordinarias</p>
+            <h1>EDO de orden n con valor inicial</h1>
+            <p class="page-header__intro">
+                Convierte y⁽ᵐ⁾(t) = f(t, y, y′, …, y⁽ᵐ⁻¹⁾) en un sistema de m ecuaciones de
+                primer orden con el cambio u₁ = y, u₂ = y′, … y lo resuelve paso a paso con
+                Euler, Punto medio, Heun o Runge-Kutta 4.
+            </p>
+        </header>
+
+        <!-- Pestañas con los métodos del mismo módulo (se llenan desde js/layout-metodo.js) -->
+        <nav class="modulo-nav" data-modulo="edo"></nav>
+
+        <div class="metodo-layout">
+
+            <!-- Izquierda: solo lo necesario para calcular -->
+            <aside class="metodo-config">
+                <section class="panel" aria-labelledby="config-title">
+                    <h2 id="config-title">Configuración</h2>
+
+                    <div class="subsection">
+                        <p class="subsection__title">Orden de la ecuación</p>
+                        <div class="segmented" role="group" aria-label="Orden de la ecuación">
+                            <button class="segmented__btn is-active" type="button" data-grupo="orden" data-valor="1" aria-pressed="true">1</button>
+                            <button class="segmented__btn" type="button" data-grupo="orden" data-valor="2" aria-pressed="false">2</button>
+                            <button class="segmented__btn" type="button" data-grupo="orden" data-valor="3" aria-pressed="false">3</button>
+                            <button class="segmented__btn" type="button" data-grupo="orden" data-valor="4" aria-pressed="false">4</button>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <p class="subsection__title">Método de un paso</p>
+                        <div class="segmented segmented--wrap" role="group" aria-label="Método">
+                            <button class="segmented__btn" type="button" data-grupo="metodo" data-valor="euler" aria-pressed="false">Euler</button>
+                            <button class="segmented__btn" type="button" data-grupo="metodo" data-valor="punto_medio" aria-pressed="false">Punto medio</button>
+                            <button class="segmented__btn" type="button" data-grupo="metodo" data-valor="heun" aria-pressed="false">Heun</button>
+                            <button class="segmented__btn is-active" type="button" data-grupo="metodo" data-valor="rk4" aria-pressed="true">RK-4</button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="function-input">Derivada mayor despejada</label>
+                        <input type="text" id="function-input" placeholder="Ejemplo: exp(2*t)*sin(t) + 2*yp - 2*y">
+                        <p class="formula-hint" id="formula-hint"></p>
+                    </div>
+
+                    <!-- Lo llena edo-orden-n.js según el orden elegido -->
+                    <div class="subsection">
+                        <p class="subsection__title">Condiciones iniciales en t = a</p>
+                        <div class="field-row" id="iniciales-row"></div>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="point-a">Punto a</label>
+                            <input type="text" id="point-a" placeholder="0">
+                        </div>
+                        <div class="field">
+                            <label for="point-b">Punto b</label>
+                            <input type="text" id="point-b" placeholder="1">
+                        </div>
+                        <div class="field">
+                            <label for="subintervals">Subintervalos n</label>
+                            <input type="text" id="subintervals" placeholder="10">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="exact-input">Solución exacta y(t) <span class="field__opcional">(opcional)</span></label>
+                        <input type="text" id="exact-input" placeholder="Ejemplo: 0.2*exp(2*t)*(sin(t) - 2*cos(t))">
+                        <p class="formula-hint">
+                            Si la dejas vacía, el error se mide contra una solución de referencia
+                            calculada con RK-4 y un paso mucho más fino.
+                        </p>
+                    </div>
+
+                    <button class="btn" id="calcular-edo-orden-n" type="button">Resolver ecuación</button>
+
+                    <div class="subsection">
+                        <p class="subsection__title">Ejemplos rápidos</p>
+                        <div class="ejemplos" id="ejemplos"></div>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Derecha: lo que se quiere ver, en grande -->
+            <main class="metodo-salida">
+                <section class="result-panel" aria-live="polite">
+                    <h2>Resultado</h2>
+                    <p id="result"></p>
+                    <p id="error-message" class="error-text"></p>
+                    <div class="resumen-grid" id="resumen" hidden></div>
+                </section>
+
+                <section class="panel panel--sistema" aria-labelledby="sistema-title">
+                    <h2 id="sistema-title">Sistema equivalente de primer orden</h2>
+                    <p class="steps-description">
+                        Con u₁ = y, u₂ = y′, …, u_m = y⁽ᵐ⁻¹⁾ la ecuación de orden m se vuelve
+                        un sistema de m ecuaciones de primer orden, y el método se aplica a
+                        todas las componentes a la vez.
+                    </p>
+                    <div class="sistema-box" id="sistema-box">
+                        <p class="sistema-vacio">Aquí aparecerá el sistema al resolver la ecuación.</p>
+                    </div>
+                </section>
+
+                <section class="panel panel--grafica" aria-labelledby="graph-title">
+                    <h2 id="graph-title">Gráfica</h2>
+
+                    <div class="grafica-tabs" id="graph-tabs" role="tablist" hidden>
+                        <button class="grafica-tabs__btn is-active" type="button" data-vista="solucion" role="tab" aria-selected="true">Solución</button>
+                        <button class="grafica-tabs__btn" type="button" data-vista="error" role="tab" aria-selected="false">Error</button>
+                        <button class="grafica-tabs__btn" type="button" data-vista="convergencia" role="tab" aria-selected="false">Convergencia</button>
+                        <button class="grafica-tabs__btn" type="button" data-vista="fase" role="tab" aria-selected="false">Plano fase</button>
+                    </div>
+
+                    <p class="graph-empty" id="graph-empty">La gráfica aparecerá aquí al resolver la ecuación.</p>
+
+                    <div class="graph-frame" id="graph-frame" hidden>
+                        <svg id="graph-svg" class="graph-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+                    </div>
+
+                    <p class="graph-nota" id="graph-nota" hidden></p>
+
+                    <div class="graph-controls" id="graph-controls" hidden>
+                        <button class="btn btn--ghost btn--small" id="graph-play" type="button">▶ Animar</button>
+                        <input type="range" id="graph-iter" min="0" max="1" value="1" aria-label="Paso mostrado en la gráfica">
+                        <span class="graph-controls__texto" id="graph-iter-texto"></span>
+                        <label class="graph-controls__check">
+                            <input type="checkbox" id="graph-log"> Escala log en el error
+                        </label>
+                    </div>
+
+                    <div class="graph-legend" id="graph-legend"></div>
+                </section>
+
+                <section class="panel panel--tabla" aria-labelledby="table-title">
+                    <h2 id="table-title">Tabla de pasos</h2>
+                    <p class="steps-description">
+                        Cada fila es un paso t_i → t_{i+1}. w₁ es la aproximación de y(t_i),
+                        w₂ la de y′(t_i), y así sucesivamente. Las constantes K muestran las
+                        etapas internas del método en cada paso.
+                    </p>
+                    <div id="steps-sections"></div>
+                </section>
+            </main>
+
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/tablas-y-recursos.js"></script>
+    <script src="js/tabla-pasos.js"></script>
+    <script src="js/graficas/grafica-edo-orden-n.js"></script>
+    <script src="js/edo-orden-n.js"></script>
+    <script src="js/layout-metodo.js"></script>
+</body>
+</html>

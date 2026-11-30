@@ -46,4 +46,6 @@ MODULOS = [
     'cuadratura_gaussiana',
     'integracion-multiple',
     'runge_kutta',
+    'edo_orden_n',
+
 ]

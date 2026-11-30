@@ -1736,3 +1736,314 @@ select:focus-visible {
     border-radius: 999px;
     box-shadow: inset 0 0 0 1px var(--chip, var(--border-strong));
 }
+
+/* ===========================================================================
+   EDO de orden n con valor inicial
+   Pega este bloque AL FINAL de frontend/styles.css (el proyecto usa una sola
+   hoja de estilos). Todo va con el prefijo de sus propias clases para no
+   chocar con lo que ya existe.
+   =========================================================================== */
+
+/* --- Botones segmentados que se van a dos renglones ----------------------- */
+.segmented--wrap {
+    flex-wrap: wrap;
+}
+
+.field__opcional {
+    font-weight: 400;
+    color: rgba(203, 213, 225, .55);
+}
+
+/* --- Ejemplos rápidos ----------------------------------------------------- */
+.ejemplos {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ejemplos__btn {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: .82rem;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: #cbd5e1;
+    background: rgba(148, 163, 184, .06);
+    border: 1px solid rgba(148, 163, 184, .15);
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+
+.ejemplos__btn:hover {
+    color: #e2e8f0;
+    background: rgba(34, 211, 238, .08);
+    border-color: rgba(34, 211, 238, .35);
+}
+
+/* --- Tarjetas de resumen bajo el resultado -------------------------------- */
+.resumen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.resumen-card {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(148, 163, 184, .05);
+    border: 1px solid rgba(148, 163, 184, .15);
+}
+
+.resumen-card__etiqueta {
+    margin: 0;
+    font-size: .72rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: rgba(203, 213, 225, .6);
+}
+
+.resumen-card__valor {
+    margin: 4px 0 2px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    color: #22d3ee;
+    word-break: break-all;
+}
+
+.resumen-card__pie {
+    margin: 0;
+    font-size: .72rem;
+    color: rgba(203, 213, 225, .5);
+}
+
+/* --- Sistema equivalente de primer orden ---------------------------------- */
+.sistema-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.sistema-box__col {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(37, 99, 235, .06);
+    border: 1px solid rgba(37, 99, 235, .22);
+}
+
+.sistema-box__titulo {
+    margin: 0 0 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: rgba(203, 213, 225, .65);
+}
+
+.sistema-box__linea {
+    margin: 0 0 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .85rem;
+    color: #e2e8f0;
+    word-break: break-word;
+}
+
+.sistema-vacio {
+    margin: 0;
+    font-size: .85rem;
+    color: rgba(203, 213, 225, .5);
+}
+
+/* --- Pestañas de la gráfica ----------------------------------------------- */
+.grafica-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0 14px;
+}
+
+.grafica-tabs__btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .84rem;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    color: rgba(203, 213, 225, .7);
+    background: transparent;
+    border: 1px solid rgba(148, 163, 184, .18);
+    cursor: pointer;
+    transition: all .15s ease;
+}
+
+.grafica-tabs__btn:hover {
+    color: #e2e8f0;
+    border-color: rgba(34, 211, 238, .4);
+}
+
+.grafica-tabs__btn.is-active {
+    color: #0b1120;
+    background: #22d3ee;
+    border-color: #22d3ee;
+}
+
+.grafica-tabs__btn[hidden] {
+    display: none;
+}
+
+/* Ojo: display:flex le gana al atributo [hidden] del navegador, hay que decirlo. */
+.grafica-tabs[hidden],
+.graph-controls[hidden],
+.graph-legend[hidden],
+.resumen-grid[hidden] {
+    display: none;
+}
+
+/* --- Lienzo de la gráfica ------------------------------------------------- */
+.panel--grafica .graph-frame {
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, .15);
+    background: radial-gradient(120% 120% at 50% 0%, rgba(37, 99, 235, .10), transparent 65%);
+    padding: 6px;
+}
+
+.graph-svg {
+    display: block;
+    width: 100%;
+    height: 420px;
+}
+
+.graph-nota {
+    margin: 10px 0 0;
+    font-size: .8rem;
+    line-height: 1.5;
+    color: rgba(203, 213, 225, .6);
+}
+
+/* Ejes, rejilla y textos del SVG */
+.graph-svg .g-rejilla line {
+    stroke: rgba(148, 163, 184, .10);
+    stroke-width: 1;
+}
+
+.graph-svg .g-eje {
+    stroke: rgba(148, 163, 184, .35);
+    stroke-width: 1.2;
+}
+
+.graph-svg .g-cero {
+    stroke: rgba(148, 163, 184, .30);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+}
+
+.graph-svg .g-eje-texto {
+    fill: rgba(203, 213, 225, .55);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+}
+
+.graph-svg .g-eje-titulo {
+    fill: rgba(203, 213, 225, .75);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.graph-svg .g-vacio {
+    fill: rgba(203, 213, 225, .45);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+}
+
+.graph-svg .g-nodo {
+    stroke: #0b1120;
+    stroke-width: 1;
+}
+
+.graph-svg .g-cursor-linea {
+    stroke: rgba(226, 232, 240, .35);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+}
+
+.graph-svg .g-cursor-caja {
+    fill: rgba(9, 14, 28, .92);
+    stroke: rgba(148, 163, 184, .28);
+}
+
+.graph-svg .g-cursor-texto {
+    fill: #e2e8f0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+}
+
+/* --- Controles (animación, deslizador, escala log) ------------------------ */
+.graph-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.graph-controls input[type="range"] {
+    flex: 1 1 200px;
+    min-width: 160px;
+    accent-color: #22d3ee;
+}
+
+.graph-controls__texto {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .78rem;
+    color: rgba(203, 213, 225, .65);
+    white-space: nowrap;
+}
+
+.graph-controls__check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .8rem;
+    color: rgba(203, 213, 225, .7);
+    cursor: pointer;
+}
+
+.graph-controls__check input {
+    accent-color: #8b5cf6;
+}
+
+/* --- Leyenda (clic para ocultar una serie) -------------------------------- */
+.graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.graph-legend__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: .8rem;
+    color: #cbd5e1;
+    background: rgba(148, 163, 184, .06);
+    border: 1px solid rgba(148, 163, 184, .15);
+    cursor: pointer;
+    transition: opacity .15s ease;
+}
+
+.graph-legend__item.is-oculta {
+    opacity: .4;
+    text-decoration: line-through;
+}
+
+.graph-legend__color {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+}
