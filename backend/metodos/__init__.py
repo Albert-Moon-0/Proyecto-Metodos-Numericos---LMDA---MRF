@@ -47,5 +47,6 @@ MODULOS = [
     'integracion-multiple',
     'runge_kutta',
     'edo_orden_n',
+    'comparativa_raices',
 
 ]

@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 ['Steffenson.html', 'Steffensen'],
                 ['Muller.html', 'Müller'],
                 ['Deflacion.html', 'Deflación'],
+                ['comparativa-raices.html', 'Comparativa de Métodos'],
             ],
         },
         integracion: {

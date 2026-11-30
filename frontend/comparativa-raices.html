@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparativa de métodos — Métodos Numéricos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="layout-grafica.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <div class="page page--metodo">
+        <a class="back-link" href="index.html#raices">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 3 L5 8 L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Volver al proyecto
+        </a>
+
+        <header class="page-header">
+            <p class="page-header__kicker">Raíces de ecuaciones</p>
+            <h1>Comparativa de métodos</h1>
+            <p class="page-header__intro">
+                Corre varios métodos sobre la misma f(x) y los mide lado a lado:
+                iteraciones, evaluaciones de f, tiempo, error contra una raíz de
+                referencia y orden de convergencia experimental.
+            </p>
+        </header>
+
+        <nav class="modulo-nav" data-modulo="raices"></nav>
+
+        <div class="metodo-layout">
+
+            <!-- Izquierda: configuración -->
+            <aside class="metodo-config">
+                <section class="panel" aria-labelledby="config-title">
+                    <h2 id="config-title">Configuración</h2>
+
+                    <div class="field">
+                        <label for="function-input">Función f(x)</label>
+                        <input type="text" id="function-input" placeholder="Ejemplo: x**3 - x - 2">
+                    </div>
+
+                    <div class="field">
+                        <label for="function-g-input">Función g(x) <span class="field__opcional">(para Punto fijo y Steffensen)</span></label>
+                        <input type="text" id="function-g-input" placeholder="Ejemplo: (x + 2)**(1/3)">
+                        <p class="formula-hint">
+                            Despeje x = g(x) equivalente a f(x) = 0. Si lo dejas vacío,
+                            esos dos métodos se saltan.
+                        </p>
+                    </div>
+
+                    <div class="subsection">
+                        <p class="subsection__title">Datos de arranque</p>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="point-a">a <span class="field__uso">bisec. / falsa pos.</span></label>
+                                <input type="text" id="point-a" placeholder="1">
+                            </div>
+                            <div class="field">
+                                <label for="point-b">b <span class="field__uso">bisec. / falsa pos.</span></label>
+                                <input type="text" id="point-b" placeholder="2">
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="p0-input">p₀ <span class="field__uso">Newton, secante, p. fijo…</span></label>
+                                <input type="text" id="p0-input" placeholder="1.5">
+                            </div>
+                            <div class="field">
+                                <label for="p1-input">p₁ <span class="field__uso">secante, Müller</span></label>
+                                <input type="text" id="p1-input" placeholder="1.6">
+                            </div>
+                            <div class="field">
+                                <label for="p2-input">p₂ <span class="field__uso">Müller</span></label>
+                                <input type="text" id="p2-input" placeholder="1.7">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="tolerance">Error máximo</label>
+                            <input type="text" id="tolerance" placeholder="1e-10">
+                        </div>
+                        <div class="field">
+                            <label for="max-iterations">Iteraciones máx.</label>
+                            <input type="text" id="max-iterations" placeholder="60">
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <p class="subsection__title">Métodos a comparar</p>
+                        <div class="metodos-lista" id="metodos-lista">
+                            <p class="sistema-vacio">Cargando métodos disponibles…</p>
+                        </div>
+                    </div>
+
+                    <button class="btn" id="comparar-metodos" type="button">Comparar métodos</button>
+
+                    <div class="subsection">
+                        <p class="subsection__title">Casos de prueba</p>
+                        <div class="ejemplos" id="casos"></div>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Derecha: resultados -->
+            <main class="metodo-salida">
+                <section class="result-panel" aria-live="polite">
+                    <h2>Resultado</h2>
+                    <p id="result"></p>
+                    <p id="error-message" class="error-text"></p>
+                    <div class="resumen-grid" id="ganadores" hidden></div>
+                </section>
+
+                <section class="panel panel--grafica" aria-labelledby="graph-title">
+                    <h2 id="graph-title">Gráficas</h2>
+
+                    <div class="grafica-tabs" id="graph-tabs" role="tablist" hidden>
+                        <button class="grafica-tabs__btn is-active" type="button" data-vista="convergencia" role="tab" aria-selected="true">Convergencia</button>
+                        <button class="grafica-tabs__btn" type="button" data-vista="residuo" role="tab" aria-selected="false">Residuo |f(x)|</button>
+                        <button class="grafica-tabs__btn" type="button" data-vista="iteraciones" role="tab" aria-selected="false">Iteraciones</button>
+                        <button class="grafica-tabs__btn" type="button" data-vista="evaluaciones" role="tab" aria-selected="false">Evaluaciones</button>
+                        <button class="grafica-tabs__btn" type="button" data-vista="tiempo" role="tab" aria-selected="false">Tiempo</button>
+                        <button class="grafica-tabs__btn" type="button" data-vista="costo" role="tab" aria-selected="false">Costo vs precisión</button>
+                    </div>
+
+                    <p class="graph-empty" id="graph-empty">La gráfica aparecerá aquí al comparar los métodos.</p>
+
+                    <div class="graph-frame" id="graph-frame" hidden>
+                        <svg id="graph-svg" class="graph-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+                    </div>
+
+                    <p class="graph-nota" id="graph-nota" hidden></p>
+                    <div class="graph-legend" id="graph-legend"></div>
+                </section>
+
+                <section class="panel panel--tabla" aria-labelledby="table-title">
+                    <h2 id="table-title">Tabla comparativa</h2>
+                    <p class="steps-description">
+                        Haz clic en un encabezado para ordenar. El error se mide contra una raíz de
+                        referencia obtenida por bisección a precisión de máquina, no contra el propio
+                        método: así ninguno se califica a sí mismo.
+                    </p>
+                    <div class="table-wrap">
+                        <table class="tabla-comparativa" id="tabla-comparativa">
+                            <thead id="tabla-head"></thead>
+                            <tbody id="tabla-body"></tbody>
+                        </table>
+                    </div>
+                    <div id="no-disponibles"></div>
+                </section>
+            </main>
+
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/tablas-y-recursos.js"></script>
+    <script src="js/graficas/grafica-comparativa-raices.js"></script>
+    <script src="js/comparativa-raices.js"></script>
+    <script src="js/layout-metodo.js"></script>
+</body>
+</html>
