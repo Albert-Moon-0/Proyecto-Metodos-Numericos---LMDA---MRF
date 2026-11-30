@@ -69,7 +69,6 @@ from metodos.comun.parser_funciones import (
     ErrorFuncion,
     _compilar_codigo,
     _entorno_base,
-    _evaluar,
     _leer_entero_positivo,
     _leer_numero,
     _preparar_arbol,
@@ -96,19 +95,43 @@ class ErrorEdoOrdenN(Exception):
 # ---------------------------------------------------------------------------
 #
 # Se reutiliza el parser seguro del proyecto (metodos/comun/parser_funciones.py),
-# el mismo que usa integracion_multiple.py para f(x, y).
+# el mismo que usa integracion_multiple.py para f(x, y):
 #
-# >>> SI LA FIRMA DE _preparar_arbol / _evaluar EN TU parser_funciones.py ES
-# >>> DISTINTA, EL ÚNICO LUGAR QUE HAY QUE TOCAR ES ESTA FUNCIÓN.
+#   _preparar_arbol  valida la expresión (sólo nombres y operaciones permitidos)
+#   _compilar_codigo la compila
+#   _entorno_base    da el entorno restringido (sin builtins)
+#
+# La evaluación se hace aquí y NO con el ayudante privado `_evaluar`, porque esa
+# función cambia de firma entre versiones del parser (en algunas pide un
+# argumento `punto` adicional). Como el árbol ya viene validado y el entorno ya
+# viene restringido, evaluarlo aquí es exactamente igual de seguro y este archivo
+# deja de depender de un detalle interno que puede cambiar.
 
 def _crear_funcion_multi(texto, variables, nombre_funcion):
     """Devuelve una función de Python a partir del texto, con varias variables."""
     arbol = _preparar_arbol(texto, variables=variables, nombre_funcion=nombre_funcion)
     codigo = _compilar_codigo(arbol)
-    entorno = _entorno_base()
+    globales = dict(_entorno_base())
+    nombres = tuple(variables)
 
     def evaluar(**valores):
-        return _evaluar(codigo, entorno, valores)
+        resultado = eval(codigo, globales, valores)  # noqa: S307 - árbol ya validado
+        # Si el parser compila la expresión como una lambda en vez de como una
+        # expresión suelta, lo que regresa es una función: se llama con el punto.
+        if callable(resultado):
+            resultado = resultado(*[valores[nombre] for nombre in nombres])
+        return resultado
+
+    # Prueba temprana: así un error de sintaxis o un nombre desconocido se avisa
+    # de inmediato y con mensaje claro, no a media integración.
+    try:
+        evaluar(**{nombre: 1.0 for nombre in nombres})
+    except ErrorFuncion:
+        raise
+    except (ValueError, ZeroDivisionError, OverflowError):
+        pass   # el punto de prueba puede caer fuera del dominio; eso no es error
+    except Exception as error:  # noqa: BLE001
+        raise ErrorEdoOrdenN(f'No se pudo evaluar {nombre_funcion}: {error}')
 
     return evaluar
 

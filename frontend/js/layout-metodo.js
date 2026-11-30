@@ -40,8 +40,9 @@ document.addEventListener('DOMContentLoaded', function () {
             titulo: 'Ecuaciones diferenciales',
             metodos: [
                 ['MétodoEuler.html', 'Euler'],
-                ['MétodoTaylor.html', 'Taylor'],
+                ['MetodoTaylor.html', 'Taylor'],
                 ['RungeKutta.html', 'Runge-Kutta'],
+                ['edo-orden-n.html', 'Orden N']
             ],
         },
     };
