@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aproximación exponencial — Métodos Numéricos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="layout-grafica.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <div class="page page--metodo">
+        <a class="back-link" href="index.html#aproximacion">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 3 L5 8 L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Volver al proyecto
+        </a>
+
+        <header class="page-header">
+            <p class="page-header__kicker">Aproximación</p>
+            <h1>Aproximación exponencial</h1>
+            <p class="page-header__intro">
+                Ajusta modelos que no son lineales pero que se enderezan con logaritmos:
+                y = b·e^(ax) y y = b·xᵃ. Se transforman los datos, se resuelve la misma
+                regresión lineal por mínimos cuadrados y al final se despejan a y b.
+                Puedes correr un caso o los dos a la vez para compararlos.
+            </p>
+        </header>
+
+        <nav class="modulo-nav" data-modulo="aproximacion"></nav>
+
+        <div class="metodo-layout">
+
+            <!-- Izquierda: datos y selección de casos -->
+            <aside class="metodo-config">
+                <section class="panel" aria-labelledby="config-title">
+                    <h2 id="config-title">Puntos (xᵢ, yᵢ)</h2>
+
+                    <div class="puntos-tabla" id="puntos-tabla">
+                        <div class="puntos-tabla__encabezado">
+                            <span>i</span><span>xᵢ</span><span>yᵢ</span><span></span>
+                        </div>
+                        <div id="puntos-filas"></div>
+                    </div>
+
+                    <div class="puntos-acciones">
+                        <button class="btn btn--ghost btn--small" id="agregar-punto" type="button">+ Agregar punto</button>
+                        <button class="btn btn--ghost btn--small" id="limpiar-puntos" type="button">Limpiar</button>
+                    </div>
+
+                    <div class="field">
+                        <label for="pegar-datos">Pegar datos <span class="field__opcional">(x y por renglón)</span></label>
+                        <textarea id="pegar-datos" rows="4" placeholder="1  5.1&#10;1.25  5.79&#10;1.5  6.53"></textarea>
+                        <button class="btn btn--ghost btn--small" id="cargar-pegados" type="button">Cargar pegados</button>
+                    </div>
+
+                    <div class="subsection">
+                        <p class="subsection__title">Casos a ajustar</p>
+                        <div class="casos-lista" id="casos-lista"></div>
+                    </div>
+
+                    <button class="btn" id="calcular-exponencial" type="button">Calcular aproximación</button>
+
+                    <div class="subsection">
+                        <p class="subsection__title">Ejemplos</p>
+                        <div class="ejemplos" id="ejemplos"></div>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Derecha: resultado, procedimiento y gráficas -->
+            <main class="metodo-salida">
+                <section class="result-panel" aria-live="polite">
+                    <h2>Resultado</h2>
+                    <p id="result"></p>
+                    <p id="error-message" class="error-text"></p>
+                    <div class="modelos-grid" id="modelos" hidden></div>
+                </section>
+
+                <section class="panel" aria-labelledby="proc-title">
+                    <h2 id="proc-title">Procedimiento</h2>
+                    <div class="grafica-tabs" id="caso-tabs" role="tablist" hidden></div>
+                    <div id="procedimiento">
+                        <p class="sistema-vacio">Aparecerá aquí al calcular.</p>
+                    </div>
+                </section>
+
+                <section class="panel panel--grafica" aria-labelledby="graph-title">
+                    <h2 id="graph-title">Gráficas</h2>
+
+                    <div class="grafica-tabs" id="graph-tabs" role="tablist" hidden></div>
+
+                    <p class="graph-empty" id="graph-empty">La gráfica aparecerá aquí al calcular.</p>
+
+                    <div class="graph-frame" id="graph-frame" hidden>
+                        <svg id="graph-svg" class="graph-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+                    </div>
+
+                    <p class="graph-nota" id="graph-nota" hidden></p>
+
+                    <div class="graph-controls" id="graph-controls" hidden>
+                        <label class="graph-controls__check">
+                            <input type="checkbox" id="ver-residuos" checked> Mostrar residuos
+                        </label>
+                    </div>
+
+                    <div class="graph-legend" id="graph-legend"></div>
+                </section>
+
+                <section class="panel" aria-labelledby="evaluar-title">
+                    <h2 id="evaluar-title">Evaluar el modelo</h2>
+                    <div class="evaluar-fila">
+                        <div class="field">
+                            <label for="evaluar-caso">Caso</label>
+                            <select id="evaluar-caso" disabled></select>
+                        </div>
+                        <div class="field">
+                            <label for="evaluar-x">x</label>
+                            <input type="text" id="evaluar-x" placeholder="3">
+                        </div>
+                        <button class="btn btn--ghost btn--small" id="evaluar-boton" type="button" disabled>Evaluar</button>
+                        <p class="evaluar-resultado" id="evaluar-resultado"></p>
+                    </div>
+                </section>
+            </main>
+
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/tablas-y-recursos.js"></script>
+    <script src="js/graficas/grafica-aproximacion-exponencial.js"></script>
+    <script src="js/aproximacion-exponencial.js"></script>
+    <script src="js/layout-metodo.js"></script>
+</body>
+</html>

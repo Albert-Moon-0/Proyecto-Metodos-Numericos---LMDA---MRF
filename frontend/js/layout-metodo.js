@@ -49,7 +49,8 @@ document.addEventListener('DOMContentLoaded', function () {
         aproximacion: {
             titulo: 'Aproximación de datos',
             metodos: [
-                ['regresion-lineal.html', 'Regresión Lineal']
+                ['regresion-lineal.html', 'Aproximacion Lineal'],
+                ['aproximacion-exponencial.html', 'Aproximación Exponencial'],
             ]
         },
     };

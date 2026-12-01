@@ -52,5 +52,6 @@ MODULOS = [
     'edo_orden_n',
     'comparativa_raices',
     'regresion_lineal',
+        'aproximacion_exponencial',
 
 ]

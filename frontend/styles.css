@@ -2917,3 +2917,261 @@ select:focus-visible {
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
 }
+
+/* ===========================================================================
+   Aproximación exponencial
+   Pega esto al final de frontend/styles.css.
+
+   Reutiliza TODO el CSS que ya pegaste para Regresión lineal (captura de
+   puntos, tabla de sumatorias, ecuaciones, matrices, producto, verificación,
+   evaluar, pestañas y leyenda de gráfica). Aquí sólo van las piezas NUEVAS:
+   selección de casos, tarjetas de modelo y el bloque del despeje.
+   =========================================================================== */
+
+/* --- Selección de casos --------------------------------------------------- */
+.casos-lista { display: flex; flex-direction: column; gap: 4px; }
+
+.caso-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.caso-check:hover {
+    background: rgba(148, 163, 184, .05);
+    border-color: rgba(148, 163, 184, .14);
+}
+
+.caso-check input { margin-top: 3px; accent-color: #22d3ee; flex-shrink: 0; }
+
+.caso-check__cuerpo { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+
+.caso-check__nombre {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .88rem;
+    color: #e2e8f0;
+}
+
+.caso-check__punto {
+    width: 9px; height: 9px; border-radius: 50%;
+    display: inline-block; flex-shrink: 0;
+}
+
+.caso-check__nota {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    line-height: 1.5;
+    color: rgba(34, 211, 238, .75);
+}
+
+.caso-check__nota--requisito {
+    font-family: 'Inter', sans-serif;
+    color: rgba(203, 213, 225, .45);
+}
+
+/* --- Tarjetas de modelo --------------------------------------------------- */
+.modelos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.modelos-grid[hidden] { display: none; }
+
+.modelo-card {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(148, 163, 184, .05);
+    border: 1px solid rgba(148, 163, 184, .15);
+}
+
+.modelo-card--mejor {
+    background: rgba(34, 211, 238, .07);
+    border-color: rgba(34, 211, 238, .3);
+}
+
+.modelo-card--fallo {
+    background: rgba(250, 204, 21, .06);
+    border-color: rgba(250, 204, 21, .25);
+}
+
+.modelo-card__etiqueta {
+    margin: 0;
+    font-size: .72rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: rgba(203, 213, 225, .6);
+}
+
+.modelo-card__valor {
+    margin: 5px 0 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    color: #22d3ee;
+    word-break: break-word;
+}
+
+.modelo-card--fallo .modelo-card__valor { color: #fcd34d; font-size: .9rem; }
+
+.modelo-card__pie {
+    margin: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    line-height: 1.65;
+    color: rgba(203, 213, 225, .55);
+}
+
+.medalla { color: #facc15; }
+
+/* --- Encabezado del caso dentro del procedimiento ------------------------- */
+.caso-encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: rgba(139, 92, 246, .08);
+    border: 1px solid rgba(139, 92, 246, .25);
+}
+
+.caso-encabezado__modelo,
+.caso-encabezado__lineal {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .95rem;
+    color: #e2e8f0;
+}
+
+.caso-encabezado__lineal { color: #c4b5fd; }
+
+.caso-encabezado__flecha {
+    font-size: .76rem;
+    color: rgba(203, 213, 225, .5);
+}
+
+/* --- Títulos de cada paso ------------------------------------------------- */
+.paso-titulo {
+    margin: 26px 0 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .92rem;
+    font-weight: 600;
+    color: #f1f5f9;
+    padding-bottom: 7px;
+    border-bottom: 1px solid rgba(148, 163, 184, .13);
+}
+
+.paso-titulo:first-of-type { margin-top: 0; }
+
+/* --- Despeje de a y b ----------------------------------------------------- */
+.despeje {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 6px;
+}
+
+.despeje-paso {
+    display: flex;
+    gap: 13px;
+    padding: 11px 13px;
+    border-left: 2px solid rgba(34, 211, 238, .28);
+    background: linear-gradient(90deg, rgba(34, 211, 238, .05), transparent 70%);
+}
+
+.despeje-paso:last-child {
+    border-left-color: rgba(34, 211, 238, .7);
+    background: linear-gradient(90deg, rgba(34, 211, 238, .11), transparent 70%);
+}
+
+.despeje-paso__numero {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .74rem;
+    font-weight: 600;
+    color: #0b1120;
+    background: #22d3ee;
+}
+
+.despeje-paso__cuerpo { min-width: 0; }
+
+.despeje-paso__titulo {
+    margin: 0 0 4px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: rgba(203, 213, 225, .6);
+}
+
+.despeje-paso__formula {
+    margin: 0 0 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .95rem;
+    color: #e2e8f0;
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+.despeje-paso__nota {
+    margin: 0;
+    font-size: .76rem;
+    line-height: 1.55;
+    color: rgba(203, 213, 225, .5);
+}
+
+.despeje-final {
+    margin: 16px 0 0;
+    padding: 13px 16px;
+    border-radius: 10px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.15rem;
+    color: #22d3ee;
+    background: rgba(34, 211, 238, .09);
+    border: 1px solid rgba(34, 211, 238, .32);
+    word-break: break-word;
+}
+
+/* --- Caso que no se pudo ajustar ------------------------------------------ */
+.caso-error {
+    margin: 0;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: .85rem;
+    line-height: 1.55;
+    color: #fcd34d;
+    background: rgba(250, 204, 21, .07);
+    border: 1px solid rgba(250, 204, 21, .27);
+}
+
+/* --- Selector dentro de "Evaluar" ----------------------------------------- */
+.evaluar-fila select {
+    background: rgba(2, 6, 23, .6);
+    border: 1px solid rgba(148, 163, 184, .2);
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: #e2e8f0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .82rem;
+    min-width: 190px;
+}
+
+.evaluar-fila select:focus { outline: none; border-color: rgba(34, 211, 238, .5); }
+.evaluar-fila .field { max-width: 230px; }
