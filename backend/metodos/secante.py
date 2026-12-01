@@ -13,7 +13,7 @@ import math
 
 from flask import Blueprint, jsonify, request
 
-from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion
+from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion, leer_max_iteraciones
 from metodos.comun.grafica import armar_grafica_dos_puntos 
 
 blueprint = Blueprint('secante', __name__, url_prefix='/api/secante')
@@ -89,7 +89,7 @@ def calcular():
         p0 = _leer_numero(datos.get('a'), 'Punto p0')
         p1 = _leer_numero(datos.get('b'), 'Punto p1')
         tolerancia = _leer_numero(datos.get('tolerancia'), 'Error máximo')
-        max_iteraciones = _leer_entero_positivo(datos.get('maxIteraciones'), 'Iteraciones máximas')
+        max_iteraciones = leer_max_iteraciones(datos.get('maxIteraciones'), ErrorSecante)
 
         if p0 == p1:
             raise ErrorSecante('Los puntos deben ser distintos.')

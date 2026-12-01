@@ -19,7 +19,7 @@ import math
 from flask import Blueprint, jsonify, request
 
 from metodos.comun.derivador import ErrorDerivada, crear_funcion_y_derivada
-from metodos.comun.parser_funciones import ErrorFuncion
+from metodos.comun.parser_funciones import ErrorFuncion, leer_max_iteraciones
 from metodos.comun.grafica import armar_grafica_sucesion    
 
 blueprint = Blueprint('newton_raphson', __name__, url_prefix='/api/newton-raphson')
@@ -93,7 +93,7 @@ def calcular():
 
         p0 = _leer_numero(datos.get('p0'), 'Aproximación inicial p0')
         tolerancia = _leer_numero(datos.get('tolerancia'), 'Error máximo')
-        max_iteraciones = _leer_entero_positivo(datos.get('maxIteraciones'), 'Iteraciones máximas')
+        max_iteraciones = leer_max_iteraciones(datos.get('maxIteraciones'), ErrorNewtonRaphson)
 
         if tolerancia <= 0:
             raise ErrorNewtonRaphson('El error máximo debe ser mayor que cero.')

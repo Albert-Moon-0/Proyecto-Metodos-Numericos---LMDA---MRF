@@ -18,7 +18,7 @@ import math
 
 from flask import Blueprint, jsonify, request
 
-from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion
+from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion, leer_max_iteraciones
 from metodos.comun.grafica import armar_grafica_dos_puntos 
 
 blueprint = Blueprint('falsa_posicion', __name__, url_prefix='/api/falsa-posicion')
@@ -58,6 +58,11 @@ def calcular_falsa_posicion(f, a, b, tolerancia, max_iteraciones):
 
     iteraciones = []
     c = a
+    # El error se mide entre aproximaciones consecutivas. Medirlo contra b no
+    # sirve: en falsa posición un extremo suele quedarse fijo y |c - b| nunca
+    # baja de cierto valor, así que el método "no convergía" aun con la raíz
+    # ya encontrada (p. ej. x² - 2 en [1, 2]).
+    c_anterior = b
 
     for i in range(1, max_iteraciones + 1):
         fa = f(a)
@@ -70,7 +75,7 @@ def calcular_falsa_posicion(f, a, b, tolerancia, max_iteraciones):
         c = b - fb * (b - a) / (fb - fa)
         fc = f(c)
 
-        error_absoluto = abs(c - b)
+        error_absoluto = abs(c - c_anterior)
         error_aproximado = error_absoluto / abs(c) if c != 0 else error_absoluto
 
         iteraciones.append({
@@ -93,6 +98,7 @@ def calcular_falsa_posicion(f, a, b, tolerancia, max_iteraciones):
             b = c
         else:
             a = c
+        c_anterior = c
 
     return c, iteraciones, False
 
@@ -105,7 +111,7 @@ def calcular():
         a = _leer_numero(datos.get('a'), 'Punto a')
         b = _leer_numero(datos.get('b'), 'Punto b')
         tolerancia = _leer_numero(datos.get('tolerancia'), 'Error máximo')
-        max_iteraciones = _leer_entero_positivo(datos.get('maxIteraciones'), 'Iteraciones máximas')
+        max_iteraciones = leer_max_iteraciones(datos.get('maxIteraciones'), ErrorFalsaPosicion)
 
         if a == b:
             raise ErrorFalsaPosicion('Los puntos "a" y "b" deben ser distintos.')

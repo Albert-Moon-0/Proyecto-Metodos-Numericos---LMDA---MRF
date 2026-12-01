@@ -38,6 +38,7 @@ from flask import Blueprint, jsonify, request
 
 from metodos.muller import ErrorMuller, calcular_muller
 from metodos.comun.grafica import armar_grafica_deflacion
+from metodos.comun.parser_funciones import leer_max_iteraciones
 
 blueprint = Blueprint('deflacion', __name__, url_prefix='/api/deflacion')
 
@@ -205,7 +206,7 @@ def calcular():
         p1 = _leer_numero(datos.get('p1'), 'Punto p1')
         p2 = _leer_numero(datos.get('p2'), 'Punto p2')
         tolerancia = _leer_numero(datos.get('tolerancia'), 'Error máximo')
-        max_iteraciones = _leer_entero_positivo(datos.get('maxIteraciones'), 'Iteraciones máximas')
+        max_iteraciones = leer_max_iteraciones(datos.get('maxIteraciones'), ErrorDeflacion)
 
         if len({p0, p1, p2}) < 3:
             raise ErrorDeflacion('Los puntos p0, p1 y p2 deben ser distintos entre sí.')

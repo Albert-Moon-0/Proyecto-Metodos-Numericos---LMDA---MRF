@@ -19,7 +19,7 @@ import math
 from flask import Blueprint, jsonify, request
 
 from metodos.comun.grafica import armar_grafica
-from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion, _leer_entero_positivo, _leer_numero
+from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion, _leer_entero_positivo, _leer_numero, leer_max_iteraciones
 
 blueprint = Blueprint('biseccion', __name__, url_prefix='/api/biseccion')
 
@@ -78,7 +78,7 @@ def calcular():
         a = _leer_numero(datos.get('a'), 'Punto a', ErrorBiseccion)
         b = _leer_numero(datos.get('b'), 'Punto b', ErrorBiseccion)
         tolerancia = _leer_numero(datos.get('tolerancia'), 'Error máximo', ErrorBiseccion)
-        max_iteraciones = _leer_entero_positivo(datos.get('maxIteraciones'), 'Iteraciones máximas', ErrorBiseccion)
+        max_iteraciones = leer_max_iteraciones(datos.get('maxIteraciones'), ErrorBiseccion)
 
         if a == b:
             raise ErrorBiseccion('Los puntos "a" y "b" deben ser distintos.')

@@ -22,7 +22,7 @@ import math
 
 from flask import Blueprint, jsonify, request
 
-from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion
+from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion, leer_max_iteraciones
 from metodos.comun.grafica import armar_grafica_steffensen
 
 blueprint = Blueprint('steffensen', __name__, url_prefix='/api/steffensen')
@@ -97,7 +97,7 @@ def calcular():
 
         x0 = _leer_numero(datos.get('x0'), 'Valor inicial x0')
         tolerancia = _leer_numero(datos.get('tolerancia'), 'Error máximo')
-        max_iteraciones = _leer_entero_positivo(datos.get('maxIteraciones'), 'Iteraciones máximas')
+        max_iteraciones = leer_max_iteraciones(datos.get('maxIteraciones'), ErrorSteffensen)
 
         if tolerancia <= 0:
             raise ErrorSteffensen('El error máximo debe ser mayor que cero.')

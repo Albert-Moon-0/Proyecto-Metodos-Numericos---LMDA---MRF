@@ -1,6 +1,5 @@
 {
   "0": "Libreria Cytoscape (vendor)",
-  "1": "Parser y derivacion de funciones",
   "2": "Backend derivacion numerica",
   "3": "Muller y deflacion",
   "4": "Interpolacion de Lagrange",
@@ -9,7 +8,6 @@
   "8": "Backend Runge-Kutta",
   "10": "Graficas SVG de paginas",
   "13": "Backend metodo de Taylor",
-  "14": "Aplicacion Flask",
   "16": "UI cuadratura gaussiana",
   "17": "UI derivacion numerica",
   "18": "Interpolacion: paginas y tablas",

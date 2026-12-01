@@ -1,46 +1,9 @@
 # Proyecto Métodos Numéricos — LMDA · MRF
 
-Backend en **Python (Flask)** + Frontend en **HTML/CSS/JavaScript**.
+Aplicación web para estudiar métodos numéricos paso a paso: cada método muestra
+su tabla de iteraciones, las fórmulas aplicadas y una gráfica.
 
-## Estructura
-
-```
-proyecto-metodos-numericos/
-├── .gitignore
-├── backend/
-│   ├── app.py                     # Servidor Flask (API + sirve el frontend)
-│   ├── requirements.txt
-│   └── metodos/
-│       ├── __init__.py            # Registro central de métodos (lista MODULOS)
-│       ├── comun/
-│       │   ├── parser_funciones.py  # Parser seguro de f(x): trig, e^x, log, algebraicas...
-│       │   └── derivador.py         # Derivada simbólica exacta (Newton-Raphson, Punto Fijo, ...)
-│       ├── punto_flotante.py      # Conversión IEEE 754
-│       ├── biseccion.py           # Bisección
-│       ├── secante.py             # Secante
-│       ├── falsa_posicion.py      # Falsa Posición
-│       ├── newton_raphson.py      # Newton-Raphson
-│       ├── punto_fijo.py          # Punto Fijo (con análisis de existencia/unicidad)
-│       ├── steffenson.py          # Steffensen (aceleración de Aitken)
-│       ├── muller.py              # Müller (raíces reales y complejas)
-│       ├── deflacion.py           # Deflación (todas las raíces de un polinomio)
-│       ├── trapecio_simpsons.py   # Trapecio, Simpson 1/3 y 3/8 (simples y compuestas)
-│       ├── derivacion_numerica.py # Derivación numérica: 2, 3 y 5 puntos (tabla o f(x))
-│       ├── euler.py               # Euler para EDO de valor inicial
-│       └── taylor.py              # Taylor de orden p para EDO de valor inicial
-└── frontend/
-    ├── index.html                 # Menú por módulos
-    ├── styles.css
-    ├── PuntoFlotante.html, Biseccion.html, Secante.html, FalsaPosicion.html,
-    │   NewtonRaphson.html, PuntoFijo.html, Steffenson.html, Muller.html,
-    │   Deflacion.html, TrapecioYSimpsons.html, DerivacionNumerica.html,
-    │   MétodoEuler.html, MetodoTaylor.html
-    └── js/
-        ├── api.js                   # Helper de conexión con el backend
-        ├── tablas-y-recursos.js     # Utilidades compartidas de tabla/resultado
-        ├── index.js
-        └── un script por método (biseccion.js, secante.js, ..., taylor.js)
-```
+Backend en **Python (Flask)** + frontend en **HTML/CSS/JavaScript** sin frameworks.
 
 ## Cómo ejecutarlo
 
@@ -51,60 +14,109 @@ python app.py
 ```
 
 Abre **http://localhost:5000** en el navegador. El propio backend sirve el
-frontend, así que no necesitas nada más.
+frontend, así que no necesitas nada más. (Probado con Python 3.14.)
+
+## Pruebas automáticas
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+pytest
+```
+
+Las pruebas están en `backend/tests/` y llaman a la API igual que el frontend,
+sin levantar el servidor. Cada método tiene al menos un caso con resultado
+conocido (por ejemplo √2, ∫ sin x = 2, y' = y → e) y un caso de entrada
+inválida que debe responder con error 400.
 
 ## Métodos incluidos
 
-- **Punto Flotante (IEEE 754)** — conversión decimal ↔ binario en 16/32/64 bits.
-- **Bisección** — con error absoluto y error aproximado.
-- **Secante**
-- **Falsa Posición**
-- **Newton-Raphson** — la derivada f'(x) se calcula de forma **simbólica y
+| Módulo | Métodos | Página |
+|---|---|---|
+| Punto flotante | Conversión decimal ↔ binario IEEE 754 (16/32/64 bits) | `PuntoFlotante.html` |
+| Raíces de ecuaciones | Bisección, Falsa Posición, Secante, Newton-Raphson, Punto Fijo, Steffensen, Müller, Deflación | `Biseccion.html`, `FalsaPosicion.html`, `Secante.html`, `NewtonRaphson.html`, `PuntoFijo.html`, `Steffenson.html`, `Muller.html`, `Deflacion.html` |
+| | Comparativa de métodos de raíces (iteraciones, tiempo, orden experimental) | `comparativa-raices.html` |
+| Interpolación | Lagrange, Neville y diferencias divididas; Hermite; spline cúbico natural | `PolinomioLagrange.html`, `InterpolacionHermite.html`, `SplineCubico.html` |
+| Extrapolación | Extrapolación de Richardson | `ExtrapolacionRichardson.html` |
+| Integración | Trapecio y Simpson 1/3 y 3/8 (simples y compuestos), Romberg, cuadratura adaptativa, cuadratura de Gauss-Legendre, integral doble | `TrapecioYSimpsons.html`, `Romberg.html`, `CuadraturaAdaptable.html`, `CuadraturaGaussiana.html`, `IntegracionMultiple.html` |
+| Derivación | Fórmulas de 2, 3 y 5 puntos (con tabla o con f(x)) | `DerivacionNumerica.html` |
+| EDO | Euler, Taylor de orden p, Runge-Kutta (órdenes 2 a 6) y Runge-Kutta-Fehlberg, EDO de orden n | `MétodoEuler.html`, `MetodoTaylor.html`, `RungeKutta.html`, `edo-orden-n.html` |
+| Aproximación | Regresión lineal por mínimos cuadrados; aproximación exponencial y potencial (linealización) | `regresion-lineal.html`, `aproximacion-exponencial.html` |
+
+Algunos detalles que vale la pena conocer:
+
+- **Newton-Raphson y Punto Fijo** calculan la derivada de forma **simbólica y
   exacta** (no numérica) a partir del texto de f(x), con `comun/derivador.py`.
-- **Punto Fijo** — itera p_{n+1} = g(p_n) y además, sobre un intervalo [a, b]
-  que ingresa el usuario, evalúa los dos criterios del teorema de existencia
-  y unicidad:
-  1. **Mapeo**: g(x) ∈ [a, b] para todo x ∈ [a, b].
-  2. **Contracción**: |g'(x)| ≤ k < 1 para todo x ∈ [a, b].
+- **Punto Fijo** evalúa además, sobre un intervalo [a, b], los dos criterios
+  del teorema de existencia y unicidad: g(x) ∈ [a, b] y |g'(x)| ≤ k < 1.
+- **Deflación** obtiene todas las raíces de un polinomio, reales y complejas,
+  aplicando Müller y división sintética. En la página de **Müller** con una
+  f(x) cualquiera solo se obtienen raíces reales: el parser de funciones
+  evalúa en números reales, no complejos.
+- **Derivación numérica** elige la fórmula de mayor orden, compara todas las
+  aplicables, aplica Richardson y estudia el error frente al paso h.
+- **Runge-Kutta-Fehlberg** ajusta el paso automáticamente según la tolerancia.
+- Los métodos de raíces aceptan como máximo **1000 iteraciones**
+  (`MAX_ITERACIONES` en `comun/parser_funciones.py`); la comparativa, 200.
 
-  Debajo de la tabla se dibuja una gráfica con g(x), |g'(x)| y la recta
-  identidad y = x, junto con un recuadro punteado que marca el intervalo
-  [a, b] × [a, b] (igual que en el análisis gráfico clásico de punto fijo).
+## Estructura
 
-- **Steffensen** — acelera Punto Fijo con el proceso Δ² de Aitken a partir de un
-  único valor inicial.
-- **Müller** — usa 3 aproximaciones iniciales y una parábola; encuentra raíces
-  reales y complejas.
-- **Deflación** — obtiene todas las raíces de un polinomio (división sintética).
-- **Trapecio y Simpson (1/3 y 3/8)** — integración numérica, en versión simple
-  y compuesta.
-- **Derivación numérica** — aproxima f'(x₀) con fórmulas de 2, 3 y 5 puntos
-  (progresiva, regresiva, centrada y descentradas) a partir de datos
-  tabulados o de una f(x). Elige automáticamente la fórmula de mayor orden,
-  compara todas las fórmulas aplicables, estima el error aunque no se conozca
-  f'(x), y con función compara contra la derivada exacta simbólica
-  (`comun/derivador.py`), aplica extrapolación de Richardson y estudia el
-  paso h (error de truncamiento vs. redondeo). Dibuja f(x) con su recta
-  tangente, la derivada en los nodos y la curva error-vs-h.
-- **Euler** — EDO de valor inicial: w_{i+1} = w_i + h·f(t_i, w_i).
-- **Taylor** — EDO de valor inicial con serie de Taylor de orden p.
+```
+├── backend/
+│   ├── app.py                   # Servidor Flask (API + sirve el frontend)
+│   ├── requirements.txt         # Dependencias (versiones fijadas)
+│   ├── requirements-dev.txt     # + pytest
+│   ├── tests/                   # Pruebas automáticas (pytest)
+│   └── metodos/
+│       ├── __init__.py          # Registro central de métodos (lista MODULOS)
+│       ├── comun/
+│       │   ├── parser_funciones.py  # Parser seguro de f(x) y f(t, y) + lectura de campos
+│       │   ├── derivador.py         # Derivada simbólica exacta
+│       │   ├── grafica.py           # Datos de gráfica de los métodos de raíces
+│       │   ├── aproximacion.py      # Motor de mínimos cuadrados
+│       │   └── linealizacion.py     # Transformaciones exponencial/potencial
+│       └── <un archivo por método>.py
+└── frontend/
+    ├── index.html               # Menú por módulos
+    ├── styles.css, layout-grafica.css
+    ├── <una página por método>.html
+    └── js/
+        ├── api.js               # Conexión con el backend
+        ├── tablas-y-recursos.js # Utilidades de tabla/resultado
+        ├── layout-metodo.js     # Navegación entre métodos del mismo módulo
+        ├── graficas/            # Una gráfica por método
+        └── <un script por método>.js
+```
 
-## Estructura lista para más métodos
+## Agregar un método nuevo
 
-Para agregar un método nuevo: crea su archivo en `backend/metodos/` con un
-`Blueprint` de Flask, agrégalo a la lista `MODULOS` en
-`backend/metodos/__init__.py`, y crea su página + script en `frontend/`.
-Cada método está aislado en su propio archivo: un error en uno no afecta
-a los demás.
+1. Crea `backend/metodos/mi_metodo.py` con un `Blueprint` de Flask llamado
+   `blueprint` y su propio `url_prefix` (por ejemplo `/api/mi-metodo`).
+2. Si necesita evaluar f(x), usa `crear_funcion` de `comun/parser_funciones.py`;
+   para leer campos numéricos, `_leer_numero`, `_leer_entero_positivo` y
+   `leer_max_iteraciones` del mismo archivo.
+3. Agrega el nombre del archivo (sin `.py`) a la lista `MODULOS` en
+   `backend/metodos/__init__.py`.
+4. Crea su página en `frontend/`, su script en `frontend/js/` y su tarjeta en
+   `index.html`.
+5. Agrega sus casos de prueba (botones que rellenan el formulario) en
+   `frontend/js/casos-prueba.js` y, en su página, el apartado
+   `<div class="ejemplos" data-casos="<clave>"></div>` + el script.
+6. Agrega sus pruebas en `backend/tests/`.
 
-## Ejemplos de funciones admitidas
+Cada método está aislado en su propio archivo: un error en uno no afecta a los demás.
+
+## Funciones admitidas
 
 - `x**2 - 3` o `x^2 - 3`
-- `sin(x) + cos(x) - 1`
+- `sin(x) + cos(x) - 1` (también `tan`, `asin`, `acos`, `atan`, `sinh`, `cosh`, `tanh`)
 - `exp(x) - 5` o `e**x - 5`
 - `log(x) - 1` (logaritmo natural), `ln(x) - 1`, `log10(x)`, `log2(x)`
-- `sqrt(x) - 2`
+- `sqrt(x) - 2`, `abs(x)`, `floor(x)`, `ceil(x)`
+- Constantes `e` y `pi`
 
-(Newton-Raphson y Punto Fijo requieren además que la función tenga
-derivada simbólica soportada: algebraica, trigonométrica, hiperbólica,
-exponencial o logarítmica — no admiten `abs`, `floor` ni `ceil`.)
+En las EDO la función usa las variables `t` e `y`: por ejemplo `y - t**2 + 1`.
+
+Newton-Raphson y Punto Fijo requieren que la función tenga derivada simbólica
+soportada (algebraica, trigonométrica, hiperbólica, exponencial o logarítmica):
+no admiten `abs`, `floor` ni `ceil`.
