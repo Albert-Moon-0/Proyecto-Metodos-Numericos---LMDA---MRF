@@ -9,6 +9,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 
+    <script>
+        // Decide la intro ANTES de pintar, para que el contenido no parpadee:
+        //  - intro-completa: primera visita de la sesión
+        //  - intro-corta: se vuelve al menú desde un método
+        //  - sin clase: el usuario pidió menos movimiento
+        // Si GSAP no carga (sin internet), js/menu-intro.js quita la clase; y si
+        // ni siquiera ese script corre, el temporizador la quita a los 4 s.
+        (function () {
+            try {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                var vista = false;
+                try { vista = sessionStorage.getItem('mn:intro-vista') === '1'; } catch (e) { /* sin storage */ }
+                var raiz = document.documentElement;
+                raiz.classList.add(vista ? 'intro-corta' : 'intro-completa');
+                setTimeout(function () { raiz.classList.remove('intro-completa', 'intro-corta'); }, 4000);
+            } catch (e) { /* sin intro */ }
+        })();
+    </script>
+
     <style>
         /* ==========================================================================
            EXPANSIÓN WIDESCREEN Y DISEÑO RESPONSIVO AVANZADO
@@ -16,6 +35,15 @@
         :root {
             --container-max: 1440px;
             --container-pad: clamp(1.25rem, 4vw, 3.5rem);
+
+            /* Profundidad: tres niveles de sombra en capas (cerca + lejos) */
+            --sombra-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px -4px rgba(0, 0, 0, 0.35);
+            --sombra-2: 0 2px 4px rgba(0, 0, 0, 0.35), 0 12px 28px -8px rgba(0, 0, 0, 0.5);
+            --sombra-3: 0 4px 8px rgba(0, 0, 0, 0.35), 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+
+            /* Curvas de movimiento */
+            --ease-salida: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-resorte: cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         body {
@@ -97,8 +125,16 @@
             padding: 0.85rem 1rem;
             border-radius: 12px;
             border: 1px solid var(--border-strong, rgba(120, 120, 140, 0.22));
-            background: rgba(120, 120, 140, 0.05);
+            background: linear-gradient(180deg, rgba(148, 163, 184, 0.08), rgba(148, 163, 184, 0.02));
+            box-shadow: var(--sombra-1);
             backdrop-filter: blur(6px);
+            transition: transform 0.35s var(--ease-salida), box-shadow 0.35s var(--ease-salida), border-color 0.25s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-3px);
+            border-color: rgba(79, 209, 197, 0.35);
+            box-shadow: var(--sombra-2), 0 0 0 1px rgba(79, 209, 197, 0.08);
         }
 
         .stat-box__num {
@@ -123,13 +159,28 @@
         }
 
         .hero__curve {
+            position: relative;
             width: 100% !important;
             max-width: 420px !important;
             height: auto !important;
             padding: 1.25rem;
             border-radius: 16px;
             border: 1px solid var(--border-strong, rgba(120, 120, 140, 0.2));
-            background: rgba(120, 120, 140, 0.04);
+            background:
+                radial-gradient(120% 90% at 0% 0%, rgba(79, 209, 197, 0.10), transparent 60%),
+                linear-gradient(180deg, rgba(148, 163, 184, 0.06), rgba(148, 163, 184, 0.015));
+            box-shadow: var(--sombra-2), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            overflow: visible;
+        }
+
+        .curva__trazo {
+            filter: drop-shadow(0 0 6px rgba(79, 209, 197, 0.35));
+        }
+
+        /* Brillo que recorre la curva en reposo (lo anima js/menu-intro.js) */
+        .curva__brillo {
+            opacity: 0;
+            filter: drop-shadow(0 0 4px rgba(79, 209, 197, 0.9));
         }
 
         /* Barra de herramientas: Título, Buscador y Botones */
@@ -231,26 +282,99 @@
         }
 
         .module {
+            position: relative;
             border-radius: 14px !important;
             border: 1px solid var(--border-strong, rgba(120, 120, 140, 0.22)) !important;
-            background: rgba(120, 120, 140, 0.03);
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            background: linear-gradient(180deg, #141924 0%, var(--surface) 100%);
+            box-shadow: var(--sombra-1), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+            transition: transform 0.35s var(--ease-salida), border-color 0.25s ease, box-shadow 0.35s var(--ease-salida);
             overflow: hidden;
         }
 
         .module:hover {
-            border-color: var(--accent, rgba(59, 130, 246, 0.5)) !important;
+            transform: translateY(-2px);
+            border-color: rgba(79, 209, 197, 0.4) !important;
+            box-shadow: var(--sombra-2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
         }
 
         /* Si un módulo se despliega, abarca las 2 columnas para lucir sus tarjetas */
         .module:has(.module__header[aria-expanded="true"]) {
             grid-column: 1 / -1;
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+            transform: none;
+            border-color: rgba(79, 209, 197, 0.45) !important;
+            box-shadow: var(--sombra-3), 0 0 0 1px rgba(79, 209, 197, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        /* Línea de acento a la izquierda del módulo abierto */
+        .module::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--accent), transparent);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.5s var(--ease-salida);
+        }
+
+        .module.is-open::before {
+            transform: scaleY(1);
         }
 
         .module__header {
             padding: 1.15rem 1.35rem !important;
             width: 100%;
+            transition: background-color 0.25s ease;
+        }
+
+        .module__header:hover {
+            background: rgba(148, 163, 184, 0.04);
+        }
+
+        .module__index {
+            display: inline-grid;
+            place-items: center;
+            min-width: 2.1rem;
+            height: 2.1rem;
+            border-radius: 9px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(79, 209, 197, 0.18);
+            transition: transform 0.35s var(--ease-resorte), background-color 0.25s ease;
+        }
+
+        .module:hover .module__index,
+        .module.is-open .module__index {
+            transform: scale(1.08) rotate(-4deg);
+            background: rgba(79, 209, 197, 0.2);
+        }
+
+        .module__chevron {
+            transition: transform 0.5s var(--ease-resorte), color 0.2s ease !important;
+        }
+
+        /* Acordeón más fluido: altura con curva de salida suave y el contenido
+           entra con un leve desplazamiento; las tarjetas aparecen escalonadas
+           (--i lo asigna js/index.js). Se usa la propiedad `translate` para la
+           entrada y `transform` para el hover, así no se estorban. */
+        .module__panel {
+            transition: grid-template-rows 0.5s var(--ease-salida), visibility 0s linear 0.5s !important;
+        }
+
+        .module.is-open .module__panel {
+            transition: grid-template-rows 0.5s var(--ease-salida), visibility 0s linear 0s !important;
+        }
+
+        .module .method-card {
+            opacity: 0;
+            translate: 0 10px;
+        }
+
+        .module.is-open .method-card {
+            opacity: 1;
+            translate: 0 0;
+            --retardo: calc(var(--i, 0) * 40ms + 90ms);
         }
 
         /* Grid interno de tarjetas de métodos dentro de cada módulo */
@@ -270,17 +394,57 @@
             padding: 1.1rem 1.2rem !important;
             border-radius: 12px !important;
             border: 1px solid var(--border-strong, rgba(120, 120, 140, 0.22)) !important;
-            background: rgba(120, 120, 140, 0.04);
+            background: linear-gradient(180deg, #10141c, var(--bg)) !important;
+            box-shadow: var(--sombra-1);
             text-decoration: none;
-            transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+            transition:
+                opacity 0.35s ease var(--retardo, 0s),
+                translate 0.5s var(--ease-salida) var(--retardo, 0s),
+                transform 0.35s var(--ease-salida),
+                border-color 0.25s ease,
+                box-shadow 0.35s var(--ease-salida) !important;
             height: 100%;
             box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
         }
 
-        .method-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent, #3b82f6) !important;
-            background: rgba(59, 130, 246, 0.07);
+        /* Foco de luz que sigue al puntero (--mx / --my desde js/menu-intro.js) */
+        .method-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(79, 209, 197, 0.13), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .method-card:hover::before,
+        .method-card:focus-visible::before {
+            opacity: 1;
+        }
+
+        .method-card:hover,
+        .method-card:focus-visible {
+            transform: translateY(-4px) !important;
+            border-color: rgba(79, 209, 197, 0.55) !important;
+            box-shadow: var(--sombra-3), 0 0 0 1px rgba(79, 209, 197, 0.1);
+        }
+
+        .method-card:active {
+            transform: translateY(-1px) scale(0.99) !important;
+            transition-duration: 0.1s !important;
+        }
+
+        .method-card__tag {
+            transition: transform 0.35s var(--ease-resorte), color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .method-card:hover .method-card__tag {
+            transform: translateX(-3px);
+            color: var(--accent);
         }
 
         .method-card__body h3 {
@@ -378,6 +542,62 @@
                 padding: 0.5rem 1rem 1rem 1rem !important;
             }
         }
+
+        /* ==========================================================================
+           INTRO (js/menu-intro.js)
+           Mientras la clase está puesta, lo que entra en la animación arranca
+           invisible; GSAP toma el control y quita la clase.
+           ========================================================================== */
+        .intro-completa .hero__curve,
+        .intro-completa .hero__text > *,
+        .intro-completa .stat-box,
+        .intro-completa .section__toolbar,
+        .intro-completa .module,
+        .intro-completa .footer,
+        .intro-corta .hero__text > *,
+        .intro-corta .stat-box,
+        .intro-corta .section__toolbar,
+        .intro-corta .module,
+        .intro-corta .footer {
+            opacity: 0;
+        }
+
+        .hero__curve.is-intro {
+            z-index: 50;
+            will-change: transform;
+        }
+
+        /* ==========================================================================
+           MOVIMIENTO REDUCIDO: sin intro, sin animación continua y sin
+           desplazamientos; solo cambios de color instantáneos.
+           ========================================================================== */
+        @media (prefers-reduced-motion: reduce) {
+            .stat-box,
+            .module,
+            .module::before,
+            .module__index,
+            .module__chevron,
+            .module__panel,
+            .method-card,
+            .method-card::before,
+            .method-card__tag {
+                transition: none !important;
+            }
+
+            .stat-box:hover,
+            .module:hover,
+            .module:hover .module__index,
+            .module.is-open .module__index,
+            .method-card:hover,
+            .method-card:active,
+            .method-card:hover .method-card__tag {
+                transform: none !important;
+            }
+
+            .module .method-card {
+                translate: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -411,14 +631,16 @@
 
         <div class="hero__visual">
             <svg class="hero__curve" viewBox="0 0 240 160" aria-hidden="true">
-                <line x1="10" y1="150" x2="230" y2="150" stroke="var(--border-strong)" stroke-width="1"/>
-                <line x1="10" y1="10" x2="10" y2="150" stroke="var(--border-strong)" stroke-width="1"/>
-                <path d="M 10 20 C 60 20, 70 140, 120 140 S 180 148, 230 149.5"
-                      fill="none" stroke="var(--accent)" stroke-width="2.5"/>
-                <circle cx="10" cy="20" r="3.5" fill="var(--accent)"/>
-                <circle cx="70" cy="118" r="3.5" fill="var(--accent)" opacity="0.75"/>
-                <circle cx="120" cy="140" r="3.5" fill="var(--accent)" opacity="0.55"/>
-                <circle cx="230" cy="149.5" r="3.5" fill="var(--accent)" opacity="0.35"/>
+                <line class="curva__eje" x1="10" y1="150" x2="230" y2="150" stroke="var(--border-strong)" stroke-width="1"/>
+                <line class="curva__eje" x1="10" y1="10" x2="10" y2="150" stroke="var(--border-strong)" stroke-width="1"/>
+                <path class="curva__trazo" d="M 10 20 C 60 20, 70 140, 120 140 S 180 148, 230 149.5"
+                      fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+                <path class="curva__brillo" d="M 10 20 C 60 20, 70 140, 120 140 S 180 148, 230 149.5"
+                      fill="none" stroke="#b7fff6" stroke-width="3" stroke-linecap="round"/>
+                <circle class="curva__punto" cx="10" cy="20" r="3.5" fill="var(--accent)"/>
+                <circle class="curva__punto" cx="65" cy="80" r="3.5" fill="var(--accent)" opacity="0.75"/>
+                <circle class="curva__punto" cx="120" cy="140" r="3.5" fill="var(--accent)" opacity="0.55"/>
+                <circle class="curva__punto" cx="230" cy="149.5" r="3.5" fill="var(--accent)" opacity="0.35"/>
             </svg>
         </div>
     </header>
@@ -863,7 +1085,9 @@
         <p>Desarrollado por Luna Martínez Diego Alberto y Moran Ramirez Fernando</p>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="js/index.js"></script>
+    <script src="js/menu-intro.js"></script>
     <script>
         // Script complementario para búsqueda en vivo, filtros y expandir/contraer
         document.addEventListener('DOMContentLoaded', () => {

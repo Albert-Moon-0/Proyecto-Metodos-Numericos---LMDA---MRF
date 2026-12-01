@@ -1,17 +1,17 @@
 # Graph Report - Proyecto-Metodos-Numericos---LMDA---MRF  (2026-12-01)
 
 ## Corpus Check
-- 98 files · ~111,168 words
+- 99 files · ~112,857 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 1, .ini 1)
 
 ## Summary
-- 1264 nodes · 2635 edges · 65 communities (57 shown, 8 thin omitted)
+- 1268 nodes · 2638 edges · 64 communities (54 shown, 10 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 150 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c2217eb2`
+- Built from commit: `9cef13c3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,7 +22,7 @@
 - Muller y deflacion
 - Interpolacion de Lagrange
 - Spline cubico
-- newton_raphson.py
+- muller.py
 - Backend EDO de orden n
 - Backend Runge-Kutta
 - api.js
@@ -35,10 +35,10 @@
 - UI cuadratura gaussiana
 - UI derivacion numerica
 - Interpolacion: paginas y tablas
-- Backend cuadratura gaussiana
+- armar_grafica_deflacion
 - Índice de módulos (menú principal)
 - Documentacion de metodos (README)
-- Backend trapecio y Simpson
+- trapecio_simpsons.py
 - UI Runge-Kutta
 - math
 - Backend punto flotante
@@ -58,14 +58,12 @@
 - UI secante
 - Configuracion de graphify
 - regresion-lineal.js
-- leer_max_iteraciones
 - comparativa_raices.py
 - richardson.py
 - comparativa-raices.js
 - test_raices.py
 - hermite.js
 - parser_funciones.py
-- falsa_posicion.py
 - secante.py
 - _leer_numero
 - test_interpolacion_y_derivacion.py
@@ -116,23 +114,23 @@
 - **Páginas de raíces con layout común (configuración, resultado, gráfica animada, tabla)** — frontend_biseccion_página, frontend_falsaposicion_página, frontend_puntofijo_página, frontend_newtonraphson_página, frontend_secante_página, frontend_steffenson_página, frontend_muller_página, frontend_deflacion_página [EXTRACTED 1.00]
 - **Convención para agregar un método (Blueprint, MODULOS, página, tarjeta)** — readme_registro_de_métodos, backend_metodos_init, frontend_index_menú_de_módulos [INFERRED 0.85]
 
-## Communities (65 total, 8 thin omitted)
+## Communities (64 total, 10 thin omitted)
 
 ### Community 0 - "Libreria Cytoscape (vendor)"
 Cohesion: 0.05
 Nodes (58): a(), Ao(), b(), Ba(), cs(), d(), dc(), ds() (+50 more)
 
 ### Community 1 - "derivador.py"
-Cohesion: 0.23
-Nodes (11): _bin(), _const(), _contiene_x(), crear_funcion_y_derivada(), derivar(), cadena(), ErrorDerivada, _llamada() (+3 more)
+Cohesion: 0.10
+Nodes (21): _bin(), _const(), _contiene_x(), crear_funcion_y_derivada(), derivar(), cadena(), ErrorDerivada, _llamada() (+13 more)
 
 ### Community 2 - "Backend derivacion numerica"
 Cohesion: 0.09
-Nodes (30): muestrear(), _analisis_h(), _aplicar(), _buscar_indice(), calcular(), _calcular(), _central_2p(), _central_5p() (+22 more)
+Nodes (29): _analisis_h(), _aplicar(), _buscar_indice(), calcular(), _calcular(), _central_2p(), _central_5p(), _comparar() (+21 more)
 
 ### Community 3 - "Muller y deflacion"
-Cohesion: 0.11
-Nodes (20): calcular(), deflactar(), encontrar_todas_las_raices(), f(), ErrorDeflacion, _evaluar_horner(), _leer_coeficientes(), _leer_entero_positivo() (+12 more)
+Cohesion: 0.18
+Nodes (12): calcular(), deflactar(), encontrar_todas_las_raices(), f(), ErrorDeflacion, _evaluar_horner(), _leer_coeficientes(), _leer_entero_positivo() (+4 more)
 
 ### Community 4 - "Interpolacion de Lagrange"
 Cohesion: 0.09
@@ -142,13 +140,13 @@ Nodes (25): calcular(), calcular_coeficientes(), _denominadores(), _diferencias_
 Cohesion: 0.10
 Nodes (24): calcular(), _coeficientes(), _diagonales(), ErrorSpline, _evaluar(), _evaluar_o_none(), _factor(), _formulas_splines() (+16 more)
 
-### Community 6 - "newton_raphson.py"
-Cohesion: 0.36
-Nodes (5): calcular(), calcular_newton_raphson(), ErrorNewtonRaphson, _leer_entero_positivo(), _leer_numero()
+### Community 6 - "muller.py"
+Cohesion: 0.20
+Nodes (9): armar_grafica_muller(), calcular(), calcular_muller(), ErrorMuller, _evaluar(), _formatear_valor(), _leer_entero_positivo(), _leer_numero() (+1 more)
 
 ### Community 7 - "Backend EDO de orden n"
-Cohesion: 0.12
-Nodes (20): _alias_de_derivadas(), _armar_grafica(), _avanzar(), calcular(), crear_f_sistema(), f_derivada_mayor(), f_sistema(), evaluar() (+12 more)
+Cohesion: 0.11
+Nodes (21): _alias_de_derivadas(), _armar_grafica(), _avanzar(), calcular(), crear_f_sistema(), f_derivada_mayor(), f_sistema(), _crear_funcion_multi() (+13 more)
 
 ### Community 8 - "Backend Runge-Kutta"
 Cohesion: 0.13
@@ -164,7 +162,7 @@ Nodes (17): Página Deflación, Integral doble con trapecio compuesto, GraficaCo
 
 ### Community 11 - "parser_funciones.py"
 Cohesion: 0.13
-Nodes (12): calcular(), limites_y(), datos_grafica(), ErrorIntegracionMultiple, _funcion_de_x(), _malla(), _memorizar(), _numero_o_nada() (+4 more)
+Nodes (11): calcular(), limites_y(), datos_grafica(), ErrorIntegracionMultiple, _funcion_de_x(), _malla(), _memorizar(), _numero_o_nada() (+3 more)
 
 ### Community 12 - "aproximacion-exponencial.js"
 Cohesion: 0.18
@@ -175,12 +173,12 @@ Cohesion: 0.18
 Nodes (10): ErrorFuncion, _a_sympy(), calcular(), calcular_taylor(), crear_expresion_edo(), derivadas_totales(), ErrorTaylor, _llamar() (+2 more)
 
 ### Community 14 - "punto_fijo.py"
-Cohesion: 0.08
-Nodes (11): abrir_navegador(), crear_app(), registrar_metodos(), Flask >=3.0,<4.0, Flask-Cors >=4.0,<5.0, gunicorn >=21.2,<24.0, api(), llamar() (+3 more)
+Cohesion: 0.07
+Nodes (16): abrir_navegador(), crear_app(), registrar_metodos(), calcular(), calcular_falsa_posicion(), ErrorFalsaPosicion, _leer_entero_positivo(), _leer_numero() (+8 more)
 
 ### Community 15 - "grafica.py"
-Cohesion: 0.13
-Nodes (13): armar_grafica(), armar_grafica_deflacion(), armar_grafica_dos_puntos(), armar_grafica_muller(), armar_grafica_romberg(), armar_grafica_steffensen(), armar_grafica_sucesion(), _evaluar() (+5 more)
+Cohesion: 0.15
+Nodes (11): armar_grafica(), armar_grafica_integracion(), armar_grafica_romberg(), armar_grafica_sucesion(), _evaluar(), _grafica_sobre_puntos(), muestrear(), nodos_equiespaciados() (+3 more)
 
 ### Community 16 - "UI cuadratura gaussiana"
 Cohesion: 0.26
@@ -194,10 +192,6 @@ Nodes (14): aplicarMetodo(), aplicarModo(), cientifico(), cifras(), crear(), dib
 Cohesion: 0.11
 Nodes (9): formatearNumero(), pintarTabla(), Diferencias divididas, Interpolación de Lagrange, Método de Neville, PolinomioLagrange.html (Interpolación polinomial), SplineCubico.html (Spline cúbico natural), Sistema tridiagonal (+1 more)
 
-### Community 19 - "Backend cuadratura gaussiana"
-Cohesion: 0.14
-Nodes (11): calcular(), constantes(), ErrorGauss, gauss_compuesto(), gauss_simple(), _tabla_constantes(), Cuadratura Adaptable, Cuadratura de Gauss (+3 more)
-
 ### Community 20 - "Índice de módulos (menú principal)"
 Cohesion: 0.12
 Nodes (12): Página Bisección, Página Falsa Posición, Integración Múltiple (trapecio compuesto), Índice de módulos (menú principal), Módulo 08 Derivación numérica, Módulo 04 Extrapolación (sin métodos), Módulo 07 Integración múltiple, Módulo 01 Punto flotante (+4 more)
@@ -206,9 +200,9 @@ Nodes (12): Página Bisección, Página Falsa Posición, Integración Múltiple 
 Cohesion: 0.20
 Nodes (18): sympy >=1.12,<2.0, EDOs de Orden N, Módulo 09 Solución Numérica de EDO's, Módulo 02 Raíces de ecuaciones, Runge-Kutta y RK Fehlberg, Bisección, Deflación, Derivación numérica (2, 3 y 5 puntos) (+10 more)
 
-### Community 22 - "Backend trapecio y Simpson"
-Cohesion: 0.15
-Nodes (8): armar_grafica_integracion(), nodos_equiespaciados(), calcular(), calcular_simple(), ErrorIntegracion, _leer_puntos(), _numero(), _paso_uniforme()
+### Community 22 - "trapecio_simpsons.py"
+Cohesion: 0.10
+Nodes (15): ErrorRomberg, romberg(), trapecio_2k(), calcular(), calcular_compuesto(), calcular_simple(), ErrorIntegracion, _leer_puntos() (+7 more)
 
 ### Community 23 - "UI Runge-Kutta"
 Cohesion: 0.28
@@ -274,13 +268,9 @@ Nodes (4): construirSeccion(), leerDatos(), nombreColumna(), valorDe()
 Cohesion: 0.27
 Nodes (11): agregarPunto(), filaPunto(), matrizHtml(), numero(), pintarMatrices(), pintarMetricas(), pintarSistema(), pintarTabla() (+3 more)
 
-### Community 43 - "leer_max_iteraciones"
-Cohesion: 0.24
-Nodes (7): leer_max_iteraciones(), analizar_intervalo_y_graficar(), calcular(), calcular_punto_fijo(), ErrorPuntoFijo, _leer_entero_positivo(), _leer_numero()
-
 ### Community 44 - "comparativa_raices.py"
 Cohesion: 0.07
-Nodes (17): aproximacion_de(), cargar_funcion(), comparar(), construir_derivada(), _contexto_contado(), describir_error(), digitos_correctos(), ejecutar_metodo() (+9 more)
+Nodes (18): aproximacion_de(), cargar_funcion(), comparar(), opcional(), construir_derivada(), _contexto_contado(), describir_error(), digitos_correctos() (+10 more)
 
 ### Community 45 - "richardson.py"
 Cohesion: 0.15
@@ -300,19 +290,15 @@ Nodes (7): aproximado(), celda(), leerDatos(), pintarPasos(), textoComparacion()
 
 ### Community 49 - "parser_funciones.py"
 Cohesion: 0.13
-Nodes (12): _compilar_codigo(), _compilar_desde_nodo(), f(), crear_funcion_edo(), f(), _EnterosAFloat, _entorno_base(), _evaluar() (+4 more)
-
-### Community 50 - "falsa_posicion.py"
-Cohesion: 0.36
-Nodes (5): calcular(), calcular_falsa_posicion(), ErrorFalsaPosicion, _leer_entero_positivo(), _leer_numero()
+Nodes (13): _compilar_codigo(), _compilar_desde_nodo(), f(), crear_funcion_edo(), f(), _EnterosAFloat, _entorno_base(), _evaluar() (+5 more)
 
 ### Community 51 - "secante.py"
-Cohesion: 0.36
-Nodes (5): calcular(), calcular_secante(), ErrorSecante, _leer_entero_positivo(), _leer_numero()
+Cohesion: 0.29
+Nodes (6): armar_grafica_dos_puntos(), calcular(), calcular_secante(), ErrorSecante, _leer_entero_positivo(), _leer_numero()
 
 ### Community 52 - "_leer_numero"
-Cohesion: 0.11
-Nodes (12): opcional(), _leer_entero_positivo(), _leer_numero(), calcular(), _con_cache(), construir_arbol(), visitar(), ErrorAdaptativa (+4 more)
+Cohesion: 0.09
+Nodes (16): crear_funcion(), _leer_entero_positivo(), _leer_numero(), calcular(), _con_cache(), construir_arbol(), visitar(), ErrorAdaptativa (+8 more)
 
 ### Community 53 - "test_interpolacion_y_derivacion.py"
 Cohesion: 0.15
@@ -320,7 +306,7 @@ Nodes (6): test_derivacion_con_funcion_usa_5_puntos(), test_derivacion_con_tabla
 
 ### Community 54 - "test_aproximacion_y_otros.py"
 Cohesion: 0.14
-Nodes (8): crear_funcion(), test_aproximacion_exponencial_recupera_el_modelo(), test_parser_acepta_notacion_habitual(), test_parser_funcion_edo(), test_parser_no_se_cuelga_con_potencias_gigantes(), test_parser_rechaza_expresiones_peligrosas(), test_regresion_evalua_el_modelo(), test_regresion_recupera_la_recta()
+Nodes (6): test_aproximacion_exponencial_recupera_el_modelo(), test_parser_acepta_notacion_habitual(), test_parser_funcion_edo(), test_parser_rechaza_expresiones_peligrosas(), test_regresion_evalua_el_modelo(), test_regresion_recupera_la_recta()
 
 ### Community 57 - "richardson.js"
 Cohesion: 0.18
@@ -331,8 +317,8 @@ Cohesion: 0.18
 Nodes (5): test_edo_orden_2_oscilador(), test_euler_coincide_con_formula_cerrada(), test_runge_kutta_4(), test_runge_kutta_fehlberg_paso_adaptable(), test_taylor_orden_4()
 
 ### Community 59 - "steffenson.py"
-Cohesion: 0.36
-Nodes (5): calcular(), calcular_steffensen(), ErrorSteffensen, _leer_entero_positivo(), _leer_numero()
+Cohesion: 0.29
+Nodes (6): armar_grafica_steffensen(), calcular(), calcular_steffensen(), ErrorSteffensen, _leer_entero_positivo(), _leer_numero()
 
 ### Community 62 - "biseccion.py"
 Cohesion: 0.36
@@ -348,23 +334,23 @@ Nodes (3): aplicarCaso(), CASOS_PRUEBA, pulsar()
 
 ## Knowledge Gaps
 - **14 isolated node(s):** `Flask-Cors >=4.0,<5.0`, `gunicorn >=21.2,<24.0`, `Diferencias divididas`, `Método de Neville`, `Sistema tridiagonal` (+9 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 448 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 451 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `CuadraturaAdaptable.html (Cuadratura adaptativa)` connect `api.js` to `Libreria Cytoscape (vendor)`, `Interpolacion: paginas y tablas`, `UI cuadratura adaptable`?**
-  _High betweenness centrality (0.138) - this node is a cross-community bridge._
+  _High betweenness centrality (0.129) - this node is a cross-community bridge._
 - **Are the 27 inferred relationships involving `ErrorFuncion` (e.g. with `calcular()` and `calcular()`) actually correct?**
   _`ErrorFuncion` has 27 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Flask-Cors >=4.0,<5.0`, `gunicorn >=21.2,<24.0`, `Diferencias divididas` to the rest of the system?**
   _14 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Libreria Cytoscape (vendor)` be split into smaller, more focused modules?**
   _Cohesion score 0.05067920585161965 - nodes in this community are weakly interconnected._
-- **Why does `ErrorFuncion` connect `Backend metodo de Taylor` to `derivador.py`, `Backend derivacion numerica`, `Muller y deflacion`, `Interpolacion de Lagrange`, `Spline cubico`, `newton_raphson.py`, `Backend EDO de orden n`, `Backend Runge-Kutta`, `parser_funciones.py`, `Backend cuadratura gaussiana`, `Backend trapecio y Simpson`, `hermite.py`, `leer_max_iteraciones`, `comparativa_raices.py`, `richardson.py`, `parser_funciones.py`, `falsa_posicion.py`, `secante.py`, `_leer_numero`, `test_aproximacion_y_otros.py`, `steffenson.py`, `biseccion.py`, `euler.py`?**
-  _High betweenness centrality (0.077) - this node is a cross-community bridge._
-- **Should `Backend derivacion numerica` be split into smaller, more focused modules?**
-  _Cohesion score 0.0851063829787234 - nodes in this community are weakly interconnected._
-- **Why does `Página Deflación` connect `Graficas SVG de paginas` to `api.js`, `Interpolacion: paginas y tablas`, `Índice de módulos (menú principal)`, `Documentacion de metodos (README)`?**
-  _High betweenness centrality (0.052) - this node is a cross-community bridge._
+- **Why does `ErrorFuncion` connect `Backend metodo de Taylor` to `derivador.py`, `Backend derivacion numerica`, `Interpolacion de Lagrange`, `Spline cubico`, `muller.py`, `Backend EDO de orden n`, `Backend Runge-Kutta`, `parser_funciones.py`, `punto_fijo.py`, `trapecio_simpsons.py`, `hermite.py`, `comparativa_raices.py`, `richardson.py`, `parser_funciones.py`, `secante.py`, `_leer_numero`, `test_aproximacion_y_otros.py`, `steffenson.py`, `biseccion.py`, `euler.py`?**
+  _High betweenness centrality (0.086) - this node is a cross-community bridge._
+- **Should `derivador.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.1039136302294197 - nodes in this community are weakly interconnected._
+- **Why does `Página Punto Fijo` connect `UI punto fijo` to `api.js`, `Graficas SVG de paginas`, `Interpolacion: paginas y tablas`, `Índice de módulos (menú principal)`, `Documentacion de metodos (README)`?**
+  _High betweenness centrality (0.045) - this node is a cross-community bridge._

@@ -50,6 +50,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     modulos.forEach((modulo) => {
         actualizarContador(modulo);
+        // Posición de cada tarjeta: el CSS la usa para que entren escalonadas al abrir.
+        modulo.querySelectorAll('.method-card').forEach((tarjeta, i) => tarjeta.style.setProperty('--i', i));
         establecerEstado(modulo, false);
 
         modulo.querySelector('.module__header').addEventListener('click', () => alternar(modulo));

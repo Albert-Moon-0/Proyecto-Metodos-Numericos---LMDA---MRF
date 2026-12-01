@@ -318,10 +318,10 @@
     "semantic_hash": "ee604e0b31772f526c1a43eda6caa8c9"
   },
   "frontend/js/index.js": {
-    "mtime": 1794922026.2849116,
-    "seen": 1796087171.0141752,
-    "ast_hash": "19a2b340746d6bae7839ea7e79e2c3fd",
-    "semantic_hash": "19a2b340746d6bae7839ea7e79e2c3fd"
+    "mtime": 1796142742.0784862,
+    "seen": 1796143048.0930314,
+    "ast_hash": "25304badec902c8b1c9654feaa5ddc6b",
+    "semantic_hash": ""
   },
   "frontend/js/integracion-multiple.js": {
     "mtime": 1796059966.1270409,
@@ -588,9 +588,9 @@
     "semantic_hash": "6abd824c4c03b3083431eea0a9ed4ec7"
   },
   "frontend/index.html": {
-    "mtime": 1796137217.0944831,
-    "seen": 1796140376.6985416,
-    "ast_hash": "c593533f5366e60ae03aa80435a68785",
+    "mtime": 1796142979.1981523,
+    "seen": 1796143048.0932636,
+    "ast_hash": "8154cfd1f26680e11d7e7e7350da828a",
     "semantic_hash": ""
   },
   "backend/metodos/comparativa_raices.py": {
@@ -759,6 +759,12 @@
     "mtime": 1796141173.7202194,
     "seen": 1796141229.2750306,
     "ast_hash": "61540d4011bc448825fdafe3c19a85e7",
+    "semantic_hash": ""
+  },
+  "frontend/js/menu-intro.js": {
+    "mtime": 1796142979.0755937,
+    "seen": 1796143048.0930505,
+    "ast_hash": "c7fe9a56a08c0d091e3b9faab5dc188f",
     "semantic_hash": ""
   }
 }
