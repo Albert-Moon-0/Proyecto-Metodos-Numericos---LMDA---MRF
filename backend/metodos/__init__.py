@@ -48,5 +48,6 @@ MODULOS = [
     'runge_kutta',
     'edo_orden_n',
     'comparativa_raices',
+    'regresion_lineal',
 
 ]

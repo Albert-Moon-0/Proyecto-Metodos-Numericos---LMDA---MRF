@@ -2456,3 +2456,464 @@ select:focus-visible {
     border-radius: 3px;
     display: inline-block;
 }
+
+/* ===========================================================================
+   Regresión lineal (módulo de Aproximación)
+   Pega esto al final de frontend/styles.css.
+
+   BLOQUE A — compartido con las páginas de EDO y de Comparativa (pestañas de
+              gráfica, leyenda, ejes del SVG, tarjetas de resumen, ejemplos).
+              SI YA LO PEGASTE ANTES, SÁLTATE EL BLOQUE A.
+   BLOQUE B — propio de Aproximación: captura de puntos, tabla de sumatorias,
+              ecuaciones y matrices. Este siempre va.
+   =========================================================================== */
+
+
+/* ======================= BLOQUE A — compartido ============================ */
+
+.field__opcional { font-weight: 400; color: rgba(203, 213, 225, .55); }
+
+.ejemplos { display: flex; flex-direction: column; gap: 6px; }
+
+.ejemplos__btn {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: .82rem;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: #cbd5e1;
+    background: rgba(148, 163, 184, .06);
+    border: 1px solid rgba(148, 163, 184, .15);
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+
+.ejemplos__btn:hover {
+    color: #e2e8f0;
+    background: rgba(34, 211, 238, .08);
+    border-color: rgba(34, 211, 238, .35);
+}
+
+.resumen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.resumen-card {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(148, 163, 184, .05);
+    border: 1px solid rgba(148, 163, 184, .15);
+}
+
+.resumen-card__etiqueta {
+    margin: 0;
+    font-size: .72rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: rgba(203, 213, 225, .6);
+}
+
+.resumen-card__valor {
+    margin: 4px 0 2px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    color: #22d3ee;
+    word-break: break-all;
+}
+
+.resumen-card__pie { margin: 0; font-size: .72rem; color: rgba(203, 213, 225, .5); }
+
+.sistema-vacio { margin: 0; font-size: .85rem; color: rgba(203, 213, 225, .5); }
+
+.grafica-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+
+.grafica-tabs__btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .84rem;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    color: rgba(203, 213, 225, .7);
+    background: transparent;
+    border: 1px solid rgba(148, 163, 184, .18);
+    cursor: pointer;
+    transition: all .15s ease;
+}
+
+.grafica-tabs__btn:hover { color: #e2e8f0; border-color: rgba(34, 211, 238, .4); }
+.grafica-tabs__btn.is-active { color: #0b1120; background: #22d3ee; border-color: #22d3ee; }
+.grafica-tabs__btn[hidden] { display: none; }
+
+/* Ojo: display:flex le gana al atributo [hidden] del navegador. */
+.grafica-tabs[hidden],
+.graph-controls[hidden],
+.graph-legend[hidden],
+.resumen-grid[hidden] { display: none; }
+
+.panel--grafica .graph-frame {
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, .15);
+    background: radial-gradient(120% 120% at 50% 0%, rgba(37, 99, 235, .10), transparent 65%);
+    padding: 6px;
+}
+
+.graph-svg { display: block; width: 100%; height: 430px; }
+
+.graph-nota {
+    margin: 10px 0 0;
+    font-size: .8rem;
+    line-height: 1.5;
+    color: rgba(203, 213, 225, .6);
+}
+
+.graph-svg .g-rejilla line { stroke: rgba(148, 163, 184, .10); stroke-width: 1; }
+.graph-svg .g-eje { stroke: rgba(148, 163, 184, .35); stroke-width: 1.2; }
+.graph-svg .g-cero { stroke: rgba(148, 163, 184, .30); stroke-width: 1; stroke-dasharray: 4 4; }
+
+.graph-svg .g-eje-texto {
+    fill: rgba(203, 213, 225, .55);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+}
+
+.graph-svg .g-eje-titulo {
+    fill: rgba(203, 213, 225, .75);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.graph-svg .g-vacio {
+    fill: rgba(203, 213, 225, .45);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+}
+
+.graph-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.graph-controls__check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .8rem;
+    color: rgba(203, 213, 225, .7);
+    cursor: pointer;
+}
+
+.graph-controls__check input { accent-color: #facc15; }
+
+.graph-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.graph-legend__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: .8rem;
+    color: #cbd5e1;
+    background: rgba(148, 163, 184, .06);
+    border: 1px solid rgba(148, 163, 184, .15);
+}
+
+.graph-legend__color { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+
+/* ================= BLOQUE B — propio de Aproximación ===================== */
+
+/* --- Captura de puntos ---------------------------------------------------- */
+.puntos-tabla {
+    border: 1px solid rgba(148, 163, 184, .15);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.puntos-tabla__encabezado,
+.punto-fila {
+    display: grid;
+    grid-template-columns: 34px 1fr 1fr 30px;
+    gap: 6px;
+    align-items: center;
+    padding: 5px 8px;
+}
+
+.puntos-tabla__encabezado {
+    background: rgba(37, 99, 235, .16);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .74rem;
+    font-weight: 600;
+    color: rgba(226, 232, 240, .85);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+#puntos-filas {
+    max-height: 290px;
+    overflow-y: auto;
+}
+
+.punto-fila { border-top: 1px solid rgba(148, 163, 184, .08); }
+
+.punto-fila__indice {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .76rem;
+    color: rgba(203, 213, 225, .45);
+    text-align: center;
+}
+
+.punto-fila input {
+    width: 100%;
+    background: rgba(2, 6, 23, .5);
+    border: 1px solid rgba(148, 163, 184, .18);
+    border-radius: 6px;
+    padding: 5px 8px;
+    color: #e2e8f0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .8rem;
+}
+
+.punto-fila input:focus {
+    outline: none;
+    border-color: rgba(34, 211, 238, .55);
+}
+
+.punto-quitar {
+    background: transparent;
+    border: none;
+    color: rgba(203, 213, 225, .35);
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 5px;
+}
+
+.punto-quitar:hover { color: #f87171; background: rgba(248, 113, 113, .1); }
+
+.puntos-acciones { display: flex; gap: 8px; margin-bottom: 14px; }
+.puntos-acciones .btn { flex: 1; }
+
+.field textarea {
+    background: rgba(2, 6, 23, .6);
+    border: 1px solid rgba(148, 163, 184, .2);
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: #e2e8f0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .8rem;
+    resize: vertical;
+    width: 100%;
+}
+
+.field textarea:focus { outline: none; border-color: rgba(34, 211, 238, .5); }
+.field textarea + .btn { margin-top: 7px; }
+
+/* --- Tabla de sumatorias -------------------------------------------------- */
+.tabla-sumas {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .78rem;
+}
+
+.tabla-sumas th {
+    padding: 8px 12px;
+    text-align: right;
+    white-space: nowrap;
+    color: #e2e8f0;
+    background: rgba(37, 99, 235, .20);
+    border-bottom: 1px solid rgba(148, 163, 184, .22);
+}
+
+.tabla-sumas td {
+    padding: 6px 12px;
+    text-align: right;
+    white-space: nowrap;
+    color: rgba(226, 232, 240, .86);
+    border-bottom: 1px solid rgba(148, 163, 184, .07);
+}
+
+.tabla-sumas .col-indice { color: rgba(203, 213, 225, .45); text-align: center; }
+
+.tabla-sumas tfoot td {
+    background: rgba(34, 211, 238, .10);
+    color: #22d3ee;
+    font-weight: 500;
+    border-top: 1px solid rgba(34, 211, 238, .3);
+    border-bottom: none;
+}
+
+.tabla-sumas tbody tr:hover td { background: rgba(148, 163, 184, .05); }
+
+/* --- Ecuaciones normales -------------------------------------------------- */
+.sistema-ecuaciones {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: rgba(37, 99, 235, .07);
+    border: 1px solid rgba(37, 99, 235, .22);
+}
+
+.ecuacion {
+    margin: 0 0 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .92rem;
+    color: #e2e8f0;
+    line-height: 1.7;
+}
+
+.ecuacion:last-child { margin-bottom: 0; }
+
+.ecuacion .coef { color: #22d3ee; }
+.ecuacion .incognita, .incognita { color: #f472b6; font-weight: 500; }
+
+/* --- Matrices ------------------------------------------------------------- */
+.matrices-flujo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 6px 0 4px;
+}
+
+.matriz-bloque { text-align: center; }
+
+.matriz-titulo {
+    margin: 0 0 6px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: rgba(203, 213, 225, .6);
+}
+
+/* Los corchetes de la matriz se dibujan con bordes: nada de imágenes. */
+.matriz {
+    border-collapse: collapse;
+    border-left: 2px solid rgba(148, 163, 184, .55);
+    border-right: 2px solid rgba(148, 163, 184, .55);
+    border-radius: 3px;
+    padding: 0 3px;
+    position: relative;
+}
+
+.matriz::before, .matriz::after {
+    content: '';
+    position: absolute;
+    width: 7px;
+    height: 2px;
+    background: rgba(148, 163, 184, .55);
+}
+
+.matriz td {
+    padding: 6px 12px;
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .84rem;
+    color: #e2e8f0;
+    white-space: nowrap;
+}
+
+.matriz-bloque--simbolica .matriz td { color: #f472b6; }
+
+.matriz-bloque--solucion .matriz {
+    border-color: rgba(34, 211, 238, .75);
+    background: rgba(34, 211, 238, .08);
+}
+
+.matriz-bloque--solucion .matriz td { color: #22d3ee; font-weight: 500; }
+
+.matriz-operador {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    color: rgba(203, 213, 225, .6);
+    padding-top: 18px;
+}
+
+.matriz-operador--salto { color: #8b5cf6; font-size: 1.3rem; }
+
+/* --- Producto renglón por renglón ---------------------------------------- */
+.producto-detalle {
+    margin-top: 16px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    background: rgba(148, 163, 184, .05);
+    border: 1px solid rgba(148, 163, 184, .14);
+}
+
+.producto-renglon {
+    margin: 0 0 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .82rem;
+    color: rgba(226, 232, 240, .85);
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+.producto-renglon strong { color: #22d3ee; }
+
+.producto-renglon--det {
+    margin: 10px 0 0;
+    padding-top: 9px;
+    border-top: 1px solid rgba(148, 163, 184, .12);
+    color: rgba(203, 213, 225, .55);
+    font-size: .76rem;
+}
+
+/* --- Verificación --------------------------------------------------------- */
+.verificacion {
+    margin: 14px 0 0;
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-size: .8rem;
+    line-height: 1.5;
+}
+
+.verificacion--ok {
+    color: #6ee7b7;
+    background: rgba(52, 211, 153, .08);
+    border: 1px solid rgba(52, 211, 153, .25);
+}
+
+.verificacion--mal {
+    color: #fcd34d;
+    background: rgba(250, 204, 21, .08);
+    border: 1px solid rgba(250, 204, 21, .3);
+}
+
+/* --- Evaluar -------------------------------------------------------------- */
+.evaluar-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.evaluar-fila .field { max-width: 170px; margin-bottom: 0; }
+
+.evaluar-resultado {
+    margin: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .92rem;
+    color: #22d3ee;
+}
+
+.evaluar-resultado--error { color: #f87171; }
+
+/* --- Marca de texto dentro del SVG (ȳ) ------------------------------------ */
+.graph-svg .g-marca-texto {
+    fill: rgba(196, 181, 253, .9);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+}

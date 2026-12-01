@@ -46,6 +46,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 ['edo-orden-n.html', 'Orden N']
             ],
         },
+        aproximacion: {
+            titulo: 'Aproximación de datos',
+            metodos: [
+                ['regresion-lineal.html', 'Regresión Lineal']
+            ]
+        },
     };
 
     const archivoActual = decodeURIComponent(location.pathname.split('/').pop() || '');

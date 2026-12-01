@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regresión lineal — Métodos Numéricos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="layout-grafica.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <div class="page page--metodo">
+        <a class="back-link" href="index.html#aproximacion">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 3 L5 8 L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Volver al proyecto
+        </a>
+
+        <header class="page-header">
+            <p class="page-header__kicker">Aproximación</p>
+            <h1>Regresión lineal</h1>
+            <p class="page-header__intro">
+                Encuentra la recta P₁(x) = a₀ + a₁x que mejor aproxima un conjunto de
+                puntos (xᵢ, yᵢ), minimizando el error cuadrático E = Σhᵢ².
+                Muestra el procedimiento completo: tabla de sumatorias, sistema de
+                ecuaciones normales, matriz A, su inversa y el producto A⁻¹·b.
+            </p>
+        </header>
+
+        <nav class="modulo-nav" data-modulo="aproximacion"></nav>
+
+        <div class="metodo-layout">
+
+            <!-- Izquierda: captura de los puntos -->
+            <aside class="metodo-config">
+                <section class="panel" aria-labelledby="config-title">
+                    <h2 id="config-title">Puntos (xᵢ, yᵢ)</h2>
+
+                    <div class="puntos-tabla" id="puntos-tabla">
+                        <div class="puntos-tabla__encabezado">
+                            <span>i</span><span>xᵢ</span><span>yᵢ</span><span></span>
+                        </div>
+                        <div id="puntos-filas"></div>
+                    </div>
+
+                    <div class="puntos-acciones">
+                        <button class="btn btn--ghost btn--small" id="agregar-punto" type="button">+ Agregar punto</button>
+                        <button class="btn btn--ghost btn--small" id="limpiar-puntos" type="button">Limpiar</button>
+                    </div>
+
+                    <div class="field">
+                        <label for="pegar-datos">Pegar datos <span class="field__opcional">(x y por renglón)</span></label>
+                        <textarea id="pegar-datos" rows="4" placeholder="1  1.3&#10;2  3.5&#10;3  4.2"></textarea>
+                        <button class="btn btn--ghost btn--small" id="cargar-pegados" type="button">Cargar pegados</button>
+                        <p class="formula-hint">
+                            Acepta espacios, tabuladores, comas o punto y coma como separador.
+                            Sirve para pegar directo desde Excel.
+                        </p>
+                    </div>
+
+                    <button class="btn" id="calcular-regresion" type="button">Calcular regresión</button>
+
+                    <div class="subsection">
+                        <p class="subsection__title">Ejemplos</p>
+                        <div class="ejemplos" id="ejemplos"></div>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Derecha: resultado y procedimiento -->
+            <main class="metodo-salida">
+                <section class="result-panel" aria-live="polite">
+                    <h2>Resultado</h2>
+                    <p id="result"></p>
+                    <p id="error-message" class="error-text"></p>
+                    <div class="resumen-grid" id="metricas" hidden></div>
+                </section>
+
+                <!-- Paso 1 -->
+                <section class="panel" aria-labelledby="tabla-title">
+                    <h2 id="tabla-title">1. Tabla de sumatorias</h2>
+                    <p class="steps-description">
+                        Las columnas son las que piden las ecuaciones normales. El último
+                        renglón es el que se usa para armar la matriz.
+                    </p>
+                    <div class="table-wrap">
+                        <table class="tabla-sumas" id="tabla-sumas"></table>
+                    </div>
+                </section>
+
+                <!-- Paso 2 -->
+                <section class="panel" aria-labelledby="sistema-title">
+                    <h2 id="sistema-title">2. Sistema de ecuaciones normales</h2>
+                    <p class="steps-description">
+                        Sale de igualar a cero las derivadas parciales ∂E/∂a₀ y ∂E/∂a₁.
+                    </p>
+                    <div class="sistema-ecuaciones" id="sistema-ecuaciones">
+                        <p class="sistema-vacio">Aparecerá aquí al calcular.</p>
+                    </div>
+                </section>
+
+                <!-- Pasos 3 a 5 -->
+                <section class="panel" aria-labelledby="matrices-title">
+                    <h2 id="matrices-title">3. Matrices, inversa y solución</h2>
+                    <div class="matrices-flujo" id="matrices-flujo">
+                        <p class="sistema-vacio">Aparecerán aquí al calcular.</p>
+                    </div>
+                    <div class="producto-detalle" id="producto-detalle"></div>
+                    <p class="verificacion" id="verificacion" hidden></p>
+                </section>
+
+                <!-- Gráfica -->
+                <section class="panel panel--grafica" aria-labelledby="graph-title">
+                    <h2 id="graph-title">4. Gráfica</h2>
+
+                    <div class="grafica-tabs" id="graph-tabs" role="tablist" hidden>
+                        <button class="grafica-tabs__btn is-active" type="button" data-vista="ajuste" role="tab" aria-selected="true">Ajuste</button>
+                        <button class="grafica-tabs__btn" type="button" data-vista="residuos" role="tab" aria-selected="false">Residuos</button>
+                    </div>
+
+                    <p class="graph-empty" id="graph-empty">La gráfica aparecerá aquí al calcular la regresión.</p>
+
+                    <div class="graph-frame" id="graph-frame" hidden>
+                        <svg id="graph-svg" class="graph-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+                    </div>
+
+                    <p class="graph-nota" id="graph-nota" hidden></p>
+
+                    <div class="graph-controls" id="graph-controls" hidden>
+                        <label class="graph-controls__check">
+                            <input type="checkbox" id="ver-residuos" checked> Mostrar residuos hᵢ
+                        </label>
+                        <label class="graph-controls__check">
+                            <input type="checkbox" id="ver-media"> Mostrar promedio ȳ
+                        </label>
+                    </div>
+
+                    <div class="graph-legend" id="graph-legend"></div>
+                </section>
+
+                <!-- Evaluar -->
+                <section class="panel" aria-labelledby="evaluar-title">
+                    <h2 id="evaluar-title">5. Evaluar el polinomio</h2>
+                    <p class="steps-description">
+                        Una vez obtenida la recta, se puede usar para estimar y en cualquier x.
+                    </p>
+                    <div class="evaluar-fila">
+                        <div class="field">
+                            <label for="evaluar-x">x</label>
+                            <input type="text" id="evaluar-x" placeholder="12">
+                        </div>
+                        <button class="btn btn--ghost btn--small" id="evaluar-boton" type="button" disabled>Evaluar</button>
+                        <p class="evaluar-resultado" id="evaluar-resultado"></p>
+                    </div>
+                </section>
+            </main>
+
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/tablas-y-recursos.js"></script>
+    <script src="js/graficas/grafica-regresion-lineal.js"></script>
+    <script src="js/regresion-lineal.js"></script>
+    <script src="js/layout-metodo.js"></script>
+</body>
+</html>
