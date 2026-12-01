@@ -32,6 +32,9 @@ MODULOS = [
     'deflacion',
     # Interpolación
     'lagrange',
+    'hermite',
+    # Extrapolación
+    'richardson',
     # Integración numérica
     'trapecio_simpsons',
     # Splines

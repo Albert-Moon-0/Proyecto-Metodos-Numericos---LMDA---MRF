@@ -14,3 +14,13 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# graphify: archivos locales (el grafo y el informe sí se comparten)
+graphify-out/cache/
+graphify-out/20??-??-??/
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+graphify-out/.graphify_build_state.json
+graphify-out/.graphify_partition_cache.json
+graphify-out/.graphify_labels.pending.json
+graphify-out/cost.json

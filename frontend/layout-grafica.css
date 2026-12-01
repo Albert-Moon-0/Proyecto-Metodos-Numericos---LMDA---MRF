@@ -219,6 +219,17 @@
     font-weight: 500;
 }
 
+/* Celdas que usan un dato conocido en vez de calcularse (p. ej. f′(xᵢ) en
+   la tabla de Hermite, donde la división sería 0/0). */
+.steps-table td.is-derivative {
+    box-shadow: inset 0 -2px 0 var(--warn);
+}
+
+.steps-table td.is-derivative:not(.is-highlight) {
+    color: var(--warn);
+    background: var(--warn-soft);
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extrapolación de Richardson — Métodos Numéricos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="layout-grafica.css">
+</head>
+<body>
+
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <div class="page page--metodo">
+        <a class="back-link" href="index.html#extrapolacion">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 3 L5 8 L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Volver al proyecto
+        </a>
+
+        <header class="page-header">
+            <p class="page-header__kicker">Extrapolación</p>
+            <h1>Extrapolación de Richardson</h1>
+            <p class="page-header__intro">
+                Combina aproximaciones de baja precisión calculadas con h, h/2, h/4, … para obtener
+                aproximaciones de mayor orden. Úsala sobre una fórmula de derivación de f(x) o sobre
+                los valores M(h) de cualquier método, y sigue la tabla triangular paso a paso.
+            </p>
+        </header>
+
+        <div class="metodo-layout">
+
+          <!-- Columna izquierda: configuración -->
+          <aside class="metodo-config">
+
+            <section class="panel split-layout__config" aria-labelledby="config-title">
+                <h2 id="config-title">Configuración</h2>
+
+                <div class="field">
+                    <span class="field-label" id="mode-label">Datos de entrada</span>
+                    <div class="segmented" id="mode-selector" role="group" aria-labelledby="mode-label">
+                        <button type="button" class="segmented__btn is-active" data-modo="funcion" aria-pressed="true">Función f(x)</button>
+                        <button type="button" class="segmented__btn" data-modo="valores" aria-pressed="false">Valores M(h)</button>
+                    </div>
+                </div>
+
+                <p class="formula-hint" id="mode-hint"></p>
+
+                <!-- Modo: función (aproxima f′(x₀)) -->
+                <div id="group-funcion">
+                    <div class="field">
+                        <label for="function-input">Función f(x)</label>
+                        <input type="text" id="function-input" placeholder="Ejemplo: 3*x*cos(x)" autocomplete="off">
+                    </div>
+
+                    <div class="field">
+                        <label for="point-x0">Punto x₀ donde derivar</label>
+                        <input type="text" id="point-x0" inputmode="decimal" placeholder="Ejemplo: 0.5" autocomplete="off">
+                    </div>
+
+                    <div class="field">
+                        <span class="field-label" id="formula-label">Fórmula base M(h)</span>
+                        <div class="segmented segmented--wrap" id="formula-selector" role="group" aria-labelledby="formula-label">
+                            <button type="button" class="segmented__btn is-active" data-formula="progresiva" aria-pressed="true">2 pts progresiva</button>
+                            <button type="button" class="segmented__btn" data-formula="regresiva" aria-pressed="false">2 pts regresiva</button>
+                            <button type="button" class="segmented__btn" data-formula="centrada" aria-pressed="false">2 pts centrada</button>
+                        </div>
+                    </div>
+
+                    <p class="formula-hint" id="formula-hint"></p>
+                </div>
+
+                <!-- Modo: valores M(h) de cualquier método -->
+                <div id="group-valores" hidden>
+                    <div class="field">
+                        <label for="m-values">Aproximaciones M(h), M(h/2), M(h/4), …</label>
+                        <input type="text" id="m-values" placeholder="Ejemplo: 1.692302, 1.805832, 1.860454, 1.887217" autocomplete="off">
+                    </div>
+
+                    <div class="field">
+                        <span class="field-label" id="error-type-label">Error del método base</span>
+                        <div class="segmented segmented--wrap" id="error-type-selector" role="group" aria-labelledby="error-type-label">
+                            <button type="button" class="segmented__btn is-active" data-tipo="consecutivas" aria-pressed="true">Potencias consecutivas</button>
+                            <button type="button" class="segmented__btn" data-tipo="pares" aria-pressed="false">Solo potencias pares</button>
+                        </div>
+                    </div>
+
+                    <p class="formula-hint" id="error-type-hint"></p>
+
+                    <div class="field">
+                        <label for="exact-value">Valor real VR (opcional, para medir el error)</label>
+                        <input type="text" id="exact-value" inputmode="decimal" placeholder="Ejemplo: 1.913609378" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="step-h">Paso inicial h</label>
+                        <input type="text" id="step-h" inputmode="decimal" placeholder="Ejemplo: 0.1" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label for="tolerance">Error máximo (ε)</label>
+                        <input type="text" id="tolerance" inputmode="decimal" placeholder="Ejemplo: 1e-5" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="field" id="max-rows-field">
+                    <label for="max-rows">Filas máximas</label>
+                    <input type="text" id="max-rows" inputmode="numeric" placeholder="Ejemplo: 10 (entre 2 y 15)" autocomplete="off">
+                </div>
+
+                <div class="field">
+                    <span class="field-label" id="criterion-label">Criterio de paro</span>
+                    <div class="segmented segmented--wrap" id="criterion-selector" role="group" aria-labelledby="criterion-label">
+                        <button type="button" class="segmented__btn is-active" data-criterio="fila" aria-pressed="true">Última fila</button>
+                        <button type="button" class="segmented__btn" data-criterio="diagonal" aria-pressed="false">Diagonal</button>
+                    </div>
+                </div>
+
+                <p class="formula-hint" id="criterion-hint"></p>
+
+                <button class="btn" id="calcular-richardson" type="button">Calcular solución</button>
+                <button class="btn btn--ghost btn--small" id="cargar-ejemplo" type="button">Usar el ejemplo de los apuntes</button>
+            </section>
+          </aside>
+
+          <main class="metodo-salida">
+            <!-- Resultado -->
+            <section class="result-panel split-layout__result" aria-live="polite">
+                <h2>Resultado</h2>
+                <p id="result"></p>
+                <p id="error-message" class="error-text"></p>
+
+                <div id="richardson-detalle" hidden>
+                    <p class="result-note" id="note-formula" hidden></p>
+                    <p class="result-note" id="note-exacta" hidden></p>
+                    <p class="result-note" id="note-aviso" hidden></p>
+                </div>
+            </section>
+
+            <!-- Gráfica 1: convergencia de la columna base y de la diagonal -->
+            <section class="panel split-layout__graph" aria-labelledby="graph-title">
+                <h2 id="graph-title">Gráfica: convergencia por fila</h2>
+                <p class="graph-empty" id="graph-empty">La gráfica aparecerá aquí al calcular la solución.</p>
+                <div class="graph-frame" id="graph-frame" hidden>
+                    <svg id="graph-svg" class="graph-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+                </div>
+                <p class="formula-hint" id="graph-hint" hidden>
+                    Eje x: fila k (paso h/2ᵏ). La columna base M(h) se acerca despacio; la diagonal R(k,k) de la tabla converge mucho más rápido.
+                </p>
+                <div class="graph-legend" id="graph-legend"></div>
+            </section>
+
+            <!-- Gráfica 2: error en escala logarítmica (solo si se conoce el valor real) -->
+            <section class="panel split-layout__graph" id="graph2-panel" aria-labelledby="graph2-title" hidden>
+                <h2 id="graph2-title">Gráfica: log₁₀|error| contra log₁₀(h)</h2>
+                <div class="graph-frame" id="graph2-frame">
+                    <svg id="graph2-svg" class="graph-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+                </div>
+                <p class="formula-hint">
+                    Cada columna es una recta cuya pendiente es su orden: O(h) tiene pendiente 1, O(h²) pendiente 2, etc.
+                    Al achicar h (hacia la izquierda) las columnas de mayor orden bajan más rápido.
+                </p>
+                <div class="graph-legend" id="graph2-legend"></div>
+            </section>
+
+            <!-- Procedimiento paso a paso -->
+            <section class="panel split-layout__steps" id="steps-panel" aria-labelledby="steps-title" hidden>
+                <h2 id="steps-title">Procedimiento paso a paso</h2>
+                <h3 class="subsection__title" id="steps-heading"></h3>
+                <p class="steps-description" id="steps-description"></p>
+                <div id="steps-sections"></div>
+                <div class="table-wrap">
+                    <table class="steps-table" id="steps-table">
+                        <thead id="steps-head"></thead>
+                        <tbody id="steps-body"></tbody>
+                    </table>
+                </div>
+                <p class="result-note" id="steps-summary" hidden></p>
+            </section>
+
+          </main>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/tablas-y-recursos.js"></script>
+    <script src="js/grafica.js"></script>
+    <script src="js/richardson.js"></script>
+</body>
+</html>
