@@ -41,7 +41,8 @@ from fractions import Fraction
 from flask import Blueprint, jsonify, request
 
 from metodos.comun.derivador import ErrorDerivada, crear_funcion_y_derivada
-from metodos.comun.parser_funciones import ErrorFuncion, _leer_numero
+from metodos.comun.parser_funciones import ErrorFuncion
+from metodos.comun.validacion import leer_numero
 
 blueprint = Blueprint('hermite', __name__, url_prefix='/api/hermite')
 
@@ -64,7 +65,7 @@ class ErrorHermite(Exception):
 
 
 def _numero(valor, nombre):
-    return _leer_numero(valor, nombre, ErrorHermite)
+    return leer_numero(valor, nombre, ErrorHermite)
 
 
 def _leer_cantidad_puntos(valor):
@@ -332,7 +333,7 @@ def _paso_lagrange(xs, ys, dys, x_eval):
         etiqueta_x = f'{x_eval:.6g}'
         columnas += [
             f'Lⱼ({etiqueta_x})', f'Hⱼ({etiqueta_x})', f'Ĥⱼ({etiqueta_x})',
-            f'f(xⱼ)·Hⱼ + f′(xⱼ)·Ĥⱼ',
+            'f(xⱼ)·Hⱼ + f′(xⱼ)·Ĥⱼ',
         ]
         valor = 0.0
         for j in range(n):

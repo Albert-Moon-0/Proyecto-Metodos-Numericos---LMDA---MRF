@@ -14,12 +14,11 @@ aquí, no afecta a Punto Flotante, Bisección, Secante, Falsa Posición,
 Punto Fijo ni a métodos futuros.
 """
 
-import math
-
 from flask import Blueprint, jsonify, request
 
 from metodos.comun.derivador import ErrorDerivada, crear_funcion_y_derivada
-from metodos.comun.parser_funciones import ErrorFuncion, leer_max_iteraciones
+from metodos.comun.parser_funciones import ErrorFuncion
+from metodos.comun.validacion import leer_numero, leer_max_iteraciones
 from metodos.comun.grafica import armar_grafica_sucesion    
 
 blueprint = Blueprint('newton_raphson', __name__, url_prefix='/api/newton-raphson')
@@ -27,27 +26,6 @@ blueprint = Blueprint('newton_raphson', __name__, url_prefix='/api/newton-raphso
 
 class ErrorNewtonRaphson(Exception):
     """Se lanza cuando la entrada del usuario no es válida o el método no puede continuar."""
-
-
-def _leer_numero(valor, nombre_campo):
-    if valor is None or str(valor).strip() == '':
-        raise ErrorNewtonRaphson(f'El campo "{nombre_campo}" debe ser un número válido.')
-    try:
-        numero = float(valor)
-    except (TypeError, ValueError):
-        raise ErrorNewtonRaphson(f'El campo "{nombre_campo}" debe ser un número válido.')
-
-    if not math.isfinite(numero):
-        raise ErrorNewtonRaphson(f'El campo "{nombre_campo}" debe ser un número finito.')
-
-    return numero
-
-
-def _leer_entero_positivo(valor, nombre_campo):
-    numero = _leer_numero(valor, nombre_campo)
-    if not float(numero).is_integer() or numero <= 0:
-        raise ErrorNewtonRaphson(f'El campo "{nombre_campo}" debe ser un entero positivo.')
-    return int(numero)
 
 
 def calcular_newton_raphson(f, f_prima, p0, tolerancia, max_iteraciones):
@@ -91,8 +69,8 @@ def calcular():
     try:
         datos = request.get_json(force=True, silent=True) or {}
 
-        p0 = _leer_numero(datos.get('p0'), 'Aproximación inicial p0')
-        tolerancia = _leer_numero(datos.get('tolerancia'), 'Error máximo')
+        p0 = leer_numero(datos.get('p0'), 'Aproximación inicial p0', ErrorNewtonRaphson)
+        tolerancia = leer_numero(datos.get('tolerancia'), 'Error máximo', ErrorNewtonRaphson)
         max_iteraciones = leer_max_iteraciones(datos.get('maxIteraciones'), ErrorNewtonRaphson)
 
         if tolerancia <= 0:

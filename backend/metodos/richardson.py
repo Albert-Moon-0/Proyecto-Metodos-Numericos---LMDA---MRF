@@ -41,7 +41,8 @@ import re
 from flask import Blueprint, jsonify, request
 
 from metodos.comun.derivador import ErrorDerivada, crear_funcion_y_derivada
-from metodos.comun.parser_funciones import ErrorFuncion, _leer_numero, crear_funcion
+from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion
+from metodos.comun.validacion import leer_numero
 
 blueprint = Blueprint('richardson', __name__, url_prefix='/api/richardson')
 
@@ -79,7 +80,7 @@ class ErrorRichardson(Exception):
 
 
 def _numero(valor, nombre):
-    return _leer_numero(valor, nombre, ErrorRichardson)
+    return leer_numero(valor, nombre, ErrorRichardson)
 
 
 def _numero_opcional(valor, nombre):

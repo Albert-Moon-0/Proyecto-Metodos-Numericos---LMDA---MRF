@@ -26,9 +26,9 @@
             <p class="page-header__kicker">Método iterativo</p>
             <h1>Método de Bisección</h1>
             <p class="page-header__intro">
-                Combina bisección y secante: usa la intersección de la recta secante
-                entre (a, f(a)) y (b, f(b)) para generar la nueva raíz, conservando
-                siempre un intervalo [a, b] donde f(a)·f(b) &lt; 0.
+                Parte de un intervalo [a, b] donde f(a)·f(b) &lt; 0, lo divide a la mitad
+                en c = (a + b)/2 y se queda con la mitad donde f sigue cambiando de signo.
+                Converge siempre, aunque lento: el error se reduce a la mitad en cada iteración.
             </p>
         </header>
 

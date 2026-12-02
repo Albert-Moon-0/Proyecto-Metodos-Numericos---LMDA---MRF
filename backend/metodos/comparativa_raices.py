@@ -54,12 +54,8 @@ import time
 
 from flask import Blueprint, jsonify, request
 
-from metodos.comun.parser_funciones import (
-    ErrorFuncion,
-    _leer_entero_positivo,
-    _leer_numero,
-    crear_funcion,
-)
+from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion
+from metodos.comun.validacion import leer_numero, leer_entero_positivo
 
 # Newton-Raphson recibe la derivada como argumento, así que la comparativa tiene
 # que construirla. Se usa el derivador simbólico del proyecto (el mismo que usan
@@ -511,8 +507,8 @@ def comparar():
     try:
         datos = request.get_json(force=True, silent=True) or {}
 
-        tolerancia = _leer_numero(datos.get('tolerancia'), 'Error máximo', ErrorComparativa)
-        max_iteraciones = _leer_entero_positivo(
+        tolerancia = leer_numero(datos.get('tolerancia'), 'Error máximo', ErrorComparativa)
+        max_iteraciones = leer_entero_positivo(
             datos.get('maxIteraciones'), 'Iteraciones máximas', ErrorComparativa
         )
         if tolerancia <= 0:
@@ -538,7 +534,7 @@ def comparar():
             crudo = datos.get(clave)
             if crudo is None or str(crudo).strip() == '':
                 return None
-            return _leer_numero(crudo, etiqueta, ErrorComparativa)
+            return leer_numero(crudo, etiqueta, ErrorComparativa)
 
         contexto_base = {
             'f': f, 'g': g,

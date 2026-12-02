@@ -22,7 +22,8 @@ import math
 
 from flask import Blueprint, jsonify, request
 
-from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion_edo, _leer_numero, _leer_entero_positivo
+from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion_edo
+from metodos.comun.validacion import leer_numero, leer_entero_positivo
 
 blueprint = Blueprint('euler', __name__, url_prefix='/api/euler')
 
@@ -59,10 +60,10 @@ def calcular():
     try:
         datos = request.get_json(force=True, silent=True) or {}
 
-        t0 = _leer_numero(datos.get('t0'), 'Punto t0', ErrorEuler)
-        tn = _leer_numero(datos.get('tn'), 'Punto tn', ErrorEuler)
-        n = _leer_entero_positivo(datos.get('n'), 'Número de subintervalos', ErrorEuler)
-        w0 = _leer_numero(datos.get('w0'), 'Valor inicial y(t0)', ErrorEuler)
+        t0 = leer_numero(datos.get('t0'), 'Punto t0', ErrorEuler)
+        tn = leer_numero(datos.get('tn'), 'Punto tn', ErrorEuler)
+        n = leer_entero_positivo(datos.get('n'), 'Número de subintervalos', ErrorEuler)
+        w0 = leer_numero(datos.get('w0'), 'Valor inicial y(t0)', ErrorEuler)
 
         if t0 == tn:
             raise ErrorEuler('Los puntos "t0" y "tn" deben ser distintos.')

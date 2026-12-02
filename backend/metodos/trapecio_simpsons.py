@@ -33,7 +33,8 @@ import math
 
 from flask import Blueprint, jsonify, request
 
-from metodos.comun.parser_funciones import ErrorFuncion, _leer_numero, crear_funcion
+from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion
+from metodos.comun.validacion import leer_numero
 from metodos.comun.grafica import armar_grafica_integracion, nodos_equiespaciados
 
 blueprint = Blueprint('trapecio_simpsons', __name__, url_prefix='/api/trapecio_simpsons')
@@ -48,7 +49,7 @@ class ErrorIntegracion(Exception):
 
 
 def _numero(valor, nombre):
-    return _leer_numero(valor, nombre, ErrorIntegracion)
+    return leer_numero(valor, nombre, ErrorIntegracion)
 
 
 # ---------------------------------------------------------------------------

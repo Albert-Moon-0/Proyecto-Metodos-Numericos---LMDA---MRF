@@ -65,14 +65,8 @@ import math
 
 from flask import Blueprint, jsonify, request
 
-from metodos.comun.parser_funciones import (
-    ErrorFuncion,
-    _compilar_codigo,
-    _entorno_base,
-    _leer_entero_positivo,
-    _leer_numero,
-    _preparar_arbol,
-)
+from metodos.comun.parser_funciones import ErrorFuncion, _compilar_codigo, _entorno_base, _preparar_arbol
+from metodos.comun.validacion import leer_numero, leer_entero_positivo
 
 blueprint = Blueprint('edo_orden_n', __name__, url_prefix='/api/edo-orden-n')
 
@@ -426,7 +420,7 @@ def _leer_iniciales(datos, m):
 
     etiquetas = ['y(a)', "y'(a)", "y''(a)", "y'''(a)"]
     return [
-        _leer_numero(parte, etiquetas[j] if j < len(etiquetas) else f'Condición {j + 1}', ErrorEdoOrdenN)
+        leer_numero(parte, etiquetas[j] if j < len(etiquetas) else f'Condición {j + 1}', ErrorEdoOrdenN)
         for j, parte in enumerate(partes)
     ]
 
@@ -436,13 +430,13 @@ def calcular():
     try:
         datos = request.get_json(force=True, silent=True) or {}
 
-        orden = _leer_entero_positivo(datos.get('orden'), 'Orden de la ecuación', ErrorEdoOrdenN)
+        orden = leer_entero_positivo(datos.get('orden'), 'Orden de la ecuación', ErrorEdoOrdenN)
         if orden > ORDEN_MAXIMO:
             raise ErrorEdoOrdenN(f'El orden no puede pasar de {ORDEN_MAXIMO}.')
 
-        a = _leer_numero(datos.get('a'), 'Punto a', ErrorEdoOrdenN)
-        b = _leer_numero(datos.get('b'), 'Punto b', ErrorEdoOrdenN)
-        n = _leer_entero_positivo(datos.get('n'), 'Subintervalos', ErrorEdoOrdenN)
+        a = leer_numero(datos.get('a'), 'Punto a', ErrorEdoOrdenN)
+        b = leer_numero(datos.get('b'), 'Punto b', ErrorEdoOrdenN)
+        n = leer_entero_positivo(datos.get('n'), 'Subintervalos', ErrorEdoOrdenN)
 
         if a >= b:
             raise ErrorEdoOrdenN('El punto a debe ser menor que el punto b.')

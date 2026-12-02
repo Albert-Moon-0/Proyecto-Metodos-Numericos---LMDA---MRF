@@ -34,7 +34,8 @@ from bisect import bisect_right
 
 from flask import Blueprint, jsonify, request
 
-from metodos.comun.parser_funciones import ErrorFuncion, _leer_numero, crear_funcion
+from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion
+from metodos.comun.validacion import leer_numero
 
 blueprint = Blueprint('spline_cubico', __name__, url_prefix='/api/spline-cubico')
 
@@ -53,7 +54,7 @@ class ErrorSpline(Exception):
 
 
 def _numero(valor, nombre):
-    return _leer_numero(valor, nombre, ErrorSpline)
+    return leer_numero(valor, nombre, ErrorSpline)
 
 
 def _leer_cantidad_puntos(valor):

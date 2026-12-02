@@ -38,34 +38,13 @@ from flask import Blueprint, jsonify, request
 
 from metodos.muller import ErrorMuller, calcular_muller
 from metodos.comun.grafica import armar_grafica_deflacion
-from metodos.comun.parser_funciones import leer_max_iteraciones
+from metodos.comun.validacion import leer_numero, leer_max_iteraciones
 
 blueprint = Blueprint('deflacion', __name__, url_prefix='/api/deflacion')
 
 
 class ErrorDeflacion(Exception):
     """Se lanza cuando la entrada del usuario no es válida o el método no puede continuar."""
-
-
-def _leer_numero(valor, nombre_campo):
-    if valor is None or str(valor).strip() == '':
-        raise ErrorDeflacion(f'El campo "{nombre_campo}" debe ser un número válido.')
-    try:
-        numero = float(valor)
-    except (TypeError, ValueError):
-        raise ErrorDeflacion(f'El campo "{nombre_campo}" debe ser un número válido.')
-
-    if not math.isfinite(numero):
-        raise ErrorDeflacion(f'El campo "{nombre_campo}" debe ser un número finito.')
-
-    return numero
-
-
-def _leer_entero_positivo(valor, nombre_campo):
-    numero = _leer_numero(valor, nombre_campo)
-    if not float(numero).is_integer() or numero <= 0:
-        raise ErrorDeflacion(f'El campo "{nombre_campo}" debe ser un entero positivo.')
-    return int(numero)
 
 
 def _leer_coeficientes(texto):
@@ -202,10 +181,10 @@ def calcular():
         datos = request.get_json(force=True, silent=True) or {}
 
         coeficientes = _leer_coeficientes(datos.get('coeficientes'))
-        p0 = _leer_numero(datos.get('p0'), 'Punto p0')
-        p1 = _leer_numero(datos.get('p1'), 'Punto p1')
-        p2 = _leer_numero(datos.get('p2'), 'Punto p2')
-        tolerancia = _leer_numero(datos.get('tolerancia'), 'Error máximo')
+        p0 = leer_numero(datos.get('p0'), 'Punto p0', ErrorDeflacion)
+        p1 = leer_numero(datos.get('p1'), 'Punto p1', ErrorDeflacion)
+        p2 = leer_numero(datos.get('p2'), 'Punto p2', ErrorDeflacion)
+        tolerancia = leer_numero(datos.get('tolerancia'), 'Error máximo', ErrorDeflacion)
         max_iteraciones = leer_max_iteraciones(datos.get('maxIteraciones'), ErrorDeflacion)
 
         if len({p0, p1, p2}) < 3:

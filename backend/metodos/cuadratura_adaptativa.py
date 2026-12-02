@@ -29,12 +29,8 @@ import math
 
 from flask import Blueprint, jsonify, request
 
-from metodos.comun.parser_funciones import (
-    ErrorFuncion,
-    _leer_entero_positivo,
-    _leer_numero,
-    crear_funcion,
-)
+from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion
+from metodos.comun.validacion import leer_numero, leer_entero_positivo
 from metodos.trapecio_simpsons import REGLAS
 
 blueprint = Blueprint('cuadratura_adaptativa', __name__, url_prefix='/api/cuadratura_adaptativa')
@@ -127,10 +123,10 @@ def calcular():
     try:
         datos = request.get_json(force=True, silent=True) or {}
 
-        a = _leer_numero(datos.get('a'), 'Punto a', ErrorAdaptativa)
-        b = _leer_numero(datos.get('b'), 'Punto b', ErrorAdaptativa)
-        tolerancia = _leer_numero(datos.get('tolerancia'), 'Error máximo E', ErrorAdaptativa)
-        nivel_maximo = _leer_entero_positivo(datos.get('nivelMaximo'), 'Nivel máximo', ErrorAdaptativa)
+        a = leer_numero(datos.get('a'), 'Punto a', ErrorAdaptativa)
+        b = leer_numero(datos.get('b'), 'Punto b', ErrorAdaptativa)
+        tolerancia = leer_numero(datos.get('tolerancia'), 'Error máximo E', ErrorAdaptativa)
+        nivel_maximo = leer_entero_positivo(datos.get('nivelMaximo'), 'Nivel máximo', ErrorAdaptativa)
 
         if a >= b:
             raise ErrorAdaptativa('El punto a debe ser menor que el punto b.')

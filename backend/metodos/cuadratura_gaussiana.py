@@ -31,12 +31,8 @@ import math
 
 from flask import Blueprint, jsonify, request
 
-from metodos.comun.parser_funciones import (
-    ErrorFuncion,
-    _leer_entero_positivo,
-    _leer_numero,
-    crear_funcion,
-)
+from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion
+from metodos.comun.validacion import leer_numero, leer_entero_positivo
 
 blueprint = Blueprint('cuadratura_gaussiana', __name__, url_prefix='/api/cuadratura_gaussiana')
 
@@ -283,18 +279,18 @@ def calcular():
         if tipo not in TIPOS:
             raise ErrorGauss('Elige un tipo: Simple o Compuesto.')
 
-        grado = _leer_entero_positivo(datos.get('grado'), 'Grado', ErrorGauss)
+        grado = leer_entero_positivo(datos.get('grado'), 'Grado', ErrorGauss)
         if grado not in CONSTANTES:
             raise ErrorGauss(f'El grado debe estar entre {min(CONSTANTES)} y {max(CONSTANTES)}.')
 
-        a = _leer_numero(datos.get('a'), 'Punto a', ErrorGauss)
-        b = _leer_numero(datos.get('b'), 'Punto b', ErrorGauss)
+        a = leer_numero(datos.get('a'), 'Punto a', ErrorGauss)
+        b = leer_numero(datos.get('b'), 'Punto b', ErrorGauss)
         if a >= b:
             raise ErrorGauss('El punto a debe ser menor que el punto b.')
 
         subintervalos = 1
         if tipo == 'compuesto':
-            subintervalos = _leer_entero_positivo(
+            subintervalos = leer_entero_positivo(
                 datos.get('subintervalos'), 'Número de subintervalos', ErrorGauss
             )
             if subintervalos > LIMITE_SUBINTERVALOS:

@@ -24,12 +24,11 @@ aquí, no afecta a Punto Flotante, Bisección, Secante, Falsa Posición,
 Newton-Raphson ni a métodos futuros.
 """
 
-import math
-
 from flask import Blueprint, jsonify, request
 
 from metodos.comun.derivador import ErrorDerivada, crear_funcion_y_derivada
-from metodos.comun.parser_funciones import ErrorFuncion, leer_max_iteraciones
+from metodos.comun.parser_funciones import ErrorFuncion
+from metodos.comun.validacion import leer_numero, leer_max_iteraciones
 
 blueprint = Blueprint('punto_fijo', __name__, url_prefix='/api/punto-fijo')
 
@@ -38,27 +37,6 @@ NUM_MUESTRAS_GRAFICA = 250
 
 class ErrorPuntoFijo(Exception):
     """Se lanza cuando la entrada del usuario no es válida o el método no puede continuar."""
-
-
-def _leer_numero(valor, nombre_campo):
-    if valor is None or str(valor).strip() == '':
-        raise ErrorPuntoFijo(f'El campo "{nombre_campo}" debe ser un número válido.')
-    try:
-        numero = float(valor)
-    except (TypeError, ValueError):
-        raise ErrorPuntoFijo(f'El campo "{nombre_campo}" debe ser un número válido.')
-
-    if not math.isfinite(numero):
-        raise ErrorPuntoFijo(f'El campo "{nombre_campo}" debe ser un número finito.')
-
-    return numero
-
-
-def _leer_entero_positivo(valor, nombre_campo):
-    numero = _leer_numero(valor, nombre_campo)
-    if not float(numero).is_integer() or numero <= 0:
-        raise ErrorPuntoFijo(f'El campo "{nombre_campo}" debe ser un entero positivo.')
-    return int(numero)
 
 
 def calcular_punto_fijo(g, p0, tolerancia, max_iteraciones):
@@ -218,11 +196,11 @@ def calcular():
     try:
         datos = request.get_json(force=True, silent=True) or {}
 
-        p0 = _leer_numero(datos.get('p0'), 'Aproximación inicial p0')
-        tolerancia = _leer_numero(datos.get('tolerancia'), 'Error máximo')
+        p0 = leer_numero(datos.get('p0'), 'Aproximación inicial p0', ErrorPuntoFijo)
+        tolerancia = leer_numero(datos.get('tolerancia'), 'Error máximo', ErrorPuntoFijo)
         max_iteraciones = leer_max_iteraciones(datos.get('maxIteraciones'), ErrorPuntoFijo)
-        a = _leer_numero(datos.get('a'), 'Punto a')
-        b = _leer_numero(datos.get('b'), 'Punto b')
+        a = leer_numero(datos.get('a'), 'Punto a', ErrorPuntoFijo)
+        b = leer_numero(datos.get('b'), 'Punto b', ErrorPuntoFijo)
 
         if tolerancia <= 0:
             raise ErrorPuntoFijo('El error máximo debe ser mayor que cero.')

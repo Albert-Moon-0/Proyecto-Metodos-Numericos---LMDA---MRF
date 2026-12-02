@@ -36,6 +36,7 @@ from fractions import Fraction as F
 from flask import Blueprint, jsonify, request
 
 from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion_edo
+from metodos.comun.validacion import leer_numero, leer_entero_positivo
 
 blueprint = Blueprint('runge_kutta', __name__, url_prefix='/api/runge_kutta')
 
@@ -397,25 +398,6 @@ def resolver_rkf(f, t0, tn, w0, tol, hmax, hmin, criterio):
 # ---------------------------------------------------------------------------
 # Lectura de datos
 # ---------------------------------------------------------------------------
-def _leer_numero(valor, nombre):
-    if valor is None or str(valor).strip() == '':
-        raise ErrorRungeKutta(f'El campo "{nombre}" debe ser un número válido.')
-    try:
-        numero = float(str(valor).strip().replace(',', '.'))
-    except (TypeError, ValueError):
-        raise ErrorRungeKutta(f'El campo "{nombre}" debe ser un número válido.')
-    if not math.isfinite(numero):
-        raise ErrorRungeKutta(f'El campo "{nombre}" debe ser un número finito.')
-    return numero
-
-
-def _leer_entero_positivo(valor, nombre):
-    numero = _leer_numero(valor, nombre)
-    if not numero.is_integer() or numero <= 0:
-        raise ErrorRungeKutta(f'El campo "{nombre}" debe ser un entero positivo.')
-    return int(numero)
-
-
 def descripcion(clave, h_en_k=True):
     """Fórmulas (K y w) de un método, sin calcular nada. Las usa la pantalla
     para mostrar las K en cuanto se elige el método."""
@@ -469,9 +451,9 @@ def calcular():
         datos = request.get_json(force=True, silent=True) or {}
 
         metodo = str(datos.get('metodo', 'rk4'))
-        t0 = _leer_numero(datos.get('t0'), 'Punto t0')
-        tn = _leer_numero(datos.get('tn'), 'Punto tn')
-        w0 = _leer_numero(datos.get('w0'), 'Valor inicial y(t0)')
+        t0 = leer_numero(datos.get('t0'), 'Punto t0', ErrorRungeKutta)
+        tn = leer_numero(datos.get('tn'), 'Punto tn', ErrorRungeKutta)
+        w0 = leer_numero(datos.get('w0'), 'Valor inicial y(t0)', ErrorRungeKutta)
         if t0 == tn:
             raise ErrorRungeKutta('Los puntos "t0" y "tn" deben ser distintos.')
 
@@ -480,9 +462,9 @@ def calcular():
         if metodo == 'rkf45':
             if tn < t0:
                 raise ErrorRungeKutta('Runge-Kutta-Fehlberg necesita tn > t0.')
-            tol = _leer_numero(datos.get('tol'), 'Tolerancia TOL')
-            hmax = _leer_numero(datos.get('hmax'), 'Paso máximo hmáx')
-            hmin = _leer_numero(datos.get('hmin'), 'Paso mínimo hmín')
+            tol = leer_numero(datos.get('tol'), 'Tolerancia TOL', ErrorRungeKutta)
+            hmax = leer_numero(datos.get('hmax'), 'Paso máximo hmáx', ErrorRungeKutta)
+            hmin = leer_numero(datos.get('hmin'), 'Paso mínimo hmín', ErrorRungeKutta)
             if tol <= 0 or hmax <= 0 or hmin <= 0:
                 raise ErrorRungeKutta('TOL, hmáx y hmín deben ser positivos.')
             if hmin > hmax:
@@ -499,7 +481,7 @@ def calcular():
         if metodo not in METODOS:
             raise ErrorRungeKutta('Método de Runge-Kutta no reconocido.')
 
-        n = _leer_entero_positivo(datos.get('n'), 'Número de subintervalos')
+        n = leer_entero_positivo(datos.get('n'), 'Número de subintervalos', ErrorRungeKutta)
         if n > LIMITE_SUBINTERVALOS:
             raise ErrorRungeKutta(f'El número de subintervalos no puede pasar de {LIMITE_SUBINTERVALOS}.')
         h_en_k = bool(datos.get('hEnK', True))

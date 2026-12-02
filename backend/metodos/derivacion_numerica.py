@@ -43,7 +43,8 @@ from flask import Blueprint, jsonify, request
 
 from metodos.comun.derivador import ErrorDerivada, crear_funcion_y_derivada
 from metodos.comun.grafica import muestrear
-from metodos.comun.parser_funciones import ErrorFuncion, _leer_numero
+from metodos.comun.parser_funciones import ErrorFuncion
+from metodos.comun.validacion import leer_numero
 
 blueprint = Blueprint('derivacion_numerica', __name__, url_prefix='/api/derivacion-numerica')
 
@@ -69,7 +70,7 @@ class ErrorDerivacion(Exception):
 
 
 def _numero(valor, nombre):
-    return _leer_numero(valor, nombre, ErrorDerivacion)
+    return leer_numero(valor, nombre, ErrorDerivacion)
 
 
 # ---------------------------------------------------------------------------

@@ -245,37 +245,3 @@ def crear_funcion_edo(expresion_original):
         return _evaluar(codigo, entorno, f'f({t:g}, {y:g})', f't = {t:g}, y = {y:g}')
 
     return f
-
-def _leer_numero(valor, nombre_campo, Error):
-    if valor is None or str(valor).strip() == '':
-        raise Error(f'El campo "{nombre_campo}" debe ser un número válido.')
-    try:
-        numero = float(valor)
-    except (TypeError, ValueError):
-        raise Error(f'El campo "{nombre_campo}" debe ser un número válido.')
-
-    if not math.isfinite(numero):
-        raise Error(f'El campo "{nombre_campo}" debe ser un número finito.')
-
-    return numero
-
-
-def _leer_entero_positivo(valor, nombre_campo, Error):
-    numero = _leer_numero(valor, nombre_campo, Error)
-    if not float(numero).is_integer() or numero <= 0:
-        raise Error(f'El campo "{nombre_campo}" debe ser un entero positivo.')
-    return int(numero)
-
-MAX_ITERACIONES = 1000
-
-
-def leer_max_iteraciones(valor, Error, nombre_campo='Iteraciones máximas'):
-    """Lee el número máximo de iteraciones y lo limita a MAX_ITERACIONES.
-
-    Sin tope, una tolerancia inalcanzable con millones de iteraciones deja
-    al servidor calculando y armando una respuesta de cientos de MB.
-    """
-    numero = _leer_entero_positivo(valor, nombre_campo, Error)
-    if numero > MAX_ITERACIONES:
-        raise Error(f'El campo "{nombre_campo}" no puede pasar de {MAX_ITERACIONES}.')
-    return numero

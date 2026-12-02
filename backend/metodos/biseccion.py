@@ -14,12 +14,11 @@ Este archivo es independiente del resto de los métodos: si algo falla
 aquí, no afecta a Punto Flotante, Secante ni a métodos futuros.
 """
 
-import math
-
 from flask import Blueprint, jsonify, request
 
 from metodos.comun.grafica import armar_grafica
-from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion, _leer_entero_positivo, _leer_numero, leer_max_iteraciones
+from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion
+from metodos.comun.validacion import leer_numero, leer_max_iteraciones
 
 blueprint = Blueprint('biseccion', __name__, url_prefix='/api/biseccion')
 
@@ -29,7 +28,18 @@ class ErrorBiseccion(Exception):
 
 def calcular_biseccion(f, a, b, tolerancia, max_iteraciones):
     fa, fb = f(a), f(b)
-    if fa * fb >= 0:
+
+    # Si un extremo ya es raíz no hay nada que iterar: se devuelve ese extremo
+    # (antes f(a)·f(b) = 0 se rechazaba como "intervalo inválido").
+    if fa == 0 or fb == 0:
+        raiz = a if fa == 0 else b
+        return raiz, [{
+            'iteracion': 1, 'a': a, 'b': b, 'c': raiz,
+            'fa': fa, 'fb': fb, 'fc': 0.0,
+            'errorAbsoluto': 0.0, 'errorAproximado': None,
+        }], True
+
+    if fa * fb > 0:
         raise ErrorBiseccion('El intervalo no es válido: f(a) y f(b) deben tener signos opuestos.')
 
     iteraciones = []
@@ -75,9 +85,9 @@ def calcular():
     try:
         datos = request.get_json(force=True, silent=True) or {}
 
-        a = _leer_numero(datos.get('a'), 'Punto a', ErrorBiseccion)
-        b = _leer_numero(datos.get('b'), 'Punto b', ErrorBiseccion)
-        tolerancia = _leer_numero(datos.get('tolerancia'), 'Error máximo', ErrorBiseccion)
+        a = leer_numero(datos.get('a'), 'Punto a', ErrorBiseccion)
+        b = leer_numero(datos.get('b'), 'Punto b', ErrorBiseccion)
+        tolerancia = leer_numero(datos.get('tolerancia'), 'Error máximo', ErrorBiseccion)
         max_iteraciones = leer_max_iteraciones(datos.get('maxIteraciones'), ErrorBiseccion)
 
         if a == b:

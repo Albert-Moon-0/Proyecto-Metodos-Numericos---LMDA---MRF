@@ -21,10 +21,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 ['Secante.html', 'Secante'],
                 ['NewtonRaphson.html', 'Newton-Raphson'],
                 ['PuntoFijo.html', 'Punto fijo'],
-                ['Steffenson.html', 'Steffensen'],
+                ['Steffensen.html', 'Steffensen'],
                 ['Muller.html', 'Müller'],
                 ['Deflacion.html', 'Deflación'],
-                ['comparativa-raices.html', 'Comparativa de Métodos'],
+                ['ComparativaRaices.html', 'Comparativa de Métodos'],
             ],
         },
         integracion: {
@@ -40,17 +40,17 @@ document.addEventListener('DOMContentLoaded', function () {
         edo: {
             titulo: 'Ecuaciones diferenciales',
             metodos: [
-                ['MétodoEuler.html', 'Euler'],
+                ['MetodoEuler.html', 'Euler'],
                 ['MetodoTaylor.html', 'Taylor'],
                 ['RungeKutta.html', 'Runge-Kutta'],
-                ['edo-orden-n.html', 'Orden N']
+                ['EdoOrdenN.html', 'Orden N']
             ],
         },
         aproximacion: {
             titulo: 'Aproximación de datos',
             metodos: [
-                ['regresion-lineal.html', 'Aproximacion Lineal'],
-                ['aproximacion-exponencial.html', 'Aproximación Exponencial'],
+                ['RegresionLineal.html', 'Aproximacion Lineal'],
+                ['AproximacionExponencial.html', 'Aproximación Exponencial'],
             ]
         },
     };

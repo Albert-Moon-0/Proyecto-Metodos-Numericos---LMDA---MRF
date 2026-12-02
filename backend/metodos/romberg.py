@@ -25,12 +25,8 @@ import math
 
 from flask import Blueprint, jsonify, request
 
-from metodos.comun.parser_funciones import (
-    ErrorFuncion,
-    _leer_entero_positivo,
-    _leer_numero,
-    crear_funcion,
-)
+from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion
+from metodos.comun.validacion import leer_numero, leer_entero_positivo
 from metodos.trapecio_simpsons import REGLAS, calcular_compuesto
 from metodos.comun.grafica import armar_grafica_romberg
  
@@ -82,10 +78,10 @@ def calcular():
     try:
         datos = request.get_json(force=True, silent=True) or {}
 
-        a = _leer_numero(datos.get('a'), 'Punto a', ErrorRomberg)
-        b = _leer_numero(datos.get('b'), 'Punto b', ErrorRomberg)
-        tolerancia = _leer_numero(datos.get('tolerancia'), 'Error máximo', ErrorRomberg)
-        max_iteraciones = _leer_entero_positivo(
+        a = leer_numero(datos.get('a'), 'Punto a', ErrorRomberg)
+        b = leer_numero(datos.get('b'), 'Punto b', ErrorRomberg)
+        tolerancia = leer_numero(datos.get('tolerancia'), 'Error máximo', ErrorRomberg)
+        max_iteraciones = leer_entero_positivo(
             datos.get('maxIteraciones'), 'Iteraciones máximas', ErrorRomberg
         )
 

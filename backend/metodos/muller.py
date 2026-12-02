@@ -41,7 +41,8 @@ import math
 
 from flask import Blueprint, jsonify, request
 
-from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion, leer_max_iteraciones
+from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion
+from metodos.comun.validacion import leer_numero, leer_max_iteraciones
 from metodos.comun.grafica import armar_grafica_muller
 
 blueprint = Blueprint('muller', __name__, url_prefix='/api/muller')
@@ -49,27 +50,6 @@ blueprint = Blueprint('muller', __name__, url_prefix='/api/muller')
 
 class ErrorMuller(Exception):
     """Se lanza cuando la entrada del usuario no es válida o el método no puede continuar."""
-
-
-def _leer_numero(valor, nombre_campo):
-    if valor is None or str(valor).strip() == '':
-        raise ErrorMuller(f'El campo "{nombre_campo}" debe ser un número válido.')
-    try:
-        numero = float(valor)
-    except (TypeError, ValueError):
-        raise ErrorMuller(f'El campo "{nombre_campo}" debe ser un número válido.')
-
-    if not math.isfinite(numero):
-        raise ErrorMuller(f'El campo "{nombre_campo}" debe ser un número finito.')
-
-    return numero
-
-
-def _leer_entero_positivo(valor, nombre_campo):
-    numero = _leer_numero(valor, nombre_campo)
-    if not float(numero).is_integer() or numero <= 0:
-        raise ErrorMuller(f'El campo "{nombre_campo}" debe ser un entero positivo.')
-    return int(numero)
 
 
 def _evaluar(f, punto):
@@ -186,10 +166,10 @@ def calcular():
     try:
         datos = request.get_json(force=True, silent=True) or {}
 
-        p0 = _leer_numero(datos.get('p0'), 'Punto p0')
-        p1 = _leer_numero(datos.get('p1'), 'Punto p1')
-        p2 = _leer_numero(datos.get('p2'), 'Punto p2')
-        tolerancia = _leer_numero(datos.get('tolerancia'), 'Error máximo')
+        p0 = leer_numero(datos.get('p0'), 'Punto p0', ErrorMuller)
+        p1 = leer_numero(datos.get('p1'), 'Punto p1', ErrorMuller)
+        p2 = leer_numero(datos.get('p2'), 'Punto p2', ErrorMuller)
+        tolerancia = leer_numero(datos.get('tolerancia'), 'Error máximo', ErrorMuller)
         max_iteraciones = leer_max_iteraciones(datos.get('maxIteraciones'), ErrorMuller)
 
         if len({p0, p1, p2}) < 3:

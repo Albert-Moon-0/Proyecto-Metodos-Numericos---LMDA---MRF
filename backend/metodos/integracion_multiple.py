@@ -32,16 +32,8 @@ import math
 
 from flask import Blueprint, jsonify, request
 
-from metodos.comun.parser_funciones import (
-    ErrorFuncion,
-    _compilar_codigo,
-    _entorno_base,
-    _evaluar,
-    _leer_entero_positivo,
-    _leer_numero,
-    _preparar_arbol,
-    crear_funcion,
-)
+from metodos.comun.parser_funciones import ErrorFuncion, _compilar_codigo, _entorno_base, _evaluar, _preparar_arbol, crear_funcion
+from metodos.comun.validacion import leer_numero, leer_entero_positivo
 from metodos.trapecio_simpsons import REGLAS, calcular_compuesto
 
 blueprint = Blueprint('integracion_multiple', __name__, url_prefix='/api/integracion_multiple')
@@ -212,13 +204,13 @@ def calcular():
         if tipo not in TIPOS:
             raise ErrorIntegracionMultiple('Elige un tipo: Intervalos o Funciones.')
 
-        a = _leer_numero(datos.get('a'), 'Punto a', ErrorIntegracionMultiple)
-        b = _leer_numero(datos.get('b'), 'Punto b', ErrorIntegracionMultiple)
+        a = leer_numero(datos.get('a'), 'Punto a', ErrorIntegracionMultiple)
+        b = leer_numero(datos.get('b'), 'Punto b', ErrorIntegracionMultiple)
         if a >= b:
             raise ErrorIntegracionMultiple('El punto a debe ser menor que el punto b.')
 
-        n = _leer_entero_positivo(datos.get('n'), 'Subintervalos n', ErrorIntegracionMultiple)
-        m = _leer_entero_positivo(datos.get('m'), 'Subintervalos m', ErrorIntegracionMultiple)
+        n = leer_entero_positivo(datos.get('n'), 'Subintervalos n', ErrorIntegracionMultiple)
+        m = leer_entero_positivo(datos.get('m'), 'Subintervalos m', ErrorIntegracionMultiple)
         for nombre, valor in (('n', n), ('m', m)):
             if valor > LIMITE_SUBINTERVALOS:
                 raise ErrorIntegracionMultiple(
@@ -226,8 +218,8 @@ def calcular():
                 )
 
         if tipo == 'intervalos':
-            c = _leer_numero(datos.get('c'), 'Punto c', ErrorIntegracionMultiple)
-            d = _leer_numero(datos.get('d'), 'Punto d', ErrorIntegracionMultiple)
+            c = leer_numero(datos.get('c'), 'Punto c', ErrorIntegracionMultiple)
+            d = leer_numero(datos.get('d'), 'Punto d', ErrorIntegracionMultiple)
             if c >= d:
                 raise ErrorIntegracionMultiple('El punto c debe ser menor que el punto d.')
 

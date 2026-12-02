@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from metodos.comun.parser_funciones import MAX_ITERACIONES
+from metodos.comun.validacion import MAX_ITERACIONES
 
 RAIZ_2 = math.sqrt(2)
 PUNTO_FIJO_COS = 0.7390851332151607  # solución de x = cos(x)
@@ -49,6 +49,18 @@ def test_falsa_posicion_converge_con_extremo_fijo(ok):
 
 def test_falsa_posicion_rechaza_intervalo_sin_cambio_de_signo(error):
     error('falsa-posicion/calcular', {'funcion': 'x^2 + 1', 'a': -1, 'b': 1, **COMUNES})
+
+
+# ----------------------------------------- Raíz exactamente en un extremo
+
+@pytest.mark.parametrize('ruta', ['biseccion/calcular', 'falsa-posicion/calcular'])
+@pytest.mark.parametrize('a, b, raiz', [(2, 5, 2), (-1, 2, 2)])
+def test_metodos_de_intervalo_aceptan_raiz_en_un_extremo(ok, ruta, a, b, raiz):
+    # f(a)·f(b) = 0 no es un intervalo inválido: el extremo ya es la raíz.
+    r = ok(ruta, {'funcion': 'x^2 - 4', 'a': a, 'b': b, **COMUNES})
+    assert r['convergio']
+    assert r['raiz'] == raiz
+    assert len(r['iteraciones']) == 1
 
 
 # ---------------------------------------------------------- Newton-Raphson

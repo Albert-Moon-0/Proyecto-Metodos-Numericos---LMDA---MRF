@@ -21,37 +21,38 @@ No hace falta tocar nada más: `app.py` lo registrará automáticamente.
 """
 
 MODULOS = [
+    # Representación numérica
     'punto_flotante',
+    # Raíces de ecuaciones
     'biseccion',
-    'secante',
     'falsa_posicion',
+    'secante',
     'newton_raphson',
     'punto_fijo',
-    'steffenson',
+    'steffensen',
     'muller',
     'deflacion',
-    # Interpolación
+    'comparativa_raices',
+    # Interpolación y splines
     'lagrange',
     'hermite',
+    'spline_cubico',
     # Extrapolación
     'richardson',
     # Integración numérica
     'trapecio_simpsons',
-    # Splines
-    'spline_cubico',
+    'romberg',
+    'cuadratura_adaptativa',
+    'cuadratura_gaussiana',
+    'integracion_multiple',
     # Derivación numérica
     'derivacion_numerica',
     # Ecuaciones diferenciales
     'euler',
     'taylor',
-    'romberg',
-    'cuadratura_adaptativa',
-    'cuadratura_gaussiana',
-    'integracion-multiple',
     'runge_kutta',
     'edo_orden_n',
-    'comparativa_raices',
+    # Aproximación de datos
     'regresion_lineal',
-        'aproximacion_exponencial',
-
+    'aproximacion_exponencial',
 ]

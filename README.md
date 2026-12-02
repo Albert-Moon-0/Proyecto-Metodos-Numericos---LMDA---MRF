@@ -29,19 +29,25 @@ sin levantar el servidor. Cada método tiene al menos un caso con resultado
 conocido (por ejemplo √2, ∫ sin x = 2, y' = y → e) y un caso de entrada
 inválida que debe responder con error 400.
 
+`test_estructura.py` revisa además que las piezas estén conectadas: que cada
+archivo de `metodos/` esté en `MODULOS` y se registre sin errores, que la
+comparativa pueda cargar todos sus métodos, y que cada enlace y script de las
+páginas HTML apunte a un archivo que exista. Córrelas después de renombrar o
+agregar un archivo.
+
 ## Métodos incluidos
 
 | Módulo | Métodos | Página |
 |---|---|---|
 | Punto flotante | Conversión decimal ↔ binario IEEE 754 (16/32/64 bits) | `PuntoFlotante.html` |
-| Raíces de ecuaciones | Bisección, Falsa Posición, Secante, Newton-Raphson, Punto Fijo, Steffensen, Müller, Deflación | `Biseccion.html`, `FalsaPosicion.html`, `Secante.html`, `NewtonRaphson.html`, `PuntoFijo.html`, `Steffenson.html`, `Muller.html`, `Deflacion.html` |
-| | Comparativa de métodos de raíces (iteraciones, tiempo, orden experimental) | `comparativa-raices.html` |
+| Raíces de ecuaciones | Bisección, Falsa Posición, Secante, Newton-Raphson, Punto Fijo, Steffensen, Müller, Deflación | `Biseccion.html`, `FalsaPosicion.html`, `Secante.html`, `NewtonRaphson.html`, `PuntoFijo.html`, `Steffensen.html`, `Muller.html`, `Deflacion.html` |
+| | Comparativa de métodos de raíces (iteraciones, tiempo, orden experimental) | `ComparativaRaices.html` |
 | Interpolación | Lagrange, Neville y diferencias divididas; Hermite; spline cúbico natural | `PolinomioLagrange.html`, `InterpolacionHermite.html`, `SplineCubico.html` |
 | Extrapolación | Extrapolación de Richardson | `ExtrapolacionRichardson.html` |
 | Integración | Trapecio y Simpson 1/3 y 3/8 (simples y compuestos), Romberg, cuadratura adaptativa, cuadratura de Gauss-Legendre, integral doble | `TrapecioYSimpsons.html`, `Romberg.html`, `CuadraturaAdaptable.html`, `CuadraturaGaussiana.html`, `IntegracionMultiple.html` |
 | Derivación | Fórmulas de 2, 3 y 5 puntos (con tabla o con f(x)) | `DerivacionNumerica.html` |
-| EDO | Euler, Taylor de orden p, Runge-Kutta (órdenes 2 a 6) y Runge-Kutta-Fehlberg, EDO de orden n | `MétodoEuler.html`, `MetodoTaylor.html`, `RungeKutta.html`, `edo-orden-n.html` |
-| Aproximación | Regresión lineal por mínimos cuadrados; aproximación exponencial y potencial (linealización) | `regresion-lineal.html`, `aproximacion-exponencial.html` |
+| EDO | Euler, Taylor de orden p, Runge-Kutta (órdenes 2 a 6) y Runge-Kutta-Fehlberg, EDO de orden n | `MetodoEuler.html`, `MetodoTaylor.html`, `RungeKutta.html`, `EdoOrdenN.html` |
+| Aproximación | Regresión lineal por mínimos cuadrados; aproximación exponencial y potencial (linealización) | `RegresionLineal.html`, `AproximacionExponencial.html` |
 
 Algunos detalles que vale la pena conocer:
 
@@ -57,7 +63,8 @@ Algunos detalles que vale la pena conocer:
   aplicables, aplica Richardson y estudia el error frente al paso h.
 - **Runge-Kutta-Fehlberg** ajusta el paso automáticamente según la tolerancia.
 - Los métodos de raíces aceptan como máximo **1000 iteraciones**
-  (`MAX_ITERACIONES` en `comun/parser_funciones.py`); la comparativa, 200.
+  (`MAX_ITERACIONES` en `comun/validacion.py`); la comparativa, 200.
+- Los campos numéricos aceptan coma decimal (`1,5`).
 
 ## Estructura
 
@@ -70,7 +77,8 @@ Algunos detalles que vale la pena conocer:
 │   └── metodos/
 │       ├── __init__.py          # Registro central de métodos (lista MODULOS)
 │       ├── comun/
-│       │   ├── parser_funciones.py  # Parser seguro de f(x) y f(t, y) + lectura de campos
+│       │   ├── parser_funciones.py  # Parser seguro de f(x) y f(t, y)
+│       │   ├── validacion.py        # Lectura de campos numéricos (común a todos los métodos)
 │       │   ├── derivador.py         # Derivada simbólica exacta
 │       │   ├── grafica.py           # Datos de gráfica de los métodos de raíces
 │       │   ├── aproximacion.py      # Motor de mínimos cuadrados
@@ -93,12 +101,14 @@ Algunos detalles que vale la pena conocer:
 1. Crea `backend/metodos/mi_metodo.py` con un `Blueprint` de Flask llamado
    `blueprint` y su propio `url_prefix` (por ejemplo `/api/mi-metodo`).
 2. Si necesita evaluar f(x), usa `crear_funcion` de `comun/parser_funciones.py`;
-   para leer campos numéricos, `_leer_numero`, `_leer_entero_positivo` y
-   `leer_max_iteraciones` del mismo archivo.
+   para leer campos numéricos, `leer_numero`, `leer_entero_positivo` y
+   `leer_max_iteraciones` de `comun/validacion.py` (no copies estas funciones
+   en el archivo del método).
 3. Agrega el nombre del archivo (sin `.py`) a la lista `MODULOS` en
    `backend/metodos/__init__.py`.
-4. Crea su página en `frontend/`, su script en `frontend/js/` y su tarjeta en
-   `index.html`.
+4. Crea su página en `frontend/` (nombre en PascalCase, sin acentos ni guiones:
+   `MiMetodo.html`), su script en `frontend/js/`, su tarjeta en `index.html` y
+   su pestaña en la lista `MODULOS` de `frontend/js/layout-metodo.js`.
 5. Agrega sus casos de prueba (botones que rellenan el formulario) en
    `frontend/js/casos-prueba.js` y, en su página, el apartado
    `<div class="ejemplos" data-casos="<clave>"></div>` + el script.

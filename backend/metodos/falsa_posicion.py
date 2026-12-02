@@ -14,11 +14,10 @@ Este archivo es independiente del resto de los métodos: si algo falla
 aquí, no afecta a Punto Flotante, Bisección, Secante ni a métodos futuros.
 """
 
-import math
-
 from flask import Blueprint, jsonify, request
 
-from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion, leer_max_iteraciones
+from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion
+from metodos.comun.validacion import leer_numero, leer_max_iteraciones
 from metodos.comun.grafica import armar_grafica_dos_puntos 
 
 blueprint = Blueprint('falsa_posicion', __name__, url_prefix='/api/falsa-posicion')
@@ -28,32 +27,20 @@ class ErrorFalsaPosicion(Exception):
     """Se lanza cuando la entrada del usuario no es válida o el método no puede continuar."""
 
 
-def _leer_numero(valor, nombre_campo):
-    if valor is None or str(valor).strip() == '':
-        raise ErrorFalsaPosicion(f'El campo "{nombre_campo}" debe ser un número válido.')
-    try:
-        numero = float(valor)
-    except (TypeError, ValueError):
-        raise ErrorFalsaPosicion(f'El campo "{nombre_campo}" debe ser un número válido.')
-
-    if not math.isfinite(numero):
-        raise ErrorFalsaPosicion(f'El campo "{nombre_campo}" debe ser un número finito.')
-
-    return numero
-
-
-def _leer_entero_positivo(valor, nombre_campo):
-    numero = _leer_numero(valor, nombre_campo)
-    if not float(numero).is_integer() or numero <= 0:
-        raise ErrorFalsaPosicion(f'El campo "{nombre_campo}" debe ser un entero positivo.')
-    return int(numero)
-
-
 def calcular_falsa_posicion(f, a, b, tolerancia, max_iteraciones):
     fa = f(a)
     fb = f(b)
 
-    if fa * fb >= 0:
+    # Si un extremo ya es raíz no hay nada que iterar: se devuelve ese extremo
+    # (antes f(a)·f(b) = 0 se rechazaba como "intervalo inválido").
+    if fa == 0 or fb == 0:
+        raiz = a if fa == 0 else b
+        return raiz, [{
+            'iteracion': 1, 'a': a, 'b': b, 'c': raiz, 'fc': 0.0,
+            'errorAbsoluto': 0.0, 'errorAproximado': 0.0,
+        }], True
+
+    if fa * fb > 0:
         raise ErrorFalsaPosicion('El intervalo no es válido: f(a) y f(b) deben tener signos opuestos.')
 
     iteraciones = []
@@ -108,9 +95,9 @@ def calcular():
     try:
         datos = request.get_json(force=True, silent=True) or {}
 
-        a = _leer_numero(datos.get('a'), 'Punto a')
-        b = _leer_numero(datos.get('b'), 'Punto b')
-        tolerancia = _leer_numero(datos.get('tolerancia'), 'Error máximo')
+        a = leer_numero(datos.get('a'), 'Punto a', ErrorFalsaPosicion)
+        b = leer_numero(datos.get('b'), 'Punto b', ErrorFalsaPosicion)
+        tolerancia = leer_numero(datos.get('tolerancia'), 'Error máximo', ErrorFalsaPosicion)
         max_iteraciones = leer_max_iteraciones(datos.get('maxIteraciones'), ErrorFalsaPosicion)
 
         if a == b:

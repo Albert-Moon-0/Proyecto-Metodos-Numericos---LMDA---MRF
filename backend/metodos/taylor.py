@@ -41,12 +41,8 @@ import math
 import sympy as sp
 from flask import Blueprint, jsonify, request
 
-from metodos.comun.parser_funciones import (
-    ErrorFuncion,
-    _leer_entero_positivo,
-    _leer_numero,
-    _preparar_arbol,
-)
+from metodos.comun.parser_funciones import ErrorFuncion, _preparar_arbol
+from metodos.comun.validacion import leer_numero, leer_entero_positivo
 
 blueprint = Blueprint('taylor', __name__, url_prefix='/api/taylor')
 
@@ -293,11 +289,11 @@ def calcular():
         # Importante: NO reasignar ErrorTaylor aquí. Hacerlo dentro de esta
         # función la convierte en variable local y el primer uso truena con
         # UnboundLocalError (500 en vez de un mensaje de error claro).
-        t0 = _leer_numero(datos.get('t0'), 'Punto t0', ErrorTaylor)
-        tn = _leer_numero(datos.get('tn'), 'Punto tn', ErrorTaylor)
-        n = _leer_entero_positivo(datos.get('n'), 'Número de subintervalos', ErrorTaylor)
-        w0 = _leer_numero(datos.get('w0'), 'Valor inicial y(t0)', ErrorTaylor)
-        orden = _leer_entero_positivo(datos.get('orden'), 'Orden del método de Taylor', ErrorTaylor)
+        t0 = leer_numero(datos.get('t0'), 'Punto t0', ErrorTaylor)
+        tn = leer_numero(datos.get('tn'), 'Punto tn', ErrorTaylor)
+        n = leer_entero_positivo(datos.get('n'), 'Número de subintervalos', ErrorTaylor)
+        w0 = leer_numero(datos.get('w0'), 'Valor inicial y(t0)', ErrorTaylor)
+        orden = leer_entero_positivo(datos.get('orden'), 'Orden del método de Taylor', ErrorTaylor)
 
         if orden > ORDEN_MAXIMO:
             raise ErrorTaylor(f'El orden del método de Taylor debe estar entre 1 y {ORDEN_MAXIMO}.')
