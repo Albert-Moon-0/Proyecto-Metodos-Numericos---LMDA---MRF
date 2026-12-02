@@ -173,6 +173,9 @@ document.addEventListener('DOMContentLoaded', function () {
             `${(noConverge / total * 100).toFixed(1)} % del plano no converge   ·   ` +
             `${(total / 1000).toFixed(0)} mil corridas de Newton en ${(milisegundos / 1000).toFixed(1)} s`
         );
+        if (window.Pipeline) {
+            Pipeline.ofrecer({ resumen: `${encontradas} raíces alcanzadas, ${(noConverge / total * 100).toFixed(1)} % del plano no converge` });
+        }
         actualizarVista();
     }
 

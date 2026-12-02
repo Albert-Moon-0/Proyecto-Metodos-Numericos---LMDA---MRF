@@ -25,7 +25,16 @@ document.addEventListener('DOMContentLoaded', function () {
                 ['Muller.html', 'Müller'],
                 ['Deflacion.html', 'Deflación'],
                 ['ComparativaRaices.html', 'Comparativa de Métodos'],
-                ['FractalNewton.html', 'Fractales de Newton'],
+                //['FractalNewton.html', 'Fractales de Newton'],
+            ],
+        },
+        interpolacion: {
+            titulo: 'Interpolación',
+            metodos: [
+                ['PolinomioLagrange.html', 'Lagrange'],
+                ['InterpolacionHermite.html', 'Hermite'],
+                ['SplineCubico.html', 'Spline cúbico'],
+                ['ComparativaInterpolacion.html', 'Comparativa de Métodos'],
             ],
         },
         integracion: {
@@ -36,6 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 ['CuadraturaAdaptable.html', 'Cuadratura adaptativa'],
                 ['CuadraturaGaussiana.html', 'Cuadratura gaussiana'],
                 ['IntegracionMultiple.html', 'Integración multiple'],
+                ['ComparativaIntegracion.html', 'Comparativa de Métodos'],
             ],
         },
         edo: {
@@ -44,7 +54,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 ['MetodoEuler.html', 'Euler'],
                 ['MetodoTaylor.html', 'Taylor'],
                 ['RungeKutta.html', 'Runge-Kutta'],
-                ['EdoOrdenN.html', 'Orden N']
+                ['EdoOrdenN.html', 'Orden N'],
+                ['ComparativaEdo.html', 'Comparativa de Métodos'],
             ],
         },
         aproximacion: {

@@ -72,10 +72,12 @@ document.addEventListener('DOMContentLoaded', function () {
             mostrarResultado(resultado.mensaje);
             GraficaRomberg.mostrar(resultado);
             PasoAPaso.mostrar(Explicaciones.romberg(resultado, datos));
+            Pipeline.ofrecer(Pipelines.romberg(resultado, datos));
             PanelErrores.integral({ funcion: datos.funcion, a: datos.a, b: datos.b, aproximacion: resultado.aproximacion });
         } catch (error) {
             contenedorTabla.innerHTML = '';
             PasoAPaso.limpiar();
+            Pipeline.limpiar();
             PanelErrores.limpiar();
             mostrarResultado(error.message, true);
             GraficaRomberg.limpiar();

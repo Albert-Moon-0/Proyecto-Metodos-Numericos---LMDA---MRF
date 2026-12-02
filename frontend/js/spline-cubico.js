@@ -114,9 +114,11 @@ document.addEventListener('DOMContentLoaded', function () {
     botonCalcular?.addEventListener('click', async function () {
         botonCalcular.disabled = true;
         try {
-            const resultado = await llamarApi('/api/spline-cubico/calcular', leerDatos());
+            const datos = leerDatos();
+            const resultado = await llamarApi('/api/spline-cubico/calcular', datos);
 
             mostrarResultado(resultado.mensaje);
+            Pipeline.ofrecer(Pipelines.spline(resultado, datos));
 
             splinesEl.textContent = resultado.formulas.join('\n\n');
             evaluacionEl.textContent = textoEvaluacion(resultado.evaluacion);
@@ -132,6 +134,7 @@ document.addEventListener('DOMContentLoaded', function () {
             panelPasos.hidden = false;
             dibujar(resultado);
         } catch (error) {
+            Pipeline.limpiar();
             limpiarSalida();
             mostrarResultado(error.message, true);
         } finally {

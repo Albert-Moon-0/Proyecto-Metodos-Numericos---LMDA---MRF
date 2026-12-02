@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparativa de integración — Métodos Numéricos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="layout-grafica.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <div class="page page--metodo">
+        <a class="back-link" href="index.html">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 3 L5 8 L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Volver al proyecto
+        </a>
+
+        <header class="page-header">
+            <p class="page-header__kicker">Integración numérica</p>
+            <h1>Comparativa de integración</h1>
+            <p class="page-header__intro">
+                Integra la misma f(x) en [a, b] con Trapecio, Simpson 1/3 y 3/8, Romberg, cuadratura adaptativa y Gauss-Legendre. Compara el error real contra la integral exacta (SymPy), el costo en evaluaciones de f y el orden de convergencia medido: la pendiente de la curva error contra costo.
+            </p>
+        </header>
+
+        <nav class="modulo-nav" data-modulo="integracion"></nav>
+
+        <div class="metodo-layout">
+
+            <aside class="metodo-config">
+                <section class="panel" aria-labelledby="config-title">
+                    <h2 id="config-title">Configuración</h2>
+
+                    <div class="field">
+                        <label for="function-input">Función f(x)</label>
+                        <input type="text" id="function-input" value="sin(x)" placeholder="Ejemplo: sin(x), exp(-x**2), sqrt(x)">
+                    </div>
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="point-a">Punto a</label>
+                            <input type="text" id="point-a" value="0" placeholder="Ejemplo: 0">
+                        </div>
+                        <div class="field">
+                            <label for="point-b">Punto b</label>
+                            <input type="text" id="point-b" value="3.141592653589793" placeholder="Ejemplo: 3.1416">
+                        </div>
+                    </div>
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="subintervalos">Subintervalos n</label>
+                            <input type="text" id="subintervalos" value="8" placeholder="Ejemplo: 8">
+                        </div>
+                        <div class="field">
+                            <label for="tolerance">Tolerancia (Romberg, adaptativa)</label>
+                            <input type="text" id="tolerance" value="1e-8" placeholder="Ejemplo: 1e-8">
+                        </div>
+                        <div class="field">
+                            <label for="grado-gauss">Puntos de Gauss</label>
+                            <input type="text" id="grado-gauss" value="3" placeholder="Ejemplo: 3">
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <p class="subsection__title">Métodos a comparar</p>
+                        <div class="metodos-lista" id="metodos-lista">
+                            <p class="sistema-vacio">Cargando métodos disponibles…</p>
+                        </div>
+                    </div>
+
+                    <button class="btn" id="comparar-metodos" type="button">Comparar métodos</button>
+
+                    <div class="subsection">
+                        <p class="subsection__title">Casos de prueba</p>
+                        <div class="ejemplos" data-casos="comparativa-integracion"></div>
+                    </div>
+                </section>
+            </aside>
+
+            <main class="metodo-salida">
+                <section class="result-panel" aria-live="polite">
+                    <h2>Resultado</h2>
+                    <p id="result"></p>
+                    <p id="error-message" class="error-text"></p>
+                    <div class="resumen-grid" id="ganadores" hidden></div>
+                </section>
+
+                <section class="panel" aria-labelledby="graph-title">
+                    <h2 id="graph-title">Gráficas</h2>
+                    <div class="grafica-tabs" id="graph-tabs" role="tablist" hidden></div>
+                    <div id="grafica-comparativa">
+                        <p class="graph-empty">La gráfica aparecerá aquí al comparar los métodos.</p>
+                    </div>
+                    <p class="field-hint" id="graph-nota" hidden></p>
+                </section>
+
+                <section class="panel" aria-labelledby="conclusiones-title" hidden>
+                    <h2 id="conclusiones-title">¿Qué nos dice la comparación?</h2>
+                    <ul class="conclusiones" id="conclusiones"></ul>
+                </section>
+
+                <section class="panel panel--tabla" aria-labelledby="table-title">
+                    <h2 id="table-title">Tabla comparativa</h2>
+                    <p class="steps-description">Haz clic en un encabezado para ordenar. El error se mide contra la integral exacta (mpmath a 30 dígitos); la pendiente se mide repitiendo cada método con más esfuerzo.</p>
+                    <div class="table-wrap">
+                        <table class="tabla-comparativa">
+                            <thead id="tabla-head"></thead>
+                            <tbody id="tabla-body"></tbody>
+                        </table>
+                    </div>
+                    <div id="no-disponibles"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/tablas-y-recursos.js"></script>
+    <script src="js/paso-a-paso.js"></script>
+    <script src="js/grafica-lineas.js"></script>
+    <script src="js/comparativa-modulo.js"></script>
+    <script src="js/pipeline.js"></script>
+    <script src="js/comparativa-integracion.js"></script>
+    <script src="js/casos-prueba.js"></script>
+    <script src="js/layout-metodo.js"></script>
+</body>
+</html>

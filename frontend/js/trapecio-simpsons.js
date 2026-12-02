@@ -228,6 +228,7 @@ document.addEventListener('DOMContentLoaded', function () {
             mostrarResultado(resultado.mensaje);
             GraficaIntegracion.mostrar(resultado);
             PasoAPaso.mostrar(Explicaciones.trapecioSimpson(resultado));
+            Pipeline.ofrecer(Pipelines.trapecioSimpson(resultado, datos));
             const extremos = datos.tipo === 'simple' ? [datos.x0, datos.xn] : [datos.xs[0], datos.xs[datos.xs.length - 1]];
             PanelErrores.integral({
                 funcion: datos.funcion, a: extremos[0], b: extremos[1], aproximacion: resultado.aproximacion,
@@ -236,6 +237,7 @@ document.addEventListener('DOMContentLoaded', function () {
             mostrarResultado(error.message, true);
             GraficaIntegracion.limpiar();
             PasoAPaso.limpiar();
+            Pipeline.limpiar();
             PanelErrores.limpiar();
         } finally {
             botonCalcular.disabled = false;

@@ -347,6 +347,7 @@ document.addEventListener('DOMContentLoaded', function () {
             pintarFormulas();
             pintarTabla();
             mostrarResultado(resultado.mensaje);
+            Pipeline.ofrecer(Pipelines.rungeKutta(resultado, datos));
             PanelErrores.edo({
                 funcion: datos.funcion, t0: datos.t0, w0: datos.w0,
                 // En Fehlberg solo cuentan los pasos aceptados.
@@ -358,6 +359,7 @@ document.addEventListener('DOMContentLoaded', function () {
             pintarTabla();
             pintarFormulas();
             PanelErrores.limpiar();
+            Pipeline.limpiar();
             mostrarResultado(error.message, true);
         } finally {
             botonCalcular.disabled = false;

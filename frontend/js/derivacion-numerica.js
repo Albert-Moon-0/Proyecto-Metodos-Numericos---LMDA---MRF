@@ -400,10 +400,12 @@ document.addEventListener('DOMContentLoaded', function () {
     botonCalcular?.addEventListener('click', async function () {
         botonCalcular.disabled = true;
         try {
-            const resultado = await llamarApi('/api/derivacion-numerica/calcular', leerDatos());
+            const datos = leerDatos();
+            const resultado = await llamarApi('/api/derivacion-numerica/calcular', datos);
 
             mostrarResultado('');
             pintarResultado(resultado);
+            Pipeline.ofrecer(Pipelines.derivacion(resultado, datos));
             pintarNotas(resultado);
             pintarNodos(resultado);
             bloqueDetalle.hidden = false;
@@ -415,6 +417,7 @@ document.addEventListener('DOMContentLoaded', function () {
             estado.ultimo = resultado;
             estado.hayResultado = true;
         } catch (error) {
+            Pipeline.limpiar();
             limpiarSalida();
             mostrarResultado(error.message, true);
         } finally {

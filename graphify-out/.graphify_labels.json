@@ -1,7 +1,6 @@
 {
   "0": "Libreria Cytoscape (vendor)",
   "2": "Backend derivacion numerica",
-  "3": "Muller y deflacion",
   "4": "Interpolacion de Lagrange",
   "5": "Spline cubico",
   "7": "Backend EDO de orden n",
@@ -11,20 +10,17 @@
   "16": "UI cuadratura gaussiana",
   "17": "UI derivacion numerica",
   "18": "Interpolacion: paginas y tablas",
-  "21": "Documentacion de metodos (README)",
   "23": "UI Runge-Kutta",
   "25": "Backend punto flotante",
   "26": "UI EDO de orden n",
   "27": "Componente de grafica",
   "28": "UI cuadratura adaptable",
   "29": "UI trapecio y Simpson",
-  "30": "Tabla de pasos y derivacion",
   "31": "UI Lagrange",
   "33": "UI punto fijo",
   "34": "UI integracion multiple",
   "35": "UI spline cubico",
   "37": "UI menu principal",
-  "38": "UI Romberg",
   "40": "Utilidades comunes",
   "41": "Configuracion de graphify"
 }

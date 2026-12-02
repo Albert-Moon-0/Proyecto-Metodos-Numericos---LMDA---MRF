@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
             mostrarResultado(resultado.mensaje);
             GraficaSteffensen.mostrar(resultado);
             PasoAPaso.mostrar(Explicaciones.steffensen(resultado, datos));
+            Pipeline.ofrecer(Pipelines.steffensen(resultado, datos));
             PanelErrores.raiz({
                 funcion: datos.funcion,
                 tipo: 'g',
@@ -38,6 +39,7 @@ document.addEventListener('DOMContentLoaded', function () {
             mostrarResultado(error.message, true);
             GraficaSteffensen.limpiar();
             PasoAPaso.limpiar();
+            Pipeline.limpiar();
             PanelErrores.limpiar();
         } finally {
             botonCalcular.disabled = false;

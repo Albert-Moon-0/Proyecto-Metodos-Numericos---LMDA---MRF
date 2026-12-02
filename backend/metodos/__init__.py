@@ -38,6 +38,7 @@ MODULOS = [
     'lagrange',
     'hermite',
     'spline_cubico',
+    'comparativa_interpolacion',
     # Extrapolación
     'richardson',
     # Integración numérica
@@ -46,6 +47,7 @@ MODULOS = [
     'cuadratura_adaptativa',
     'cuadratura_gaussiana',
     'integracion_multiple',
+    'comparativa_integracion',
     # Derivación numérica
     'derivacion_numerica',
     # Ecuaciones diferenciales
@@ -53,9 +55,11 @@ MODULOS = [
     'taylor',
     'runge_kutta',
     'edo_orden_n',
+    'comparativa_edo',
     # Aproximación de datos
     'regresion_lineal',
     'aproximacion_exponencial',
     # Herramientas comunes (no son métodos)
     'referencia_exacta',
+    'mapa_proyecto',
 ]

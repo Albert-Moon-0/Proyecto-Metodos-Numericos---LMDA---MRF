@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', function () {
             mostrarResultado(resultado.mensaje);
             GraficaNewton.mostrar(resultado);
             PasoAPaso.mostrar(Explicaciones.newtonRaphson(resultado, datos));
+            Pipeline.ofrecer(Pipelines.newtonRaphson(resultado, datos));
             PanelErrores.raiz({
                 funcion: datos.funcion,
                 aproximaciones: resultado.iteraciones.map((fila) => fila.p1),
@@ -45,6 +46,7 @@ document.addEventListener('DOMContentLoaded', function () {
             limpiarTabla();
             GraficaNewton.limpiar();
             PasoAPaso.limpiar();
+            Pipeline.limpiar();
             PanelErrores.limpiar();
             mostrarResultado(error.message, true);
         } finally {

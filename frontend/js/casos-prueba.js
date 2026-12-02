@@ -16,6 +16,48 @@
 // Todos los casos se verificaron contra el backend.
 
 const CASOS_PRUEBA = {
+    'comparativa-integracion': [
+        {
+            nombre: '∫₀^π sin(x) dx · función suave: cada regla con su orden teórico',
+            valores: { 'function-input': 'sin(x)', 'point-a': '0', 'point-b': '3.141592653589793', subintervalos: '8', tolerance: '1e-8', 'grado-gauss': '3' },
+        },
+        {
+            nombre: '∫₀¹ √x dx · derivada infinita en 0: las reglas pierden orden',
+            valores: { 'function-input': 'sqrt(x)', 'point-a': '0', 'point-b': '1', subintervalos: '8', tolerance: '1e-8', 'grado-gauss': '3' },
+        },
+        {
+            nombre: '∫₀¹ e^(−x²) dx · sin primitiva elemental (erf)',
+            valores: { 'function-input': 'exp(-x**2)', 'point-a': '0', 'point-b': '1', subintervalos: '6', tolerance: '1e-10', 'grado-gauss': '4' },
+        },
+    ],
+    'comparativa-edo': [
+        {
+            nombre: "y' = y − t² + 1, y(0) = 0.5 en [0, 2] (Burden) · solución exacta conocida",
+            valores: { 'function-input': 'y - t**2 + 1', 'point-t0': '0', 'point-tn': '2', w0: '0.5', 'no-subintervalos': '10' },
+        },
+        {
+            nombre: "y' = sin(t·y), y(0) = 1 · sin forma cerrada (referencia RK4 fina)",
+            valores: { 'function-input': 'sin(t*y)', 'point-t0': '0', 'point-tn': '2', w0: '1', 'no-subintervalos': '10' },
+        },
+        {
+            nombre: "y' = −10·y, y(0) = 1 con h = 0.25 · rígido: Euler oscila y diverge, RK4 sigue estable",
+            valores: { 'function-input': '-10*y', 'point-t0': '0', 'point-tn': '1', w0: '1', 'no-subintervalos': '4' },
+        },
+    ],
+    'comparativa-interpolacion': [
+        {
+            nombre: '1/(1 + 25x²) en [−1, 1] · fenómeno de Runge',
+            valores: { 'function-input': '1/(1 + 25*x**2)', 'point-a': '-1', 'point-b': '1', 'point-count': '11', 'evaluate-x': '0.9' },
+        },
+        {
+            nombre: 'sin(x) en [0, π] · función suave: Hermite gana',
+            valores: { 'function-input': 'sin(x)', 'point-a': '0', 'point-b': '3.141592653589793', 'point-count': '5', 'evaluate-x': '1' },
+        },
+        {
+            nombre: 'e^x en [0, 2] · todos convergen',
+            valores: { 'function-input': 'exp(x)', 'point-a': '0', 'point-b': '2', 'point-count': '6', 'evaluate-x': '1.5' },
+        },
+    ],
     'punto-flotante': [
         {
             nombre: '0.1 en 32 bits · no tiene representación exacta',

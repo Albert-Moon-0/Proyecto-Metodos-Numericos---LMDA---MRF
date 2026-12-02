@@ -88,6 +88,26 @@ Algunos detalles que vale la pena conocer:
   la rueda, arrastre y clic para ver la trayectoria de Newton desde ese punto.
   El backend (`metodos/fractal_newton.py`) solo valida y deriva f(z) con SymPy;
   el navegador hace las ~500 000 corridas de Newton (`js/complejo.js`).
+- **Pipelines entre métodos** (`js/pipeline.js` + `js/pipelines.js`): después
+  de calcular, el panel "Continuar con otro método" ofrece usar el resultado
+  como dato de entrada de otro método, con la razón matemática de hacerlo:
+  Bisección → Newton (método híbrido: seguridad + convergencia cuadrática),
+  Punto fijo → Steffensen (acelerar con Aitken), Trapecio → Romberg
+  (extrapolación), Derivación → Richardson, Lagrange → Spline (evitar Runge),
+  Euler → RK4 / Taylor / ajuste exponencial de sus puntos, y cada método → su
+  comparativa. La página destino se llena y calcula sola, y muestra de dónde
+  viene y ambos resultados lado a lado.
+- **Comparativas por módulo**: además de la de raíces, `ComparativaIntegracion.html`,
+  `ComparativaEdo.html` y `ComparativaInterpolacion.html`. Corren los métodos
+  existentes (no los reimplementan) sobre el mismo problema y miden error
+  real contra la solución exacta, costo en evaluaciones de f, tiempo y el
+  **orden de convergencia medido** (pendiente log-log), con conclusiones
+  generadas a partir de los datos: pérdida de orden con funciones no suaves,
+  inestabilidad en problemas rígidos, fenómeno de Runge.
+- **Mapa del proyecto** (`MapaProyecto.html`, acceso discreto al pie del
+  índice): el grafo de graphify agrupado por archivo, más las relaciones
+  página → script → API → método que se leen del propio código. Se
+  actualiza solo al correr `graphify update .`.
 - **Raíces complejas en Müller**: Müller evalúa f con aritmética compleja
   (`crear_funcion_compleja`), así que con puntos iniciales reales encuentra
   raíces como −1 ± 2i o iπ (eˣ + 1 = 0). Las tablas muestran los complejos

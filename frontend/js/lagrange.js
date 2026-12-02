@@ -214,9 +214,11 @@ document.addEventListener('DOMContentLoaded', function () {
     botonCalcular?.addEventListener('click', async function () {
         botonCalcular.disabled = true;
         try {
-            const resultado = await llamarApi('/api/lagrange/calcular', leerDatos());
+            const datos = leerDatos();
+            const resultado = await llamarApi('/api/lagrange/calcular', datos);
 
             mostrarResultado(resultado.mensaje);
+            Pipeline.ofrecer(Pipelines.lagrange(resultado, datos));
 
             if (resultado.formaMetodo) {
                 tituloForma.textContent = resultado.formaMetodo.etiqueta;
@@ -241,6 +243,7 @@ document.addEventListener('DOMContentLoaded', function () {
             dibujar(resultado);
             estado.hayResultado = true;
         } catch (error) {
+            Pipeline.limpiar();
             limpiarSalida();
             mostrarResultado(error.message, true);
         } finally {

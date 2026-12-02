@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
             ]);
             mostrarResultado(resultado.mensaje);
             PasoAPaso.mostrar(Explicaciones.taylor(resultado));
+            Pipeline.ofrecer(Pipelines.taylor(resultado, datos));
             PanelErrores.edo({
                 funcion: datos.funcion, t0: datos.t0, w0: datos.w0,
                 puntos: resultado.iteraciones.map((fila) => ({ t: fila.t, w: fila.w })),
@@ -28,6 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
         } catch (error) {
             limpiarTabla();
             PasoAPaso.limpiar();
+            Pipeline.limpiar();
             PanelErrores.limpiar();
             mostrarResultado(error.message, true);
         } finally {

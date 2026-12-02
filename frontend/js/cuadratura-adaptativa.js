@@ -293,9 +293,11 @@ document.addEventListener('DOMContentLoaded', function () {
             dibujarArbol(resultado.nodos);
             mostrarResultado(resultado.mensaje);
             PanelErrores.integral({ funcion: datos.funcion, a: datos.a, b: datos.b, aproximacion: resultado.aproximacion });
+            Pipeline.ofrecer(Pipelines.adaptativa(resultado, datos));
         } catch (error) {
             limpiarArbol();
             PanelErrores.limpiar();
+            Pipeline.limpiar();
             mostrarResultado(error.message, true);
         } finally {
             botonCalcular.disabled = false;

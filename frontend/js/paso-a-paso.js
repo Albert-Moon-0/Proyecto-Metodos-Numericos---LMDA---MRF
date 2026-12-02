@@ -25,7 +25,7 @@
 
     function real(x, cifras = 7) {
         if (x === null || x === undefined) return '—';
-        cifras = Number.isInteger(cifras) && cifras >= 4 && cifras <= 17 ? cifras : 7;
+        cifras = Number.isInteger(cifras) && cifras >= 2 && cifras <= 17 ? cifras : 7;
         if (!Number.isFinite(x)) return String(x);
         if (x === 0) return '0';
         const absoluto = Math.abs(x);

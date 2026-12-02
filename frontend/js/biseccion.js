@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
             mostrarResultado(resultado.mensaje);
             GraficaBiseccion.mostrar(resultado);
             PasoAPaso.mostrar(Explicaciones.biseccion(resultado, datos));
+            Pipeline.ofrecer(Pipelines.biseccion(resultado, datos));
             PanelErrores.raiz({
                 funcion: datos.funcion,
                 aproximaciones: resultado.iteraciones.map((fila) => fila.c),
@@ -36,6 +37,7 @@ document.addEventListener('DOMContentLoaded', function () {
             mostrarResultado(error.message, true);
             GraficaBiseccion.limpiar();
             PasoAPaso.limpiar();
+            Pipeline.limpiar();
             PanelErrores.limpiar();
         } finally {
             botonCalcular.disabled = false;

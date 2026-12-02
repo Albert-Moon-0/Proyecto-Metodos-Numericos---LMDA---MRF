@@ -269,8 +269,10 @@ document.addEventListener('DOMContentLoaded', function () {
             const resultado = await llamarApi('/api/cuadratura_gaussiana/calcular', datos);
             mostrarResultadoGauss(resultado);
             PanelErrores.integral({ funcion: datos.funcion, a: datos.a, b: datos.b, aproximacion: resultado.aproximacion });
+            Pipeline.ofrecer(Pipelines.gauss(resultado, datos));
         } catch (error) {
             PanelErrores.limpiar();
+            Pipeline.limpiar();
             mostrarResultado(error.message, true);
         } finally {
             botonCalcular.disabled = false;

@@ -324,6 +324,7 @@ document.addEventListener('DOMContentLoaded', function () {
             pintarGanadores(resultado);
             pintarTablaComparativa();
             GraficaComparativaRaices.mostrar(resultado);
+            Pipeline.ofrecer({ resumen: resultado.mensaje });
         } catch (error) {
             estado.ultimo = null;
             limpiarSalida();

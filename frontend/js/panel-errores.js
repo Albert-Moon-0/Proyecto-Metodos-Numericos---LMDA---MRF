@@ -20,8 +20,6 @@
 (function (global) {
     const COLOR_REAL = '#338ced';      // serie 1 de la paleta categórica (modo oscuro)
     const COLOR_ESTIMADO = '#e76624';  // serie 2
-    const SVG = 'http://www.w3.org/2000/svg';
-    const SUPER = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
     const num = (x, cifras) => PasoAPaso.num(x, cifras);
 
     let panel = null;
@@ -88,126 +86,9 @@
         return grilla;
     }
 
-    // ---------------------------------------------------- Gráfica de error
-
-    // series: [{ nombre, color, punteada, puntos: [{ x, y, etiqueta }] }] con y > 0 (escala log).
+    // La gráfica es el componente compartido js/grafica-lineas.js (cargarlo antes).
     function graficaLog(series, { etiquetaX }) {
-        const ANCHO = 640;
-        const ALTO = 240;
-        const M = { izq: 54, der: 96, arr: 14, aba: 34 };
-        const piso = 1e-17;
-        const todos = series.flatMap((s) => s.puntos);
-        const xs = todos.map((p) => p.x);
-        const logs = todos.map((p) => Math.log10(Math.max(p.y, piso)));
-        const xMin = Math.min(...xs);
-        const xMax = Math.max(...xs);
-        let yMin = Math.floor(Math.min(...logs));
-        let yMax = Math.ceil(Math.max(...logs));
-        if (yMin === yMax) { yMin -= 1; yMax += 1; }
-        const sx = (x) => M.izq + (xMax === xMin ? 0.5 : (x - xMin) / (xMax - xMin)) * (ANCHO - M.izq - M.der);
-        const sy = (y) => M.arr + (yMax - Math.log10(Math.max(y, piso))) / (yMax - yMin) * (ALTO - M.arr - M.aba);
-
-        const svg = document.createElementNS(SVG, 'svg');
-        svg.setAttribute('viewBox', `0 0 ${ANCHO} ${ALTO}`);
-        svg.setAttribute('class', 'exacto-grafica');
-        svg.setAttribute('role', 'img');
-        svg.setAttribute('aria-label', `Error en escala logarítmica: ${series.map((s) => s.nombre).join(' y ')}`);
-        const nodo = (tipo, atributos, texto) => {
-            const n = document.createElementNS(SVG, tipo);
-            Object.entries(atributos).forEach(([k, v]) => n.setAttribute(k, v));
-            if (texto !== undefined) n.textContent = texto;
-            svg.appendChild(n);
-            return n;
-        };
-
-        // Rejilla y eje Y: una línea por potencia de 10 (como mucho ~7 etiquetas).
-        const salto = Math.max(1, Math.ceil((yMax - yMin) / 6));
-        for (let k = yMax; k >= yMin; k -= salto) {
-            const y = sy(10 ** k);
-            nodo('line', { x1: M.izq, x2: ANCHO - M.der, y1: y, y2: y, class: 'exacto-grafica__rejilla' });
-            nodo('text', { x: M.izq - 8, y: y + 4, 'text-anchor': 'end', class: 'exacto-grafica__eje' },
-                `10${String(k).replace(/[-0-9]/g, (c) => SUPER[c])}`);
-        }
-        // Eje X: iteraciones o valores de t.
-        const enteros = xs.every(Number.isInteger) && xMax - xMin <= 30;
-        const marcasX = enteros
-            ? [...new Set(xs)].filter((x, i, arr) => arr.length <= 12 || i % Math.ceil(arr.length / 12) === 0)
-            : Array.from({ length: 5 }, (_, i) => xMin + (i / 4) * (xMax - xMin));
-        marcasX.forEach((x) => nodo('text', { x: sx(x), y: ALTO - M.aba + 18, 'text-anchor': 'middle', class: 'exacto-grafica__eje' },
-            enteros ? String(x) : num(x, 3)));
-        nodo('text', { x: (M.izq + ANCHO - M.der) / 2, y: ALTO - 2, 'text-anchor': 'middle', class: 'exacto-grafica__eje' }, etiquetaX);
-
-        // Posición de las etiquetas directas: si dos quedan a menos de 13 px, se separan.
-        const etiquetasY = series.map((serie) => sy(serie.puntos[serie.puntos.length - 1].y) + 4);
-        const orden = etiquetasY.map((y, i) => i).sort((a, b) => etiquetasY[a] - etiquetasY[b]);
-        for (let k = 1; k < orden.length; k++) {
-            const previa = etiquetasY[orden[k - 1]];
-            if (etiquetasY[orden[k]] - previa < 13) etiquetasY[orden[k]] = previa + 13;
-        }
-
-        series.forEach((serie, indiceSerie) => {
-            const puntos = serie.puntos;
-            nodo('polyline', {
-                points: puntos.map((p) => `${sx(p.x)},${sy(p.y)}`).join(' '),
-                fill: 'none', stroke: serie.color, 'stroke-width': 2,
-                'stroke-dasharray': serie.punteada ? '6 4' : 'none', 'stroke-linejoin': 'round',
-            });
-            if (puntos.length <= 40) {
-                puntos.forEach((p) => nodo('circle', {
-                    cx: sx(p.x), cy: sy(p.y), r: 4, fill: serie.color, stroke: '#12161f', 'stroke-width': 2,
-                }));
-            }
-            // Etiqueta directa al final de la línea (además de la leyenda).
-            const ultimo = puntos[puntos.length - 1];
-            nodo('text', { x: sx(ultimo.x) + 10, y: etiquetasY[indiceSerie], class: 'exacto-grafica__etiqueta' }, serie.corto || serie.nombre);
-        });
-
-        // Capa de hover: una franja por cada x con su tooltip.
-        const tooltip = crear('div', 'exacto-tooltip');
-        tooltip.hidden = true;
-        const guia = nodo('line', { y1: M.arr, y2: ALTO - M.aba, class: 'exacto-grafica__guia', visibility: 'hidden' });
-        const columnas = [...new Set(xs)].sort((a, b) => a - b);
-        columnas.forEach((x, i) => {
-            const izquierda = i === 0 ? M.izq : (sx(columnas[i - 1]) + sx(x)) / 2;
-            const derecha = i === columnas.length - 1 ? ANCHO - M.der : (sx(x) + sx(columnas[i + 1])) / 2;
-            const franja = nodo('rect', { x: izquierda, y: M.arr, width: Math.max(1, derecha - izquierda), height: ALTO - M.arr - M.aba, fill: 'transparent' });
-            franja.addEventListener('mouseenter', () => {
-                guia.setAttribute('x1', sx(x));
-                guia.setAttribute('x2', sx(x));
-                guia.setAttribute('visibility', 'visible');
-                tooltip.replaceChildren(crear('strong', null, `${etiquetaX} = ${num(x, 6)}`));
-                series.forEach((serie) => {
-                    const punto = serie.puntos.find((p) => p.x === x);
-                    if (!punto) return;
-                    const linea = crear('div', 'exacto-tooltip__linea');
-                    const muestra = crear('span', 'exacto-tooltip__muestra');
-                    muestra.style.background = serie.color;
-                    linea.append(muestra, crear('span', null, `${serie.nombre}: ${num(punto.y, 4)}`));
-                    tooltip.appendChild(linea);
-                });
-                tooltip.hidden = false;
-                const caja = svg.getBoundingClientRect();
-                const proporcion = caja.width / ANCHO;
-                tooltip.style.left = `${Math.min(sx(x) * proporcion + 12, caja.width - 220)}px`;
-                tooltip.style.top = '8px';
-            });
-        });
-        svg.addEventListener('mouseleave', () => {
-            tooltip.hidden = true;
-            guia.setAttribute('visibility', 'hidden');
-        });
-
-        const contenedor = crear('div', 'exacto-grafica-marco');
-        const leyenda = crear('div', 'exacto-leyenda');
-        series.forEach((serie) => {
-            const item = crear('span', 'exacto-leyenda__item');
-            const muestra = crear('span', 'exacto-leyenda__muestra' + (serie.punteada ? ' exacto-leyenda__muestra--punteada' : ''));
-            muestra.style.setProperty('--color', serie.color);
-            item.append(muestra, crear('span', null, serie.nombre));
-            leyenda.appendChild(item);
-        });
-        contenedor.append(leyenda, svg, tooltip);
-        return contenedor;
+        return GraficaLineas.crear({ series, etiquetaX, etiquetaY: 'Error', logY: true });
     }
 
     // ------------------------------------------------------------- Raíces

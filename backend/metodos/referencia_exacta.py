@@ -103,7 +103,7 @@ def _texto_decimal(valor, digitos=DIGITOS):
     return mpmath.nstr(real, digitos)
 
 
-def _errores(aproximado, exacto):
+def errores(aproximado, exacto):
     """Error absoluto, relativo y dígitos significativos correctos."""
     absoluto = abs(complex(aproximado) - complex(exacto))
     magnitud = abs(complex(exacto))
@@ -220,7 +220,7 @@ def raiz():
         exacto = complex(referencia)
         iteraciones = []
         for n, aproximacion in enumerate(aproximaciones, start=1):
-            fila = {'n': n, 'x': _numero_json(aproximacion), **_errores(aproximacion, exacto)}
+            fila = {'n': n, 'x': _numero_json(aproximacion), **errores(aproximacion, exacto)}
             if n - 1 < len(estimados) and isinstance(estimados[n - 1], (int, float)):
                 fila['errorEstimado'] = estimados[n - 1]
             iteraciones.append(fila)
@@ -232,7 +232,7 @@ def raiz():
                 'cerrada': _raiz_cerrada(ecuacion, x, referencia),
             },
             'aproximacion': _numero_json(aproximaciones[-1]),
-            **_errores(aproximaciones[-1], exacto),
+            **errores(aproximaciones[-1], exacto),
             'ordenReal': _orden_experimental([fila['errorAbsoluto'] for fila in iteraciones]),
             'iteraciones': iteraciones,
         })
@@ -246,6 +246,51 @@ def raiz():
 # Integrales
 # ---------------------------------------------------------------------------
 
+def integral_exacta(texto, a, b, simbolica=True):
+    """Valor de ∫ₐᵇ f(x) dx con 30 dígitos (mpmath) y, si se puede, su forma cerrada.
+
+    La usan esta ruta y la comparativa de integración, así todas las páginas
+    miden el error contra la misma referencia.
+    """
+    expresion, simbolos = _expresion(texto)
+    x = simbolos['x']
+
+    funcion = sp.lambdify(x, expresion, modules='mpmath')
+    with _precision, mpmath.workdps(DIGITOS + 5):
+        try:
+            valor, error_quad = mpmath.quad(funcion, [a, b], error=True)
+        except Exception as error:  # noqa: BLE001
+            raise ErrorReferencia(f'No se pudo integrar f(x) con alta precisión en [{a:g}, {b:g}].') from error
+        if isinstance(valor, mpmath.mpc):
+            if abs(valor.imag) > mpmath.mpf(10) ** -20 * max(1, abs(valor.real)):
+                raise ErrorReferencia('La integral no es un número real (f(x) sale de su dominio en el intervalo).')
+            valor = valor.real
+        confiable = error_quad < mpmath.mpf(10) ** -15 * max(1, abs(valor))
+        decimal = _texto_decimal(valor)
+        exacto = float(valor)
+
+    primitiva = definida = None
+    if simbolica:
+        def buscar():
+            candidata = sp.integrate(expresion, (x, numero_reconocido(a), numero_reconocido(b)))
+            if candidata.has(sp.Integral) or not candidata.is_number:
+                return None, None
+            if not _cerca(complex(candidata.evalf(DIGITOS)), exacto, 1e-12):
+                return None, None
+            indefinida = sp.integrate(expresion, x)
+            return (None if indefinida.has(sp.Integral) else indefinida), candidata
+
+        primitiva, definida = con_limite(buscar) or (None, None)
+
+    return {
+        'valor': exacto,
+        'decimal': decimal,
+        'cerrada': formato(definida, maximo=60) if definida is not None else None,
+        'primitiva': formato(primitiva, maximo=90) if primitiva is not None else None,
+        'confiable': bool(confiable),
+    }
+
+
 @blueprint.route('/integral', methods=['POST'])
 def integral():
     try:
@@ -253,46 +298,8 @@ def integral():
         a = leer_numero(datos.get('a'), 'Punto a', ErrorReferencia)
         b = leer_numero(datos.get('b'), 'Punto b', ErrorReferencia)
         aproximacion = leer_numero(datos.get('aproximacion'), 'Aproximación', ErrorReferencia)
-        expresion, simbolos = _expresion(datos.get('funcion'))
-        x = simbolos['x']
-
-        funcion = sp.lambdify(x, expresion, modules='mpmath')
-        with _precision, mpmath.workdps(DIGITOS + 5):
-            try:
-                valor, error_quad = mpmath.quad(funcion, [a, b], error=True)
-            except Exception as error:  # noqa: BLE001
-                raise ErrorReferencia(f'No se pudo integrar f(x) con alta precisión en [{a:g}, {b:g}].') from error
-            if isinstance(valor, mpmath.mpc):
-                if abs(valor.imag) > mpmath.mpf(10) ** -20 * max(1, abs(valor.real)):
-                    raise ErrorReferencia('La integral no es un número real (f(x) sale de su dominio en el intervalo).')
-                valor = valor.real
-            confiable = error_quad < mpmath.mpf(10) ** -15 * max(1, abs(valor))
-            decimal = _texto_decimal(valor)
-            exacto = float(valor)
-
-        def simbolica():
-            primitiva = sp.integrate(expresion, x)
-            definida = sp.integrate(expresion, (x, numero_reconocido(a), numero_reconocido(b)))
-            if definida.has(sp.Integral) or not definida.is_number:
-                return None, None
-            if not _cerca(complex(definida.evalf(DIGITOS)), exacto, 1e-12):
-                return None, None
-            return (None if primitiva.has(sp.Integral) else primitiva), definida
-
-        resultado = con_limite(simbolica) or (None, None)
-        primitiva, definida = resultado
-
-        return jsonify({
-            'exacta': {
-                'valor': exacto,
-                'decimal': decimal,
-                'cerrada': formato(definida, maximo=60) if definida is not None else None,
-                'primitiva': formato(primitiva, maximo=90) if primitiva is not None else None,
-                'confiable': bool(confiable),
-            },
-            'aproximacion': aproximacion,
-            **_errores(aproximacion, exacto),
-        })
+        exacta = integral_exacta(datos.get('funcion'), a, b)
+        return jsonify({'exacta': exacta, 'aproximacion': aproximacion, **errores(aproximacion, exacta['valor'])})
     except (ErrorReferencia, ErrorFuncion) as error:
         return jsonify({'error': str(error)}), 400
     except Exception as error:  # noqa: BLE001
@@ -351,6 +358,30 @@ def _rk4_referencia(f, t0, w0, tiempos):
     return fino, estimacion
 
 
+def edo_exacta(texto, t0, w0, tiempos):
+    """y(tᵢ) exacta para cada t pedido: con dsolve si hay forma cerrada, si no con RK4 fino.
+
+    Devuelve (valores, info) con info = {solucion, fuente, errorReferencia}.
+    Los tiempos deben ir en orden a partir de t0 (como los produce un método).
+    """
+    expresion, simbolos = _expresion(texto, variables=('t', 'y'), nombre='f(t, y)')
+    t, y = simbolos['t'], simbolos['y']
+    cerrada = _solucion_cerrada(expresion, t, y, t0, w0)
+
+    if cerrada is not None:
+        evaluar = sp.lambdify(t, cerrada, modules='mpmath')
+        with _precision, mpmath.workdps(DIGITOS):
+            exactos = [float(mpmath.re(evaluar(tp))) for tp in tiempos]
+        return exactos, {'solucion': formato(cerrada, maximo=90), 'fuente': 'sympy', 'errorReferencia': 0.0}
+
+    avance = sorted(tiempos) == list(tiempos) and all(tp >= t0 for tp in tiempos)
+    retroceso = sorted(tiempos, reverse=True) == list(tiempos) and all(tp <= t0 for tp in tiempos)
+    if not (avance or retroceso):
+        raise ErrorReferencia('Los puntos t deben ir en orden a partir de t0.')
+    exactos, error_referencia = _rk4_referencia(crear_funcion_edo(texto), t0, w0, list(tiempos))
+    return exactos, {'solucion': None, 'fuente': 'rk4', 'errorReferencia': error_referencia}
+
+
 @blueprint.route('/edo', methods=['POST'])
 def edo():
     try:
@@ -365,36 +396,17 @@ def edo():
             for i, p in enumerate(crudos[:MAX_PUNTOS_EDO]) if isinstance(p, dict)
         ]
 
-        texto = datos.get('funcion')
-        expresion, simbolos = _expresion(texto, variables=('t', 'y'), nombre='f(t, y)')
-        t, y = simbolos['t'], simbolos['y']
-
-        cerrada = _solucion_cerrada(expresion, t, y, t0, w0)
         tiempos = [tp for tp, _ in puntos]
-
-        if cerrada is not None:
-            evaluar = sp.lambdify(t, cerrada, modules='mpmath')
-            with _precision, mpmath.workdps(DIGITOS):
-                exactos = [float(mpmath.re(evaluar(tp))) for tp in tiempos]
-            fuente, error_referencia = 'sympy', 0.0
-        else:
-            avance = sorted(tiempos) == tiempos and all(tp >= t0 for tp in tiempos)
-            retroceso = sorted(tiempos, reverse=True) == tiempos and all(tp <= t0 for tp in tiempos)
-            if not (avance or retroceso):
-                raise ErrorReferencia('Los puntos t deben ir en orden a partir de t0.')
-            exactos, error_referencia = _rk4_referencia(crear_funcion_edo(texto), t0, w0, tiempos)
-            fuente = 'rk4'
+        exactos, info = edo_exacta(datos.get('funcion'), t0, w0, tiempos)
 
         filas = [
-            {'t': tp, 'w': wp, 'y': ye, **_errores(wp, ye)}
+            {'t': tp, 'w': wp, 'y': ye, **errores(wp, ye)}
             for (tp, wp), ye in zip(puntos, exactos)
         ]
         final = filas[-1]
         return jsonify({
             'exacta': {
-                'solucion': formato(cerrada, maximo=90) if cerrada is not None else None,
-                'fuente': fuente,
-                'errorReferencia': error_referencia,
+                **info,
                 'valor': final['y'],
                 'decimal': mpmath.nstr(mpmath.mpf(final['y']), 16),
             },

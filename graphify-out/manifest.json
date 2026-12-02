@@ -12,9 +12,9 @@
     "semantic_hash": "ee3343754b7ea46d793c7a1741bd04a4"
   },
   "backend/metodos/__init__.py": {
-    "mtime": 1796173177.4911494,
-    "seen": 1796174205.4702685,
-    "ast_hash": "179931566f5cef468b811f32b022dbc7",
+    "mtime": 1796177783.2430282,
+    "seen": 1796178891.8111496,
+    "ast_hash": "974913a45495399195409e9d701bd4f6",
     "semantic_hash": ""
   },
   "backend/metodos/biseccion.py": {
@@ -162,21 +162,21 @@
     "semantic_hash": "f34de16ce5ce05a738f5e5b620597032"
   },
   "frontend/js/biseccion.js": {
-    "mtime": 1796173719.047617,
-    "seen": 1796174205.4703836,
-    "ast_hash": "422954bd79017cdc1c3dfece701d7b8c",
+    "mtime": 1796178244.6400888,
+    "seen": 1796178891.8112116,
+    "ast_hash": "d60edb3dc1db87276d172e67c21feef2",
     "semantic_hash": ""
   },
   "frontend/js/cuadratura-adaptativa.js": {
-    "mtime": 1796173719.0606358,
-    "seen": 1796174205.4703915,
-    "ast_hash": "4205dd832c1eb43256d0be762f768ca3",
+    "mtime": 1796178244.655593,
+    "seen": 1796178891.811219,
+    "ast_hash": "be8131541ce6581c66b5c33fa6c337de",
     "semantic_hash": ""
   },
   "frontend/js/cuadratura-gaussiana.js": {
-    "mtime": 1796173719.0606358,
-    "seen": 1796174205.4703932,
-    "ast_hash": "f25acdaf493f8eaa3148ff01234060dd",
+    "mtime": 1796178244.6570642,
+    "seen": 1796178891.8112197,
+    "ast_hash": "3c507d87b8f4cd21f2d4b8bf384f29bf",
     "semantic_hash": ""
   },
   "frontend/js/deflacion.js": {
@@ -186,10 +186,10 @@
     "semantic_hash": "7542b9cda39f8a35fc1ec2bf266c1b19"
   },
   "frontend/js/derivacion-numerica.js": {
-    "mtime": 1796018242.762575,
-    "seen": 1796171384.3598118,
-    "ast_hash": "b3f225321066144a3ffd8c83819fa112",
-    "semantic_hash": "b3f225321066144a3ffd8c83819fa112"
+    "mtime": 1796178244.66457,
+    "seen": 1796178891.8112218,
+    "ast_hash": "f205373d8081cc4a8b3ff5877029c45d",
+    "semantic_hash": ""
   },
   "frontend/js/edo-orden-n.js": {
     "mtime": 1796075425.099707,
@@ -198,15 +198,15 @@
     "semantic_hash": ""
   },
   "frontend/js/euler.js": {
-    "mtime": 1796173719.0566354,
-    "seen": 1796174205.4704006,
-    "ast_hash": "88fdc6957735054b308be54dc3114b1b",
+    "mtime": 1796178244.6495934,
+    "seen": 1796178891.8112235,
+    "ast_hash": "b24100b0a1e1127b3c5b98c5652e1a49",
     "semantic_hash": ""
   },
   "frontend/js/falsa-posicion.js": {
-    "mtime": 1796173719.0496178,
-    "seen": 1796174205.4704041,
-    "ast_hash": "0e10c249edf817f369bb3a341f858b17",
+    "mtime": 1796178244.641086,
+    "seen": 1796178891.8112257,
+    "ast_hash": "dc93c5a20211d04a8f9df448b50b16e8",
     "semantic_hash": ""
   },
   "frontend/js/grafica-3d.js": {
@@ -318,33 +318,33 @@
     "semantic_hash": "aeee8257ac7d3ae0fe00e1deb3920a65"
   },
   "frontend/js/lagrange.js": {
-    "mtime": 1794970165.7242434,
-    "seen": 1796171384.359854,
-    "ast_hash": "a20d670aadcf5e57b367aecb63d9fcb2",
-    "semantic_hash": "a20d670aadcf5e57b367aecb63d9fcb2"
+    "mtime": 1796178244.6595652,
+    "seen": 1796178891.8112516,
+    "ast_hash": "b68fdf855cb63ef4c7b8b32dfd9258cb",
+    "semantic_hash": ""
   },
   "frontend/js/layout-metodo.js": {
-    "mtime": 1796173424.4316232,
-    "seen": 1796174205.4704607,
-    "ast_hash": "d9182a45808676fa1880ffeb4f70be9f",
+    "mtime": 1796178324.547489,
+    "seen": 1796178891.8112526,
+    "ast_hash": "73788c4695e26447d4c219a18a01a4ed",
     "semantic_hash": ""
   },
   "frontend/js/muller.js": {
-    "mtime": 1796173719.0536325,
-    "seen": 1796174205.4704647,
-    "ast_hash": "c1c3fa05c28c7140e790caf2faf00d91",
+    "mtime": 1796178244.646593,
+    "seen": 1796178891.8112552,
+    "ast_hash": "f5d927bef2ce1f7c4b2ae157b0948141",
     "semantic_hash": ""
   },
   "frontend/js/newton-raphson.js": {
-    "mtime": 1796173719.052122,
-    "seen": 1796174205.4704664,
-    "ast_hash": "d827a3023b69677a61ff2cfadefcaf0b",
+    "mtime": 1796178244.6440864,
+    "seen": 1796178891.8112564,
+    "ast_hash": "f7464ff8daacf18591c7cffac2a7287b",
     "semantic_hash": ""
   },
   "frontend/js/punto-fijo.js": {
-    "mtime": 1796173719.0556357,
-    "seen": 1796174205.4704714,
-    "ast_hash": "001f12d40bba1d235ee5c17cd9f80224",
+    "mtime": 1796178244.6486008,
+    "seen": 1796178891.811261,
+    "ast_hash": "34d2d7adbeab6d660d665c1fe6baafb3",
     "semantic_hash": ""
   },
   "frontend/js/puntoFlotante.js": {
@@ -354,33 +354,33 @@
     "semantic_hash": "42cafb7f324391b829f3a212dcc41499"
   },
   "frontend/js/romberg.js": {
-    "mtime": 1796173719.0596352,
-    "seen": 1796174205.4704788,
-    "ast_hash": "f4f143d5d32aba127ac25bba906c74d4",
+    "mtime": 1796178244.6536014,
+    "seen": 1796178891.811265,
+    "ast_hash": "d3b3b4c4dd7d4a4e7ff8aafd8d6fda44",
     "semantic_hash": ""
   },
   "frontend/js/runge-kutta.js": {
-    "mtime": 1796173719.0586352,
-    "seen": 1796174205.4704804,
-    "ast_hash": "82f0a7bc256aa7f30e825f6e22c7a924",
+    "mtime": 1796178244.6545932,
+    "seen": 1796178891.8112657,
+    "ast_hash": "1f53d0f886b9e7e12fb8a88dc3c9395f",
     "semantic_hash": ""
   },
   "frontend/js/secante.js": {
-    "mtime": 1796173719.0506177,
-    "seen": 1796174205.4704819,
-    "ast_hash": "4010d1719d86eabba2288bd9a438cb3a",
+    "mtime": 1796178244.6430864,
+    "seen": 1796178891.811267,
+    "ast_hash": "ea2ea5f9e1d6d7081b174e0f483a4d4f",
     "semantic_hash": ""
   },
   "frontend/js/spline-cubico.js": {
-    "mtime": 1794970165.7242434,
-    "seen": 1796171384.3598742,
-    "ast_hash": "38445065bd8b8b515ba43ed8e315ac88",
-    "semantic_hash": "38445065bd8b8b515ba43ed8e315ac88"
+    "mtime": 1796178244.6625679,
+    "seen": 1796178891.8112676,
+    "ast_hash": "1c55f7bbb999fd126288d05f73ad468e",
+    "semantic_hash": ""
   },
   "frontend/js/steffensen.js": {
-    "mtime": 1796173719.052122,
-    "seen": 1796174205.4704854,
-    "ast_hash": "38ea282c11191ec73055416559a92858",
+    "mtime": 1796178244.6455896,
+    "seen": 1796178891.8112683,
+    "ast_hash": "1c39e7b66bfdc228a1d918bf8862f2a6",
     "semantic_hash": ""
   },
   "frontend/js/tabla-pasos.js": {
@@ -396,15 +396,15 @@
     "semantic_hash": ""
   },
   "frontend/js/taylor.js": {
-    "mtime": 1796173719.0566354,
-    "seen": 1796174205.4704905,
-    "ast_hash": "e0534e181e302b54da9f47055b87ec65",
+    "mtime": 1796178244.6506002,
+    "seen": 1796178891.8112714,
+    "ast_hash": "115e897afb8aec72431433bebcc48a29",
     "semantic_hash": ""
   },
   "frontend/js/trapecio-simpsons.js": {
-    "mtime": 1796173719.0596352,
-    "seen": 1796174205.470492,
-    "ast_hash": "70216dc1438c7ec6cbe1845e90a23ec4",
+    "mtime": 1796178244.6525931,
+    "seen": 1796178891.8112721,
+    "ast_hash": "c03d99289b4c55e554ea3929aea562af",
     "semantic_hash": ""
   },
   "frontend/js/vendor/cytoscape.min.js": {
@@ -420,9 +420,9 @@
     "semantic_hash": ""
   },
   "frontend/styles.css": {
-    "mtime": 1796173937.4069505,
-    "seen": 1796174205.4704974,
-    "ast_hash": "d53a125ab49a4168893c3a51da6db34e",
+    "mtime": 1796178441.4244401,
+    "seen": 1796178891.8112752,
+    "ast_hash": "de3104e54dc884b99a472ade90973889",
     "semantic_hash": ""
   },
   ".claude/CLAUDE.md": {
@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796171370.7100215,
-    "seen": 1796171384.3598914,
-    "ast_hash": "443c053213355d129022d33260caf364",
+    "mtime": 1796178884.5829492,
+    "seen": 1796178891.811278,
+    "ast_hash": "74c80a77d896867803bf2033315f0a5e",
     "semantic_hash": ""
   },
   "backend/requirements.txt": {
@@ -450,21 +450,21 @@
     "semantic_hash": ""
   },
   "frontend/Biseccion.html": {
-    "mtime": 1796173719.0616357,
-    "seen": 1796174205.4705098,
-    "ast_hash": "5136efcb4b0c66852d30116ef22a5fe9",
+    "mtime": 1796178244.6690829,
+    "seen": 1796178891.8112822,
+    "ast_hash": "7ea709ce7ac819766b2553924b449cb7",
     "semantic_hash": ""
   },
   "frontend/CuadraturaAdaptable.html": {
-    "mtime": 1796173719.0678182,
-    "seen": 1796174205.4705133,
-    "ast_hash": "b9822ed1836c4d25a95684e44613a21a",
+    "mtime": 1796178244.6755848,
+    "seen": 1796178891.811287,
+    "ast_hash": "53f88f23f9622261bf07b3d8dc2c344a",
     "semantic_hash": ""
   },
   "frontend/CuadraturaGaussiana.html": {
-    "mtime": 1796173719.0688183,
-    "seen": 1796174205.4705153,
-    "ast_hash": "05fce8ff93535d315d6e667611b8911e",
+    "mtime": 1796178244.6765885,
+    "seen": 1796178891.811288,
+    "ast_hash": "d129ea7ae17934de0cffc8e54e32308b",
     "semantic_hash": ""
   },
   "frontend/Deflacion.html": {
@@ -474,15 +474,15 @@
     "semantic_hash": ""
   },
   "frontend/DerivacionNumerica.html": {
-    "mtime": 1796170087.161818,
-    "seen": 1796171384.3599067,
-    "ast_hash": "46aa9f612a52da87b9ab9845fb4675c1",
+    "mtime": 1796178244.6785882,
+    "seen": 1796178891.81129,
+    "ast_hash": "c64af078d7809ff1d80012b204f0ee3e",
     "semantic_hash": ""
   },
   "frontend/FalsaPosicion.html": {
-    "mtime": 1796173719.0616357,
-    "seen": 1796174205.4705243,
-    "ast_hash": "c4f8a17211cbffc68490067e79e2a4e4",
+    "mtime": 1796178244.6690829,
+    "seen": 1796178891.8112931,
+    "ast_hash": "0b5f9d2b2fcff688fce9a79a5969088d",
     "semantic_hash": ""
   },
   "frontend/IntegracionMultiple.html": {
@@ -492,33 +492,33 @@
     "semantic_hash": ""
   },
   "frontend/MetodoTaylor.html": {
-    "mtime": 1796173719.065827,
-    "seen": 1796174205.4705336,
-    "ast_hash": "fae4682c95337ed533e5501bf837cefa",
+    "mtime": 1796178244.6740825,
+    "seen": 1796178891.811299,
+    "ast_hash": "3b067850b5954409a7a4e375d86d6736",
     "semantic_hash": ""
   },
   "frontend/Muller.html": {
-    "mtime": 1796173719.064819,
-    "seen": 1796174205.4705353,
-    "ast_hash": "b1f2150a6fc6ff2ae763cf655f5b9e89",
+    "mtime": 1796178244.6730902,
+    "seen": 1796178891.8112998,
+    "ast_hash": "c3027f3b7e56f18566cee2fffce8998d",
     "semantic_hash": ""
   },
   "frontend/NewtonRaphson.html": {
-    "mtime": 1796173719.062636,
-    "seen": 1796174205.4705367,
-    "ast_hash": "98ed21ca3c06d3689489af0140990372",
+    "mtime": 1796178244.6710825,
+    "seen": 1796178891.8113008,
+    "ast_hash": "e70f8c48f7a6c3ee2d55e77c23ecbb4a",
     "semantic_hash": ""
   },
   "frontend/PolinomioLagrange.html": {
-    "mtime": 1796170087.169334,
-    "seen": 1796171384.3599231,
-    "ast_hash": "367bd43c8a9f5ac5ff51a8ffae0c5f02",
+    "mtime": 1796178324.5484889,
+    "seen": 1796178891.8113017,
+    "ast_hash": "8957b8fade7d096c13b19f8121052066",
     "semantic_hash": ""
   },
   "frontend/PuntoFijo.html": {
-    "mtime": 1796173719.0636356,
-    "seen": 1796174205.4705405,
-    "ast_hash": "663f19d19c770ac9267bc1ec77725752",
+    "mtime": 1796178244.6710825,
+    "seen": 1796178891.8113027,
+    "ast_hash": "10155f821791ab6c287b9885d60162fd",
     "semantic_hash": ""
   },
   "frontend/PuntoFlotante.html": {
@@ -528,39 +528,39 @@
     "semantic_hash": ""
   },
   "frontend/Romberg.html": {
-    "mtime": 1796173719.0668187,
-    "seen": 1796174205.4705458,
-    "ast_hash": "eadcf20c4671f4576a3602604c732da3",
+    "mtime": 1796178244.6755848,
+    "seen": 1796178891.811306,
+    "ast_hash": "532f98f39225309ce9b008ef8baa86c3",
     "semantic_hash": ""
   },
   "frontend/RungeKutta.html": {
-    "mtime": 1796173719.0678182,
-    "seen": 1796174205.4705472,
-    "ast_hash": "469bfcd7da67dc98deae3000017e2e80",
+    "mtime": 1796178244.6740825,
+    "seen": 1796178891.8113067,
+    "ast_hash": "f3e14d5b4ed58b9b17310bbe7f38fd35",
     "semantic_hash": ""
   },
   "frontend/Secante.html": {
-    "mtime": 1796173719.062636,
-    "seen": 1796174205.4705486,
-    "ast_hash": "314928473971cdceae59d5462f5b3aed",
+    "mtime": 1796178244.6700826,
+    "seen": 1796178891.8113077,
+    "ast_hash": "5122f2b83b32da83a29955c502b6a938",
     "semantic_hash": ""
   },
   "frontend/SplineCubico.html": {
-    "mtime": 1796170087.1738424,
-    "seen": 1796171384.3599346,
-    "ast_hash": "0f728d8519df4762d59bb8b26bd6b168",
+    "mtime": 1796178324.5504887,
+    "seen": 1796178891.8113089,
+    "ast_hash": "cf77d1526815fbe8290cf3dd511f7525",
     "semantic_hash": ""
   },
   "frontend/TrapecioYSimpsons.html": {
-    "mtime": 1796173719.0668187,
-    "seen": 1796174205.470554,
-    "ast_hash": "0269f46df41471ba26bcf67f63d976df",
+    "mtime": 1796178244.6740825,
+    "seen": 1796178891.8113105,
+    "ast_hash": "53becb7c363412a97d7ffc6d961c9930",
     "semantic_hash": ""
   },
   "frontend/index.html": {
-    "mtime": 1796173424.176934,
-    "seen": 1796174205.4705555,
-    "ast_hash": "83b6c85933b09f2f482ae688f04d9340",
+    "mtime": 1796178324.5544887,
+    "seen": 1796178891.8113117,
+    "ast_hash": "ddff4ba818a1d1b86b4d291635a6a499",
     "semantic_hash": ""
   },
   "backend/metodos/comparativa_raices.py": {
@@ -588,9 +588,9 @@
     "semantic_hash": ""
   },
   "frontend/js/comparativa-raices.js": {
-    "mtime": 1796081273.830386,
-    "seen": 1796171384.359805,
-    "ast_hash": "c8fbaafd823f6f3ef68f1224109783a1",
+    "mtime": 1796178244.6655762,
+    "seen": 1796178891.8112168,
+    "ast_hash": "b70d0cd95b644cac205ffa1a743a55bf",
     "semantic_hash": ""
   },
   "frontend/js/graficas/grafica-comparativa-raices.js": {
@@ -606,9 +606,9 @@
     "semantic_hash": ""
   },
   "frontend/js/hermite.js": {
-    "mtime": 1796090951.6165621,
-    "seen": 1796171384.3598495,
-    "ast_hash": "25960197443a447b432e36d197ba2a18",
+    "mtime": 1796178244.6605682,
+    "seen": 1796178891.8112485,
+    "ast_hash": "11e8096ac5c592846cfa151a8c85d3d9",
     "semantic_hash": ""
   },
   "frontend/js/regresion-lineal.js": {
@@ -618,9 +618,9 @@
     "semantic_hash": ""
   },
   "frontend/InterpolacionHermite.html": {
-    "mtime": 1796170087.1663363,
-    "seen": 1796171384.3599148,
-    "ast_hash": "677d63d794a025c94c2f68053c9d5df5",
+    "mtime": 1796178324.5494888,
+    "seen": 1796178891.811296,
+    "ast_hash": "9e47b0502ddc4528ecfd549a628752f0",
     "semantic_hash": ""
   },
   "backend/metodos/richardson.py": {
@@ -636,9 +636,9 @@
     "semantic_hash": ""
   },
   "frontend/ExtrapolacionRichardson.html": {
-    "mtime": 1796170087.1628244,
-    "seen": 1796171384.3599098,
-    "ast_hash": "a678cca29a1b4e16f44cab58a38fe235",
+    "mtime": 1796178244.6805878,
+    "seen": 1796178891.8112922,
+    "ast_hash": "ce5077f9d073b9cf43b57647c27bf030",
     "semantic_hash": ""
   },
   "backend/metodos/aproximacion_exponencial.py": {
@@ -708,9 +708,9 @@
     "semantic_hash": ""
   },
   "frontend/js/casos-prueba.js": {
-    "mtime": 1796174157.9716358,
-    "seen": 1796174205.4703853,
-    "ast_hash": "fd8195671c7a4d36e021471314927671",
+    "mtime": 1796178875.2357605,
+    "seen": 1796178891.8112125,
+    "ast_hash": "ef5e3e3eb24c8090134be93b28b94ba4",
     "semantic_hash": ""
   },
   "frontend/js/menu-intro.js": {
@@ -750,15 +750,15 @@
     "semantic_hash": ""
   },
   "frontend/AproximacionExponencial.html": {
-    "mtime": 1796093800.8878455,
-    "seen": 1796171384.3598967,
-    "ast_hash": "5e0374b35a53b1de544edef11dc424c4",
+    "mtime": 1796178244.6805878,
+    "seen": 1796178891.8112812,
+    "ast_hash": "3313ef7f03828df76510c6e81e41ab00",
     "semantic_hash": ""
   },
   "frontend/ComparativaRaices.html": {
-    "mtime": 1796079399.5861707,
-    "seen": 1796171384.3598998,
-    "ast_hash": "b7b8ee2bcb4efd9a3158e30645918d01",
+    "mtime": 1796178244.6795878,
+    "seen": 1796178891.811286,
+    "ast_hash": "919ea3c3a5f5d92e6b6756d92cd0eef5",
     "semantic_hash": ""
   },
   "frontend/EdoOrdenN.html": {
@@ -768,9 +768,9 @@
     "semantic_hash": ""
   },
   "frontend/MetodoEuler.html": {
-    "mtime": 1796173719.065827,
-    "seen": 1796174205.4705322,
-    "ast_hash": "0fab066cf418549bb478b2836c3db35c",
+    "mtime": 1796178244.6730902,
+    "seen": 1796178891.8112981,
+    "ast_hash": "b45b68b169fc0f4f3d2b492143ed07ea",
     "semantic_hash": ""
   },
   "frontend/RegresionLineal.html": {
@@ -780,9 +780,9 @@
     "semantic_hash": ""
   },
   "frontend/Steffensen.html": {
-    "mtime": 1796173719.0636356,
-    "seen": 1796174205.4705527,
-    "ast_hash": "b24c2869aba110d1f5ee9f0f1987a147",
+    "mtime": 1796178244.6720903,
+    "seen": 1796178891.8113098,
+    "ast_hash": "37a7dd9bc4b8adb26d42e69cae9d73da",
     "semantic_hash": ""
   },
   "backend/metodos/comun/simbolico.py": {
@@ -798,9 +798,9 @@
     "semantic_hash": ""
   },
   "backend/metodos/referencia_exacta.py": {
-    "mtime": 1796173997.382246,
-    "seen": 1796174205.4703295,
-    "ast_hash": "dd38539e1fe985d179f0c10f22764f56",
+    "mtime": 1796177535.8522594,
+    "seen": 1796178891.8111877,
+    "ast_hash": "dc809849f1eccc2653c442d99946ef7d",
     "semantic_hash": ""
   },
   "backend/tests/test_herramientas.py": {
@@ -822,27 +822,135 @@
     "semantic_hash": ""
   },
   "frontend/js/fractal-newton.js": {
-    "mtime": 1796173934.0173447,
-    "seen": 1796174205.4704058,
-    "ast_hash": "e9bb2d977b9fc128f38bce7e68c860c4",
+    "mtime": 1796178244.6660812,
+    "seen": 1796178891.8112264,
+    "ast_hash": "61bc70d8fc69e082cf148c4ed90f6a00",
     "semantic_hash": ""
   },
   "frontend/js/panel-errores.js": {
-    "mtime": 1796174142.7129972,
-    "seen": 1796174205.4704678,
-    "ast_hash": "07681a693b1e971f0ba34233c862d4a5",
+    "mtime": 1796177876.3354619,
+    "seen": 1796178891.8112574,
+    "ast_hash": "9aa1bf950fc1185c4494efa370ceeb3d",
     "semantic_hash": ""
   },
   "frontend/js/paso-a-paso.js": {
-    "mtime": 1796174142.7719512,
-    "seen": 1796174205.4704697,
-    "ast_hash": "7568a6036585e88f43ae7e9614149351",
+    "mtime": 1796178441.4956672,
+    "seen": 1796178891.811258,
+    "ast_hash": "ee1fc531111433526e6e9900bfb76765",
     "semantic_hash": ""
   },
   "frontend/FractalNewton.html": {
-    "mtime": 1796173317.211522,
-    "seen": 1796174205.4705262,
-    "ast_hash": "2c1dbf8527ec6eb2db9bb30c6d5992e3",
+    "mtime": 1796178244.6795878,
+    "seen": 1796178891.8112938,
+    "ast_hash": "3803f38714069b42d4dd47825021c2ad",
+    "semantic_hash": ""
+  },
+  "backend/metodos/comparativa_edo.py": {
+    "mtime": 1796178499.8810787,
+    "seen": 1796178891.8111546,
+    "ast_hash": "cbca702497737f51d365c356f2bb7fd8",
+    "semantic_hash": ""
+  },
+  "backend/metodos/comparativa_integracion.py": {
+    "mtime": 1796177698.5802402,
+    "seen": 1796178891.811156,
+    "ast_hash": "18362c0cda08541abc6041429d8b8f6b",
+    "semantic_hash": ""
+  },
+  "backend/metodos/comparativa_interpolacion.py": {
+    "mtime": 1796177760.4563313,
+    "seen": 1796178891.811157,
+    "ast_hash": "65770501f9dd53c9362e33505bbebd24",
+    "semantic_hash": ""
+  },
+  "backend/metodos/comun/medicion.py": {
+    "mtime": 1796177548.186884,
+    "seen": 1796178891.8111658,
+    "ast_hash": "752a7e3232230781d758b2d3e946bdec",
+    "semantic_hash": ""
+  },
+  "backend/metodos/mapa_proyecto.py": {
+    "mtime": 1796178846.6298528,
+    "seen": 1796178891.8111825,
+    "ast_hash": "5bcb095132687eb2f67a0c54b316a936",
+    "semantic_hash": ""
+  },
+  "backend/tests/test_comparativas.py": {
+    "mtime": 1796178386.781265,
+    "seen": 1796178891.8112006,
+    "ast_hash": "1e50c374bae0f44b6e8f7d46bc22053e",
+    "semantic_hash": ""
+  },
+  "frontend/js/comparativa-edo.js": {
+    "mtime": 1796178483.0487144,
+    "seen": 1796178891.8112133,
+    "ast_hash": "7cc5ffddf23d58f756d052b866a6bfb4",
+    "semantic_hash": ""
+  },
+  "frontend/js/comparativa-integracion.js": {
+    "mtime": 1796178441.5489776,
+    "seen": 1796178891.811214,
+    "ast_hash": "97921cacc9f23051e6a52f486334d670",
+    "semantic_hash": ""
+  },
+  "frontend/js/comparativa-interpolacion.js": {
+    "mtime": 1796178244.6680906,
+    "seen": 1796178891.8112152,
+    "ast_hash": "5a9bb0f5c83e2084095f49607569c35c",
+    "semantic_hash": ""
+  },
+  "frontend/js/comparativa-modulo.js": {
+    "mtime": 1796177908.971315,
+    "seen": 1796178891.8112159,
+    "ast_hash": "4b3d89b002c2d3958d8716c57f96a7f1",
+    "semantic_hash": ""
+  },
+  "frontend/js/grafica-lineas.js": {
+    "mtime": 1796178483.1443813,
+    "seen": 1796178891.8112285,
+    "ast_hash": "263cc6754997f5449f588cfe3fff4f03",
+    "semantic_hash": ""
+  },
+  "frontend/js/mapa-proyecto.js": {
+    "mtime": 1796178854.0969908,
+    "seen": 1796178891.8112535,
+    "ast_hash": "fb6b0bc8b4734b5d2fcf4c3f06dc0686",
+    "semantic_hash": ""
+  },
+  "frontend/js/pipeline.js": {
+    "mtime": 1796178123.293043,
+    "seen": 1796178891.8112588,
+    "ast_hash": "7303131d14f0b2811c4967ba5f10ece9",
+    "semantic_hash": ""
+  },
+  "frontend/js/pipelines.js": {
+    "mtime": 1796178816.750835,
+    "seen": 1796178891.81126,
+    "ast_hash": "08e7f808294b784ee44d8633e76454c0",
+    "semantic_hash": ""
+  },
+  "frontend/ComparativaEdo.html": {
+    "mtime": 1796177942.186455,
+    "seen": 1796178891.811283,
+    "ast_hash": "75fe91c150332f01dff011060f4d9a8d",
+    "semantic_hash": ""
+  },
+  "frontend/ComparativaIntegracion.html": {
+    "mtime": 1796177942.185452,
+    "seen": 1796178891.811284,
+    "ast_hash": "32a5143d1d3b46e54eea667c6dca16e7",
+    "semantic_hash": ""
+  },
+  "frontend/ComparativaInterpolacion.html": {
+    "mtime": 1796177942.186455,
+    "seen": 1796178891.811285,
+    "ast_hash": "6442434fff983217d278b78dada0759f",
+    "semantic_hash": ""
+  },
+  "frontend/MapaProyecto.html": {
+    "mtime": 1796178271.2012582,
+    "seen": 1796178891.811297,
+    "ast_hash": "9f836e11a32ee71e451d94817c82f64c",
     "semantic_hash": ""
   }
 }

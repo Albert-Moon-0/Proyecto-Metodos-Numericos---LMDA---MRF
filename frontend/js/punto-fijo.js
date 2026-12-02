@@ -85,6 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
         ]);
         mostrarResultado(resultado.mensaje);
         PasoAPaso.mostrar(Explicaciones.puntoFijo(resultado, datos));
+        Pipeline.ofrecer(Pipelines.puntoFijo(resultado, datos));
         PanelErrores.raiz({
             funcion: datos.funcion,
             tipo: 'g',
@@ -121,6 +122,7 @@ document.addEventListener('DOMContentLoaded', function () {
         limpiarTabla();
         limpiarAnalisis();
         PasoAPaso.limpiar();
+        Pipeline.limpiar();
         PanelErrores.limpiar();
         // Nombre del método de limpieza: usa el mismo que en secante.js
         if (typeof GraficaPuntoFijo?.limpiar === 'function') GraficaPuntoFijo.limpiar();

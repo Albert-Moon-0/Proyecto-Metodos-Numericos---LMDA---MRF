@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa del proyecto — Métodos Numéricos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="layout-grafica.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <div class="page page--metodo page--mapa">
+        <a class="back-link" href="index.html">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 3 L5 8 L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Volver al proyecto
+        </a>
+
+        <header class="page-header">
+            <p class="page-header__kicker">Arquitectura del proyecto</p>
+            <h1>Mapa del proyecto</h1>
+            <p class="page-header__intro">
+                Cómo está construido el proyecto por dentro. Cada nodo es un archivo y cada línea, las
+                relaciones entre ellos: un import, una llamada a una función, una página que usa un script.
+                Se genera automáticamente desde el código con graphify, así que siempre refleja el estado real.
+            </p>
+        </header>
+
+        <section class="resumen-grid mapa-resumen" id="mapa-resumen" aria-label="Resumen del grafo" hidden></section>
+        <p id="error-message" class="error-text"></p>
+
+        <div class="mapa-layout">
+            <section class="panel mapa-panel" aria-labelledby="mapa-titulo">
+                <div class="mapa-encabezado">
+                    <h2 id="mapa-titulo">Archivos y sus relaciones</h2>
+                    <div class="mapa-herramientas">
+                        <input type="search" id="mapa-buscar" placeholder="Buscar archivo o función…" aria-label="Buscar archivo o función">
+                        <button class="btn btn--ghost btn--small" id="mapa-reorganizar" type="button">Reorganizar</button>
+                    </div>
+                </div>
+                <div class="mapa-leyenda" id="mapa-leyenda" aria-label="Capas del proyecto (clic para ocultar o mostrar)"></div>
+                <div class="mapa-lienzo" id="mapa-lienzo" role="img" aria-label="Grafo de archivos del proyecto"></div>
+                <p class="field-hint">
+                    Clic en un archivo: ver sus funciones y con quién se conecta. Rueda: acercar. Clic en una
+                    capa de la leyenda: ocultarla. El tamaño del nodo es la cantidad de funciones y clases del archivo.
+                </p>
+            </section>
+
+            <aside class="panel mapa-detalle" id="mapa-detalle" aria-live="polite">
+                <h2>Detalle</h2>
+                <p class="graph-empty">Selecciona un archivo en el mapa.</p>
+            </aside>
+        </div>
+
+        <section class="panel" aria-labelledby="dioses-titulo">
+            <h2 id="dioses-titulo">Las piezas más conectadas</h2>
+            <p class="steps-description">
+                Son el corazón del proyecto: muchas partes dependen de ellas, así que un cambio ahí se nota en
+                todos lados. Por eso viven en <code>backend/metodos/comun/</code> y tienen pruebas propias.
+            </p>
+            <ol class="mapa-dioses" id="mapa-dioses"></ol>
+        </section>
+
+        <p class="field-hint mapa-pie" id="mapa-pie"></p>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/grafica-lineas.js"></script>
+    <script src="js/vendor/cytoscape.min.js"></script>
+    <script src="js/mapa-proyecto.js"></script>
+</body>
+</html>
