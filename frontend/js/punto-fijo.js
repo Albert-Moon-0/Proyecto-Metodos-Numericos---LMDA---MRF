@@ -84,7 +84,14 @@ document.addEventListener('DOMContentLoaded', function () {
             fila.errorAproximado,
         ]);
         mostrarResultado(resultado.mensaje);
-
+        PasoAPaso.mostrar(Explicaciones.puntoFijo(resultado, datos));
+        PanelErrores.raiz({
+            funcion: datos.funcion,
+            tipo: 'g',
+            aproximaciones: resultado.iteraciones.map((fila) => fila.p1),
+            erroresEstimados: resultado.iteraciones.map((fila) => fila.errorAbsoluto),
+            nombreEstimado: '|pₙ₊₁ − pₙ|',
+        });
         const an = resultado.analisisIntervalo;
 
         // 1) Criterios: independientes de la gráfica
@@ -113,6 +120,8 @@ document.addEventListener('DOMContentLoaded', function () {
     } catch (error) {
         limpiarTabla();
         limpiarAnalisis();
+        PasoAPaso.limpiar();
+        PanelErrores.limpiar();
         // Nombre del método de limpieza: usa el mismo que en secante.js
         if (typeof GraficaPuntoFijo?.limpiar === 'function') GraficaPuntoFijo.limpiar();
         mostrarResultado(error.message, true);

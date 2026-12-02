@@ -25,10 +25,19 @@ document.addEventListener('DOMContentLoaded', function () {
             ]);
             mostrarResultado(resultado.mensaje);
             GraficaFalsaPosicion.mostrar(resultado);
+            PasoAPaso.mostrar(Explicaciones.falsaPosicion(resultado, datos));
+            PanelErrores.raiz({
+                funcion: datos.funcion,
+                aproximaciones: resultado.iteraciones.map((fila) => fila.c),
+                erroresEstimados: resultado.iteraciones.map((fila) => fila.errorAbsoluto),
+                nombreEstimado: '|cₙ − cₙ₋₁|',
+            });
         } catch (error) {
             limpiarTabla();
             mostrarResultado(error.message, true);
             GraficaFalsaPosicion.limpiar();
+            PasoAPaso.limpiar();
+            PanelErrores.limpiar();
         } finally {
             botonCalcular.disabled = false;
         }

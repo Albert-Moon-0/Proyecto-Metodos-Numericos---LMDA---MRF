@@ -3175,3 +3175,438 @@ select:focus-visible {
 
 .evaluar-fila select:focus { outline: none; border-color: rgba(34, 211, 238, .5); }
 .evaluar-fila .field { max-width: 230px; }
+/* ==========================================================================
+   Herramientas transversales: paso a paso, comparación exacta, fractales
+   ========================================================================== */
+
+.field-hint {
+    margin: 0.35rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.enlace-destacado {
+    display: block;
+    margin-top: 1rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px dashed rgba(79, 209, 197, 0.45);
+    border-radius: 8px;
+    color: var(--accent);
+    font-size: 0.85rem;
+    transition: background-color 0.15s ease;
+}
+
+.enlace-destacado:hover,
+.enlace-destacado:focus-visible {
+    background: var(--accent-soft);
+}
+
+.texto-explicativo {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+}
+
+.texto-explicativo p { margin: 0 0 0.75rem; }
+.texto-explicativo ul { margin: 0 0 0.75rem; padding-left: 1.2rem; }
+.texto-explicativo li { margin-bottom: 0.4rem; }
+.texto-explicativo strong { color: var(--text-primary); }
+
+/* ---------- Fila seleccionada de la tabla (paso a paso) ---------- */
+
+#result-table-body tr {
+    cursor: pointer;
+}
+
+#result-table-body tr:hover td {
+    background: rgba(148, 163, 184, 0.05);
+}
+
+#result-table-body tr.is-seleccionada td {
+    background: var(--accent-soft);
+}
+
+/* ---------- Panel "Paso a paso" ---------- */
+
+.pasos-encabezado,
+.exacto-encabezado,
+.fractal-encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.panel .pasos-encabezado h2,
+.panel .exacto-encabezado h2,
+.panel .fractal-encabezado h2 {
+    margin-bottom: 0;
+}
+
+.pasos-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pasos-nav .btn {
+    margin-top: 0;
+}
+
+.pasos-selector {
+    padding: 0.35rem 0.5rem;
+    background: var(--bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+}
+
+.pasos-todas {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.pasos-formulas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem 0.9rem;
+    background: rgba(148, 163, 184, 0.05);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+}
+
+.pasos-formula {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+.pasos-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.paso-tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: rgba(10, 13, 18, 0.45);
+}
+
+.paso-titulo {
+    margin: 0 0 0.25rem;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+}
+
+.paso-linea {
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
+
+.paso-linea--calc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    font-family: var(--font-mono);
+}
+
+.paso-expr { color: var(--text-secondary); }
+.paso-sust { color: var(--text-primary); overflow-wrap: anywhere; }
+.paso-igual { color: var(--text-secondary); }
+.paso-valor { color: var(--accent); font-weight: 500; }
+
+.paso-linea--texto { color: var(--text-secondary); }
+
+.paso-linea--decision,
+.paso-linea--fin,
+.paso-linea--alerta {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 6px;
+}
+
+.paso-linea--decision { background: rgba(148, 163, 184, 0.07); color: var(--text-primary); }
+.paso-linea--fin { background: var(--accent-soft); color: var(--text-primary); }
+.paso-linea--alerta { background: var(--error-soft); color: var(--error); }
+
+.paso-icono {
+    flex: none;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.paso-linea--alerta .paso-icono { color: var(--error); }
+
+/* ---------- Panel "Comparación con la solución exacta" ---------- */
+
+.exacto-chip {
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.exacto-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.75rem;
+}
+
+.exacto-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: rgba(10, 13, 18, 0.45);
+}
+
+.exacto-tile__etiqueta {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.exacto-tile__valor {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+.exacto-tile--destacado .exacto-tile__valor {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    line-height: 1.1;
+    color: var(--accent);
+}
+
+.exacto-tile__detalle {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.exacto-nota,
+.exacto-formula {
+    margin: 0.9rem 0 0;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+}
+
+.exacto-formula {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+.exacto-nota--aviso {
+    padding: 0.5rem 0.7rem;
+    border-radius: 6px;
+    background: var(--error-soft);
+    color: var(--error);
+}
+
+.exacto-grafica-marco {
+    position: relative;
+    margin-top: 1rem;
+}
+
+.exacto-grafica {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.exacto-grafica__rejilla { stroke: rgba(148, 163, 184, 0.12); stroke-width: 1; }
+.exacto-grafica__eje { fill: var(--text-secondary); font-family: var(--font-body); font-size: 11px; }
+.exacto-grafica__etiqueta { fill: var(--text-primary); font-family: var(--font-body); font-size: 11px; }
+.exacto-grafica__guia { stroke: rgba(230, 233, 239, 0.35); stroke-width: 1; }
+
+.exacto-leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.exacto-leyenda__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.exacto-leyenda__muestra {
+    width: 18px;
+    height: 0;
+    border-top: 2px solid var(--color);
+}
+
+.exacto-leyenda__muestra--punteada {
+    border-top-style: dashed;
+}
+
+.exacto-tooltip {
+    position: absolute;
+    z-index: 2;
+    min-width: 180px;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    font-size: 0.78rem;
+    color: var(--text-primary);
+    pointer-events: none;
+}
+
+.exacto-tooltip__linea {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.2rem;
+    font-family: var(--font-mono);
+}
+
+.exacto-tooltip__muestra {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* ---------- Fractales de Newton ---------- */
+
+.fractal-herramientas {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.fractal-herramientas .btn {
+    margin-top: 0;
+}
+
+.fractal-marco {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    touch-action: none;
+}
+
+.fractal-canvas,
+.fractal-capa {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.fractal-capa {
+    cursor: crosshair;
+}
+
+.fractal-progreso {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(10, 13, 18, 0.8);
+    font-size: 0.78rem;
+    color: var(--text-primary);
+}
+
+.fractal-estado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.fractal-leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.fractal-leyenda__item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.8rem;
+}
+
+.fractal-leyenda__item span:last-child {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.fractal-leyenda__item strong {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.fractal-leyenda__item small {
+    color: var(--text-secondary);
+}
+
+.fractal-leyenda__muestra {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+}
+
+.fractal-leyenda__muestra--borde {
+    border: 1px solid var(--border-strong);
+}
+
+.orbita-conclusion {
+    margin: 0 0 1rem;
+    padding: 0.6rem 0.8rem;
+    border-left: 2px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    background: var(--accent-soft);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.metodo-config input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+}

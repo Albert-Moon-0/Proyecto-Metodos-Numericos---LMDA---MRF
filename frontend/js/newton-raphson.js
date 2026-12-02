@@ -34,9 +34,18 @@ document.addEventListener('DOMContentLoaded', function () {
             ]);
             mostrarResultado(resultado.mensaje);
             GraficaNewton.mostrar(resultado);
+            PasoAPaso.mostrar(Explicaciones.newtonRaphson(resultado, datos));
+            PanelErrores.raiz({
+                funcion: datos.funcion,
+                aproximaciones: resultado.iteraciones.map((fila) => fila.p1),
+                erroresEstimados: resultado.iteraciones.map((fila) => fila.errorAbsoluto),
+                nombreEstimado: '|pₙ₊₁ − pₙ|',
+            });
         } catch (error) {
             limpiarTabla();
             GraficaNewton.limpiar();
+            PasoAPaso.limpiar();
+            PanelErrores.limpiar();
             mostrarResultado(error.message, true);
         } finally {
             botonCalcular.disabled = false;

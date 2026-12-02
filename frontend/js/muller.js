@@ -28,10 +28,19 @@ document.addEventListener('DOMContentLoaded', function () {
             ]);
             mostrarResultado(resultado.mensaje);
             GraficaMuller.mostrar(resultado);
+            PasoAPaso.mostrar(Explicaciones.muller(resultado, datos));
+            PanelErrores.raiz({
+                funcion: datos.funcion,
+                aproximaciones: resultado.iteraciones.map((fila) => fila.p3),
+                erroresEstimados: resultado.iteraciones.map((fila) => fila.errorAbsoluto),
+                nombreEstimado: '|p₃ − p₂|',
+            });
         } catch (error) {
             limpiarTabla();
             mostrarResultado(error.message, true);
             GraficaMuller.limpiar();
+            PasoAPaso.limpiar();
+            PanelErrores.limpiar();
         } finally {
             botonCalcular.disabled = false;
         }

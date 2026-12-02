@@ -70,6 +70,8 @@ def calcular_falsa_posicion(f, a, b, tolerancia, max_iteraciones):
             'a': a,
             'b': b,
             'c': c,
+            'fa': fa,
+            'fb': fb,
             'fc': fc,
             'errorAbsoluto': error_absoluto,
             'errorAproximado': error_aproximado,

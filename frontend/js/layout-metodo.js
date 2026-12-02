@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 ['Muller.html', 'Müller'],
                 ['Deflacion.html', 'Deflación'],
                 ['ComparativaRaices.html', 'Comparativa de Métodos'],
+                ['FractalNewton.html', 'Fractales de Newton'],
             ],
         },
         integracion: {

@@ -41,7 +41,7 @@ import math
 
 from flask import Blueprint, jsonify, request
 
-from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion
+from metodos.comun.parser_funciones import ErrorFuncion, crear_funcion_compleja
 from metodos.comun.validacion import leer_numero, leer_max_iteraciones
 from metodos.comun.grafica import armar_grafica_muller
 
@@ -53,19 +53,9 @@ class ErrorMuller(Exception):
 
 
 def _evaluar(f, punto):
-    """Evalúa f en `punto` (real o complejo) y traduce el error típico de
-    un parser que no soporta complejos en un mensaje claro para el usuario."""
-    try:
-        return f(punto)
-    except (TypeError, ValueError) as error:
-        if isinstance(punto, complex) and abs(punto.imag) > 0:
-            raise ErrorMuller(
-                'Müller llegó a una aproximación compleja (posible raíz compleja), pero f(x) no se '
-                'pudo evaluar en un número complejo. Revisa metodos/comun/parser_funciones.py: necesita '
-                'usar "cmath" (o un evaluador compatible con complejos) en vez de "math" para que este '
-                'método pueda encontrar raíces complejas.'
-            ) from error
-        raise
+    """Evalúa f en `punto`, que puede ser real o complejo (f viene de
+    `crear_funcion_compleja`, así que acepta ambos)."""
+    return f(punto)
 
 
 def _valor_json(valor):
@@ -149,6 +139,19 @@ def calcular_muller(f, p0, p1, p2, tolerancia, max_iteraciones):
             'p2': _valor_json(p2),
             'p3': _valor_json(p3),
             'fp3': _valor_json(f3),
+            # Valores intermedios de la fórmula, para el paso a paso.
+            'fp0': _valor_json(f0),
+            'fp1': _valor_json(f1),
+            'fp2': _valor_json(f2),
+            'h0': _valor_json(h0),
+            'h1': _valor_json(h1),
+            'delta0': _valor_json(delta0),
+            'delta1': _valor_json(delta1),
+            'a': _valor_json(a),
+            'b': _valor_json(b),
+            'c': _valor_json(c),
+            'discriminante': _valor_json(discriminante),
+            'denominador': _valor_json(denominador),
             'errorAbsoluto': error_absoluto,
             'errorAproximado': error_aproximado,
         })
@@ -178,7 +181,7 @@ def calcular():
         if tolerancia <= 0:
             raise ErrorMuller('El error máximo debe ser mayor que cero.')
 
-        f = crear_funcion(datos.get('funcion'))
+        f = crear_funcion_compleja(datos.get('funcion'))
         raiz, iteraciones, convergio = calcular_muller(f, p0, p1, p2, tolerancia, max_iteraciones)
 
         mensaje = (

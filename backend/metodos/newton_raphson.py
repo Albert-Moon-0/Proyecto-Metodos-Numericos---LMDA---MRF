@@ -19,7 +19,8 @@ from flask import Blueprint, jsonify, request
 from metodos.comun.derivador import ErrorDerivada, crear_funcion_y_derivada
 from metodos.comun.parser_funciones import ErrorFuncion
 from metodos.comun.validacion import leer_numero, leer_max_iteraciones
-from metodos.comun.grafica import armar_grafica_sucesion    
+from metodos.comun.grafica import armar_grafica_sucesion
+from metodos.comun.simbolico import derivada_legible    
 
 blueprint = Blueprint('newton_raphson', __name__, url_prefix='/api/newton-raphson')
 
@@ -87,6 +88,7 @@ def calcular():
         )
 
         respuesta = {
+            'derivada': derivada_legible(datos.get('funcion')),
             'raiz': raiz,
             'convergio': convergio,
             'mensaje': mensaje,

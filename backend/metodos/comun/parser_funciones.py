@@ -26,6 +26,7 @@ Ejemplos válidos de f(t, y): "y - t**2 + 1", "t*exp(3*t) - 2*y",
 """
 
 import ast
+import cmath
 import copy
 import math
 
@@ -228,6 +229,66 @@ def crear_funcion(expresion_original):
 
     nodo = _preparar_arbol(expresion_original)
     return _compilar_desde_nodo(nodo)
+
+
+def _sin_complejos(nombre):
+    def funcion(z):
+        if isinstance(z, complex) and z.imag != 0:
+            raise ErrorFuncion(f'{nombre}() no está definida para números complejos.')
+        return getattr(math, nombre)(z.real if isinstance(z, complex) else z)
+    return funcion
+
+
+# Mismas funciones que FUNCIONES_PERMITIDAS, pero con cmath: sqrt(-1) = i, log(-1) = iπ.
+FUNCIONES_COMPLEJAS = {
+    **{nombre: getattr(cmath, nombre) for nombre in (
+        'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh',
+        'exp', 'log', 'log10', 'sqrt',
+    )},
+    'ln': cmath.log,
+    'log2': lambda z: cmath.log(z) / math.log(2),
+    'abs': abs,
+    'fabs': abs,
+    'floor': _sin_complejos('floor'),
+    'ceil': _sin_complejos('ceil'),
+}
+
+
+def crear_funcion_compleja(expresion_original):
+    """Como `crear_funcion`, pero f acepta y devuelve números complejos.
+
+    La usan Müller (que puede saltar al plano complejo aunque empiece con
+    puntos reales) y la página de fractales de Newton. Si el resultado es real
+    (parte imaginaria exactamente 0) se devuelve como float, para que las
+    raíces reales sigan viéndose como números reales.
+    """
+
+    nodo = _preparar_arbol(expresion_original)
+    codigo = _compilar_codigo(nodo)
+    entorno_base = dict(FUNCIONES_COMPLEJAS)
+    entorno_base.update(CONSTANTES_PERMITIDAS)
+
+    def f(valor):
+        entorno = dict(entorno_base)
+        entorno['x'] = valor
+        try:
+            resultado = eval(codigo, {'__builtins__': {}}, entorno)  # noqa: S307 - entorno restringido
+        except ZeroDivisionError as error:
+            raise ErrorFuncion(f'División entre cero al evaluar f({valor}).') from error
+        except OverflowError as error:
+            raise ErrorFuncion(f'f({valor}) produjo un número demasiado grande.') from error
+        except (ValueError, TypeError) as error:
+            raise ErrorFuncion(f'No se pudo evaluar f({valor}): fuera del dominio de la función.') from error
+
+        if isinstance(resultado, bool) or not isinstance(resultado, (int, float, complex)):
+            raise ErrorFuncion(f'f({valor}) no produjo un número válido. Revisa la función.')
+        if not cmath.isfinite(resultado):
+            raise ErrorFuncion(f'f({valor}) no produjo un número finito. Revisa la función.')
+        if isinstance(resultado, complex) and resultado.imag == 0:
+            return resultado.real
+        return resultado if isinstance(resultado, complex) else float(resultado)
+
+    return f
 
 
 def crear_funcion_edo(expresion_original):

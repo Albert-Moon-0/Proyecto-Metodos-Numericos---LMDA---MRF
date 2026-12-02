@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fractales de Newton — Métodos Numéricos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="layout-grafica.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <div class="page page--metodo">
+        <a class="back-link" href="index.html">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 3 L5 8 L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Volver al proyecto
+        </a>
+
+        <header class="page-header">
+            <p class="page-header__kicker">Newton-Raphson en el plano complejo</p>
+            <h1>Fractales de Newton</h1>
+            <p class="page-header__intro">
+                Cada punto z₀ del plano es un valor inicial distinto para Newton-Raphson,
+                zₙ₊₁ = zₙ − f(zₙ)/f′(zₙ). Se pinta del color de la raíz a la que converge
+                y más oscuro mientras más iteraciones necesita. Las fronteras entre colores
+                son fractales: ahí un cambio mínimo en z₀ manda a Newton a otra raíz.
+            </p>
+        </header>
+
+        <nav class="modulo-nav" data-modulo="raices"></nav>
+
+        <div class="metodo-layout">
+
+            <aside class="metodo-config">
+                <section class="panel" aria-labelledby="config-title">
+                    <h2 id="config-title">Configuración</h2>
+
+                    <div class="field">
+                        <label for="function-input">Función f(z)</label>
+                        <input type="text" id="function-input" value="z^3 - 1" placeholder="Ejemplo: z^3 - 1, z^4 - 1, sin(z)">
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="max-iterations">Iteraciones máximas</label>
+                            <input type="text" id="max-iterations" value="40" placeholder="Ejemplo: 40">
+                        </div>
+                        <div class="field">
+                            <label for="tolerance">Tolerancia</label>
+                            <input type="text" id="tolerance" value="1e-6" placeholder="Ejemplo: 1e-6">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="relajacion">Factor de relajación a = <span id="relajacion-valor">1</span></label>
+                        <input type="range" id="relajacion" min="0.3" max="2" step="0.05" value="1">
+                        <p class="field-hint">zₙ₊₁ = zₙ − a·f(zₙ)/f′(zₙ). Con a = 1 es Newton clásico; otros valores deforman las cuencas.</p>
+                    </div>
+
+                    <button class="btn" id="dibujar-fractal" type="button">Dibujar fractal</button>
+
+                    <div class="subsection">
+                        <p class="subsection__title">Ejemplos</p>
+                        <div class="ejemplos" data-casos="fractal-newton"></div>
+                    </div>
+                </section>
+            </aside>
+
+            <main class="metodo-salida">
+                <section class="result-panel" aria-live="polite">
+                    <h2>Resultado</h2>
+                    <p id="result"></p>
+                    <p id="error-message" class="error-text"></p>
+                </section>
+
+                <section class="panel panel--fractal" aria-labelledby="fractal-title">
+                    <div class="fractal-encabezado">
+                        <h2 id="fractal-title">Cuencas de atracción</h2>
+                        <div class="fractal-herramientas">
+                            <button class="btn btn--ghost btn--small" id="fractal-reiniciar" type="button">Restablecer vista</button>
+                            <button class="btn btn--ghost btn--small" id="fractal-png" type="button">Descargar PNG</button>
+                        </div>
+                    </div>
+                    <div class="fractal-marco" id="fractal-marco">
+                        <canvas id="fractal-canvas" class="fractal-canvas" aria-label="Fractal de Newton: cada píxel es un valor inicial coloreado por la raíz a la que converge"></canvas>
+                        <canvas id="fractal-capa" class="fractal-capa" aria-hidden="true"></canvas>
+                        <div class="fractal-progreso" id="fractal-progreso" hidden></div>
+                    </div>
+                    <div class="fractal-estado">
+                        <span id="fractal-coordenada">Pasa el cursor sobre el plano</span>
+                        <span id="fractal-vista"></span>
+                    </div>
+                    <p class="field-hint">
+                        Rueda del mouse: acercar o alejar · Arrastrar: mover el plano ·
+                        Clic: ver la trayectoria de Newton desde ese punto.
+                    </p>
+                    <div class="fractal-leyenda" id="fractal-leyenda"></div>
+                </section>
+
+                <section class="panel" aria-labelledby="orbita-title">
+                    <h2 id="orbita-title">Trayectoria de Newton</h2>
+                    <p class="graph-empty" id="orbita-vacia">Haz clic en cualquier punto del fractal para ver, iteración por iteración, a qué raíz llega Newton desde ahí.</p>
+                    <div class="table-wrap" id="orbita-tabla" hidden>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>n</th>
+                                    <th>z<sub>n</sub></th>
+                                    <th>f(z<sub>n</sub>)</th>
+                                    <th>f′(z<sub>n</sub>)</th>
+                                    <th>|z<sub>n+1</sub> − z<sub>n</sub>|</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orbita-cuerpo"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel" aria-labelledby="explica-title">
+                    <h2 id="explica-title">¿Qué estoy viendo?</h2>
+                    <div class="texto-explicativo">
+                        <p>
+                            En la página de Newton-Raphson eliges un solo valor inicial p₀ y miras la
+                            tabla. Aquí se corre Newton desde <strong>cada píxel</strong> a la vez: la
+                            imagen es un mapa de "¿a qué raíz llego si empiezo aquí?".
+                        </p>
+                        <ul>
+                            <li><strong>Zonas de un solo color:</strong> cerca de una raíz, Newton converge rápido y siempre a la misma (convergencia cuadrática).</li>
+                            <li><strong>Fronteras:</strong> donde f′(z) es casi cero la tangente manda zₙ₊₁ muy lejos, y una diferencia mínima en z₀ cambia la raíz final. Por eso las fronteras se repiten a toda escala: acércate con la rueda del mouse.</li>
+                            <li><strong>Negro:</strong> Newton no convergió en las iteraciones máximas. Con z³ − 2z + 2 aparecen zonas negras grandes: ahí Newton cae en el ciclo 0 → 1 → 0 → 1… y nunca llega a una raíz.</li>
+                        </ul>
+                        <p>
+                            Arthur Cayley planteó en 1879 cuál raíz encuentra Newton para z² − 1 (la
+                            respuesta es sencilla: el semiplano más cercano) y dijo que el caso z³ − 1
+                            le parecía muy difícil. Este dibujo muestra por qué.
+                        </p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/tablas-y-recursos.js"></script>
+    <script src="js/complejo.js"></script>
+    <script src="js/fractal-newton.js"></script>
+    <script src="js/casos-prueba.js"></script>
+    <script src="js/layout-metodo.js"></script>
+</body>
+</html>

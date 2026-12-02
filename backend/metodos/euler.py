@@ -41,7 +41,9 @@ def calcular_euler(f, t0, tn, n, w0):
 
     for i in range(1, n + 1):
         t_anterior = t0 + (i - 1) * h
-        w = w + h * f(t_anterior, w)
+        w_anterior = w
+        pendiente = f(t_anterior, w)
+        w = w + h * pendiente
 
         if not math.isfinite(w):
             raise ErrorEuler(
@@ -50,7 +52,10 @@ def calcular_euler(f, t0, tn, n, w0):
             )
         t = tn if i == n else t0 + i * h
 
-        iteraciones.append({'iteracion': i, 't': t, 'w': w})
+        iteraciones.append({
+            'iteracion': i, 't': t, 'w': w,
+            'tAnterior': t_anterior, 'wAnterior': w_anterior, 'pendiente': pendiente,
+        })
 
     return h, iteraciones, w
 

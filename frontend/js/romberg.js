@@ -66,12 +66,17 @@ document.addEventListener('DOMContentLoaded', function () {
     botonCalcular?.addEventListener('click', async function () {
         botonCalcular.disabled = true;
         try {
-            const resultado = await llamarApi('/api/romberg/calcular', leerDatos());
+            const datos = leerDatos();
+            const resultado = await llamarApi('/api/romberg/calcular', datos);
             TablaPasos.pintar(contenedorTabla, [construirSeccion(resultado.iteraciones)]);
             mostrarResultado(resultado.mensaje);
             GraficaRomberg.mostrar(resultado);
+            PasoAPaso.mostrar(Explicaciones.romberg(resultado, datos));
+            PanelErrores.integral({ funcion: datos.funcion, a: datos.a, b: datos.b, aproximacion: resultado.aproximacion });
         } catch (error) {
             contenedorTabla.innerHTML = '';
+            PasoAPaso.limpiar();
+            PanelErrores.limpiar();
             mostrarResultado(error.message, true);
             GraficaRomberg.limpiar();
         } finally {

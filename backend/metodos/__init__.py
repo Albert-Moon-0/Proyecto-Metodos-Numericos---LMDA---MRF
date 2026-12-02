@@ -33,6 +33,7 @@ MODULOS = [
     'muller',
     'deflacion',
     'comparativa_raices',
+    'fractal_newton',
     # Interpolación y splines
     'lagrange',
     'hermite',
@@ -55,4 +56,6 @@ MODULOS = [
     # Aproximación de datos
     'regresion_lineal',
     'aproximacion_exponencial',
+    # Herramientas comunes (no son métodos)
+    'referencia_exacta',
 ]

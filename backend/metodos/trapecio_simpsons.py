@@ -127,6 +127,25 @@ def calcular_simple(regla, f, a, b):
     return valor, (b - a) / regla['grupo']
 
 
+def detalle_grupos(regla, f, xs):
+    """Cada aplicación de la regla simple con sus nodos y f(xᵢ), para el paso a paso.
+
+    En Simpson los nodos interiores de un grupo son a + h, a + 2h (los mismos
+    que usa la regla simple), así que se recalculan igual que allá.
+    """
+    grupo = regla['grupo']
+    grupos = []
+    for i in range(0, len(xs) - 1, grupo):
+        a, b = xs[i], xs[i + grupo]
+        nodos = nodos_equiespaciados(a, b, grupo)
+        grupos.append({
+            'a': a, 'b': b, 'h': (b - a) / grupo,
+            'nodos': [{'x': x, 'fx': f(x)} for x in nodos],
+            'valor': regla['simple'](f, a, b),
+        })
+    return grupos
+
+
 # ---------------------------------------------------------------------------
 # Lectura de la entrada
 # ---------------------------------------------------------------------------
@@ -201,6 +220,12 @@ def calcular():
             'aproximacion': valor, 'h': h, 'subintervalos': subintervalos,
             'regla': clave_regla, 'tipo': tipo, 'mensaje': mensaje,
         }
+
+        try:
+            puntos = [a, b] if tipo == 'simple' else xs
+            respuesta['grupos'] = detalle_grupos(regla, f, puntos)
+        except Exception:  # noqa: BLE001 - el detalle es un extra
+            respuesta['grupos'] = None
 
         try:
             respuesta['grafica'] = armar_grafica_integracion(f, xs_grafica, regla['grupo'])

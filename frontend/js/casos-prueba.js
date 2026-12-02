@@ -66,6 +66,38 @@ const CASOS_PRUEBA = {
             valores: { 'function-input': '(x - 1.5)**2', 'p0-input': '1', tolerance: '1e-8', 'max-iterations': '100' },
         },
     ],
+    'fractal-newton': [
+        {
+            nombre: 'z³ − 1 · las tres raíces cúbicas de la unidad (Cayley)',
+            valores: { 'function-input': 'z^3 - 1', 'max-iterations': '40', tolerance: '1e-6', relajacion: '1' },
+            despues: ['#dibujar-fractal'],
+        },
+        {
+            nombre: 'z³ − 2z + 2 · zonas negras: Newton cae en el ciclo 0 → 1 → 0',
+            valores: { 'function-input': 'z^3 - 2*z + 2', 'max-iterations': '60', tolerance: '1e-6', relajacion: '1' },
+            despues: ['#dibujar-fractal'],
+        },
+        {
+            nombre: 'z⁵ − 1 · cinco cuencas con simetría rotacional',
+            valores: { 'function-input': 'z^5 - 1', 'max-iterations': '40', tolerance: '1e-6', relajacion: '1' },
+            despues: ['#dibujar-fractal'],
+        },
+        {
+            nombre: 'z⁸ + 15z⁴ − 16 · ocho raíces',
+            valores: { 'function-input': 'z^8 + 15*z^4 - 16', 'max-iterations': '50', tolerance: '1e-6', relajacion: '1' },
+            despues: ['#dibujar-fractal'],
+        },
+        {
+            nombre: 'sin(z) · infinitas raíces kπ sobre el eje real',
+            valores: { 'function-input': 'sin(z)', 'max-iterations': '40', tolerance: '1e-6', relajacion: '1' },
+            despues: ['#dibujar-fractal'],
+        },
+        {
+            nombre: 'z³ − 1 con a = 1.6 · Newton relajado',
+            valores: { 'function-input': 'z^3 - 1', 'max-iterations': '80', tolerance: '1e-6', relajacion: '1.6' },
+            despues: ['#dibujar-fractal'],
+        },
+    ],
     'punto-fijo': [
         {
             nombre: 'g(x) = cos(x) en [0, 1] · cumple el teorema',
@@ -94,6 +126,14 @@ const CASOS_PRUEBA = {
         {
             nombre: 'Trascendente · cos(x) − x con p = 0, 0.5, 1',
             valores: { 'function-input': 'cos(x) - x', 'point-p0': '0', 'point-p1': '0.5', 'point-p2': '1', tolerance: '1e-10', 'max-iterations': '50' },
+        },
+        {
+            nombre: 'Raíz compleja · x² + 2x + 5 (raíces −1 ± 2i) con puntos reales',
+            valores: { 'function-input': 'x**2 + 2*x + 5', 'point-p0': '0', 'point-p1': '1', 'point-p2': '2', tolerance: '1e-10', 'max-iterations': '50' },
+        },
+        {
+            nombre: 'Compleja trascendente · eˣ + 1 = 0 (raíz iπ)',
+            valores: { 'function-input': 'exp(x) + 1', 'point-p0': '0', 'point-p1': '1', 'point-p2': '2', tolerance: '1e-10', 'max-iterations': '80' },
         },
     ],
     deflacion: [

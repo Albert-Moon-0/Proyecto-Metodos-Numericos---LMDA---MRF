@@ -288,11 +288,14 @@ document.addEventListener('DOMContentLoaded', function () {
     botonCalcular.addEventListener('click', async function () {
         botonCalcular.disabled = true;
         try {
-            const resultado = await llamarApi('/api/cuadratura_adaptativa/calcular', leerDatos());
+            const datos = leerDatos();
+            const resultado = await llamarApi('/api/cuadratura_adaptativa/calcular', datos);
             dibujarArbol(resultado.nodos);
             mostrarResultado(resultado.mensaje);
+            PanelErrores.integral({ funcion: datos.funcion, a: datos.a, b: datos.b, aproximacion: resultado.aproximacion });
         } catch (error) {
             limpiarArbol();
+            PanelErrores.limpiar();
             mostrarResultado(error.message, true);
         } finally {
             botonCalcular.disabled = false;

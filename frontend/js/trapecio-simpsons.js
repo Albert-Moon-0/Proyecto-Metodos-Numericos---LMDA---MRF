@@ -223,12 +223,20 @@ document.addEventListener('DOMContentLoaded', function () {
     botonCalcular?.addEventListener('click', async function () {
         botonCalcular.disabled = true;
         try {
-            const resultado = await llamarApi('/api/trapecio_simpsons/calcular', leerDatos());
+            const datos = leerDatos();
+            const resultado = await llamarApi('/api/trapecio_simpsons/calcular', datos);
             mostrarResultado(resultado.mensaje);
             GraficaIntegracion.mostrar(resultado);
+            PasoAPaso.mostrar(Explicaciones.trapecioSimpson(resultado));
+            const extremos = datos.tipo === 'simple' ? [datos.x0, datos.xn] : [datos.xs[0], datos.xs[datos.xs.length - 1]];
+            PanelErrores.integral({
+                funcion: datos.funcion, a: extremos[0], b: extremos[1], aproximacion: resultado.aproximacion,
+            });
         } catch (error) {
             mostrarResultado(error.message, true);
             GraficaIntegracion.limpiar();
+            PasoAPaso.limpiar();
+            PanelErrores.limpiar();
         } finally {
             botonCalcular.disabled = false;
         }

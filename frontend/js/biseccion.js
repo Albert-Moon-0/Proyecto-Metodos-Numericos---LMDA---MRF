@@ -24,10 +24,19 @@ document.addEventListener('DOMContentLoaded', function () {
             ]);
             mostrarResultado(resultado.mensaje);
             GraficaBiseccion.mostrar(resultado);
+            PasoAPaso.mostrar(Explicaciones.biseccion(resultado, datos));
+            PanelErrores.raiz({
+                funcion: datos.funcion,
+                aproximaciones: resultado.iteraciones.map((fila) => fila.c),
+                erroresEstimados: resultado.iteraciones.map((fila) => fila.errorAbsoluto),
+                nombreEstimado: '(b − a)/2',
+            });
         } catch (error) {
             limpiarTabla();
             mostrarResultado(error.message, true);
             GraficaBiseccion.limpiar();
+            PasoAPaso.limpiar();
+            PanelErrores.limpiar();
         } finally {
             botonCalcular.disabled = false;
         }

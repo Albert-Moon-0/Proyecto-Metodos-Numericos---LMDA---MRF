@@ -341,15 +341,23 @@ document.addEventListener('DOMContentLoaded', function () {
     botonCalcular.addEventListener('click', async function () {
         botonCalcular.disabled = true;
         try {
-            const resultado = await llamarApi('/api/runge_kutta/calcular', leerDatos());
+            const datos = leerDatos();
+            const resultado = await llamarApi('/api/runge_kutta/calcular', datos);
             ultimoResultado = resultado;
             pintarFormulas();
             pintarTabla();
             mostrarResultado(resultado.mensaje);
+            PanelErrores.edo({
+                funcion: datos.funcion, t0: datos.t0, w0: datos.w0,
+                // En Fehlberg solo cuentan los pasos aceptados.
+                puntos: resultado.iteraciones.filter((fila) => fila.aceptado !== false)
+                    .map((fila) => ({ t: fila.t, w: fila.w })),
+            });
         } catch (error) {
             ultimoResultado = null;
             pintarTabla();
             pintarFormulas();
+            PanelErrores.limpiar();
             mostrarResultado(error.message, true);
         } finally {
             botonCalcular.disabled = false;

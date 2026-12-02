@@ -25,10 +25,20 @@ document.addEventListener('DOMContentLoaded', function () {
             ]);
             mostrarResultado(resultado.mensaje);
             GraficaSteffensen.mostrar(resultado);
+            PasoAPaso.mostrar(Explicaciones.steffensen(resultado, datos));
+            PanelErrores.raiz({
+                funcion: datos.funcion,
+                tipo: 'g',
+                aproximaciones: resultado.iteraciones.map((fila) => fila.x),
+                erroresEstimados: resultado.iteraciones.map((fila) => fila.errorAbsoluto),
+                nombreEstimado: '|x − x₀|',
+            });
         } catch (error) {
             limpiarTabla();
             mostrarResultado(error.message, true);
             GraficaSteffensen.limpiar();
+            PasoAPaso.limpiar();
+            PanelErrores.limpiar();
         } finally {
             botonCalcular.disabled = false;
         }

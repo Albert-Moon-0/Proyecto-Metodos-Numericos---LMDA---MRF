@@ -20,8 +20,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 fila.w,
             ]);
             mostrarResultado(resultado.mensaje);
+            PasoAPaso.mostrar(Explicaciones.taylor(resultado));
+            PanelErrores.edo({
+                funcion: datos.funcion, t0: datos.t0, w0: datos.w0,
+                puntos: resultado.iteraciones.map((fila) => ({ t: fila.t, w: fila.w })),
+            });
         } catch (error) {
             limpiarTabla();
+            PasoAPaso.limpiar();
+            PanelErrores.limpiar();
             mostrarResultado(error.message, true);
         } finally {
             botonCalcular.disabled = false;

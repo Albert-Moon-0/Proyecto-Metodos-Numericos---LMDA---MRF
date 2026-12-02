@@ -56,15 +56,42 @@ Algunos detalles que vale la pena conocer:
 - **Punto Fijo** evalúa además, sobre un intervalo [a, b], los dos criterios
   del teorema de existencia y unicidad: g(x) ∈ [a, b] y |g'(x)| ≤ k < 1.
 - **Deflación** obtiene todas las raíces de un polinomio, reales y complejas,
-  aplicando Müller y división sintética. En la página de **Müller** con una
-  f(x) cualquiera solo se obtienen raíces reales: el parser de funciones
-  evalúa en números reales, no complejos.
+  aplicando Müller y división sintética. **Müller** también encuentra raíces
+  complejas de una f(x) cualquiera (por ejemplo iπ para eˣ + 1).
 - **Derivación numérica** elige la fórmula de mayor orden, compara todas las
   aplicables, aplica Richardson y estudia el error frente al paso h.
 - **Runge-Kutta-Fehlberg** ajusta el paso automáticamente según la tolerancia.
 - Los métodos de raíces aceptan como máximo **1000 iteraciones**
   (`MAX_ITERACIONES` en `comun/validacion.py`); la comparativa, 200.
 - Los campos numéricos aceptan coma decimal (`1,5`).
+
+## Herramientas que acompañan a los métodos
+
+- **Paso a paso** (`js/paso-a-paso.js` + `js/explicaciones.js`): en Bisección,
+  Falsa Posición, Secante, Newton-Raphson, Punto Fijo, Steffensen, Müller,
+  Euler, Taylor, Trapecio/Simpson y Romberg, cada iteración se muestra como en
+  el pizarrón: la fórmula, la sustitución con números, el resultado y la
+  decisión que toma el método (qué extremo se reemplaza, por qué se detiene).
+  Se sincroniza con el deslizador de la gráfica y con la fila de la tabla en la
+  que se hace clic.
+- **Comparación con la solución exacta** (`js/panel-errores.js` +
+  `metodos/referencia_exacta.py`): después de calcular, SymPy y mpmath obtienen
+  el valor exacto (forma cerrada si existe: √2, 2π, iπ, √π·erf(1)/2,
+  y(t) = t² + 2t − eᵗ/2 + 1) con 30 dígitos, y el panel muestra el error real,
+  los dígitos correctos y, en raíces, la gráfica del error real contra el error
+  que estima el método y el orden de convergencia medido. Está en las páginas
+  de raíces, integración (Trapecio/Simpson, Romberg, adaptativa, Gauss) y EDO
+  (Euler, Taylor, Runge-Kutta). SymPy tiene un límite de 3 s; si no alcanza,
+  se usa solo la referencia numérica.
+- **Fractales de Newton** (`FractalNewton.html`): Newton-Raphson desde cada
+  punto del plano complejo, coloreado por la raíz a la que converge. Zoom con
+  la rueda, arrastre y clic para ver la trayectoria de Newton desde ese punto.
+  El backend (`metodos/fractal_newton.py`) solo valida y deriva f(z) con SymPy;
+  el navegador hace las ~500 000 corridas de Newton (`js/complejo.js`).
+- **Raíces complejas en Müller**: Müller evalúa f con aritmética compleja
+  (`crear_funcion_compleja`), así que con puntos iniciales reales encuentra
+  raíces como −1 ± 2i o iπ (eˣ + 1 = 0). Las tablas muestran los complejos
+  como `a + bi`.
 
 ## Estructura
 
@@ -82,7 +109,8 @@ Algunos detalles que vale la pena conocer:
 │       │   ├── derivador.py         # Derivada simbólica exacta
 │       │   ├── grafica.py           # Datos de gráfica de los métodos de raíces
 │       │   ├── aproximacion.py      # Motor de mínimos cuadrados
-│       │   └── linealizacion.py     # Transformaciones exponencial/potencial
+│       │   ├── linealizacion.py     # Transformaciones exponencial/potencial
+│       │   └── simbolico.py         # Puente seguro con SymPy (formas exactas, f' legible, árbol para el navegador)
 │       └── <un archivo por método>.py
 └── frontend/
     ├── index.html               # Menú por módulos

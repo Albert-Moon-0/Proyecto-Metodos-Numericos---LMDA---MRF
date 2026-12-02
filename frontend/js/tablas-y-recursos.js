@@ -5,14 +5,36 @@
 // leer los campos comunes de función + intervalo) vive aquí.
 
 (function (global) {
-    function formatearNumero(numero) {
-        if (numero === null || numero === undefined) {
-            return '—';
-        }
+    function formatearReal(numero) {
         if (!Number.isFinite(numero)) {
             return String(numero);
         }
         return Number(numero.toFixed(6)).toString();
+    }
+
+    // Acepta números y también complejos {re, im} (Müller, Deflación):
+    // antes un complejo se mostraba como "[object Object]".
+    function formatearNumero(numero) {
+        if (numero === null || numero === undefined) {
+            return '—';
+        }
+        if (typeof numero === 'object' && 're' in numero && 'im' in numero) {
+            const re = Number(numero.re);
+            const im = Number(numero.im);
+            const escala = Math.max(1, Math.abs(re), Math.abs(im));
+            if (Math.abs(im) <= 1e-12 * escala) {
+                return formatearReal(re);
+            }
+            const textoIm = `${formatearReal(Math.abs(im))}i`.replace(/^1i$/, 'i');
+            if (Math.abs(re) <= 1e-12 * escala) {
+                return (im < 0 ? '−' : '') + textoIm;
+            }
+            return `${formatearReal(re)} ${im < 0 ? '−' : '+'} ${textoIm}`;
+        }
+        if (typeof numero !== 'number') {
+            return String(numero);
+        }
+        return formatearReal(numero);
     }
 
     function limpiarTabla() {

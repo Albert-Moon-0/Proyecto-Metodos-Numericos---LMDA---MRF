@@ -265,9 +265,12 @@ document.addEventListener('DOMContentLoaded', function () {
     botonCalcular.addEventListener('click', async function () {
         botonCalcular.disabled = true;
         try {
-            const resultado = await llamarApi('/api/cuadratura_gaussiana/calcular', leerDatos());
+            const datos = leerDatos();
+            const resultado = await llamarApi('/api/cuadratura_gaussiana/calcular', datos);
             mostrarResultadoGauss(resultado);
+            PanelErrores.integral({ funcion: datos.funcion, a: datos.a, b: datos.b, aproximacion: resultado.aproximacion });
         } catch (error) {
+            PanelErrores.limpiar();
             mostrarResultado(error.message, true);
         } finally {
             botonCalcular.disabled = false;

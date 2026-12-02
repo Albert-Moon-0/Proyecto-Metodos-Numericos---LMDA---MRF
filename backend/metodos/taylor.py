@@ -43,6 +43,7 @@ from flask import Blueprint, jsonify, request
 
 from metodos.comun.parser_funciones import ErrorFuncion, _preparar_arbol
 from metodos.comun.validacion import leer_numero, leer_entero_positivo
+from metodos.comun.simbolico import expresion_sympy, formato
 
 blueprint = Blueprint('taylor', __name__, url_prefix='/api/taylor')
 
@@ -259,9 +260,9 @@ def calcular_taylor(f_expr, t, y, t0, tn, n, w0, orden):
     for i in range(1, n + 1):
         t_anterior = t0 + (i - 1) * h
 
-        incremento = 0.0
-        for k, evaluar in enumerate(evaluadores):
-            incremento += _termino(evaluar, k, h, t_anterior, w)
+        w_anterior = w
+        terminos = [_termino(evaluar, k, h, t_anterior, w) for k, evaluar in enumerate(evaluadores)]
+        incremento = math.fsum(terminos)
 
         w = w + incremento
 
@@ -275,9 +276,27 @@ def calcular_taylor(f_expr, t, y, t0, tn, n, w0, orden):
         # error de redondeo; en la última iteración se fuerza t = tn exacto.
         t_i = tn if i == n else t0 + i * h
 
-        iteraciones.append({'iteracion': i, 't': t_i, 'w': w})
+        iteraciones.append({
+            'iteracion': i, 't': t_i, 'w': w,
+            'tAnterior': t_anterior, 'wAnterior': w_anterior, 'terminos': terminos,
+        })
 
     return h, iteraciones, w
+
+
+def _derivadas_legibles(texto, orden):
+    """[f, f', f'', ...] como texto con números exactos (solo para mostrar).
+
+    Las derivadas del cálculo usan Float a propósito; aquí se vuelven a sacar
+    con números exactos para que se lean "2·t" y no "2.0*t". Si algo falla o
+    queda muy largo, esa derivada va como None y la página no la muestra.
+    """
+    try:
+        expresion, simbolos = expresion_sympy(texto, variables=('t', 'y'), nombre_funcion='f(t, y)')
+        derivadas = derivadas_totales(expresion, simbolos['t'], simbolos['y'], orden)
+        return [formato(sp.expand(d)) if sp.count_ops(d) < 60 else formato(d) for d in derivadas]
+    except Exception:  # noqa: BLE001 - es solo informativo
+        return [None] * orden
 
 
 @blueprint.route('/calcular', methods=['POST'])
@@ -317,6 +336,7 @@ def calcular():
             'aproximacion': aproximacion,
             'h': h,
             'orden': orden,
+            'derivadas': _derivadas_legibles(datos.get('funcion'), orden),
             'mensaje': mensaje,
             'iteraciones': iteraciones,
         })
