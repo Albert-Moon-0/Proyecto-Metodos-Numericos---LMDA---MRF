@@ -660,8 +660,6 @@
                     </div>
 
                     <div class="toolbar__btns">
-                        <button type="button" class="tool-btn is-active" id="btn-filter-all">Todos</button>
-                        <button type="button" class="tool-btn" id="btn-filter-active">Con métodos</button>
                         <button type="button" class="tool-btn" id="btn-collapse-all">Contraer todo</button>
                     </div>
                 </div>
@@ -1127,8 +1125,6 @@
         document.addEventListener('DOMContentLoaded', () => {
             const modules = Array.from(document.querySelectorAll('.module'));
             const searchInput = document.getElementById('method-search');
-            const btnAll = document.getElementById('btn-filter-all');
-            const btnActive = document.getElementById('btn-filter-active');
             const btnExpandAll = document.getElementById('btn-expand-all');
             const btnCollapseAll = document.getElementById('btn-collapse-all');
 
@@ -1163,21 +1159,13 @@
                 modules.forEach(mod => setModuleExpanded(mod, false));
             });
 
-            // Filtro: Todos vs Con métodos
-            let onlyActive = false;
-
+            // Filtro por búsqueda
             function applyFilters() {
                 const query = (searchInput?.value || '').trim().toLowerCase();
 
                 modules.forEach(mod => {
                     const cards = Array.from(mod.querySelectorAll('.method-card'));
                     const modTitle = (mod.querySelector('.module__title')?.textContent || '').toLowerCase();
-                    const hasMethods = cards.length > 0;
-
-                    if (onlyActive && !hasMethods) {
-                        mod.classList.add('is-hidden-filter');
-                        return;
-                    }
 
                     if (!query) {
                         mod.classList.remove('is-hidden-filter');
@@ -1206,19 +1194,6 @@
 
             searchInput?.addEventListener('input', applyFilters);
 
-            btnAll?.addEventListener('click', () => {
-                onlyActive = false;
-                btnAll.classList.add('is-active');
-                btnActive?.classList.remove('is-active');
-                applyFilters();
-            });
-
-            btnActive?.addEventListener('click', () => {
-                onlyActive = true;
-                btnActive.classList.add('is-active');
-                btnAll?.classList.remove('is-active');
-                applyFilters();
-            });
         });
     </script>
 </body>
